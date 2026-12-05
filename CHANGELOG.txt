@@ -1,3 +1,7 @@
+v1.1.0
+- Removed the duplicate Source/Utilities/BulkCommandUtility.cs definition; kept Source/BulkCommandUtility.cs used by both Designators.
+- Documented the SDK default source inclusion rule to prevent duplicate class definitions.
+
 v1.0.0
 - Added Architect > Orders commands for Bulk Pack and Bulk Hack.
 - Bulk Pack adds only unowned/hostile packable objects from the current map to an existing MapPortal packing queue.
