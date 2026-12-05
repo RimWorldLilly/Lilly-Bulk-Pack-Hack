@@ -13,9 +13,16 @@
 - 모든 버튼은 isOrder=true, CanDesignateCell=false, ProcessInput에서 Find.CurrentMap을 전달한다.
 - 낚시 구역은 Odyssey 활성화가 필요하다. 신 모드에서는 연구 조건을 우회하며, 일반 모드에서는 `DefDatabase<ResearchProjectDef>.GetNamedSilentFail("Fishing")`로 연구 Def를 조회해 존재하고 완료된 경우에만 표시한다. `ResearchProjectDefOf.Fishing` 필드는 현재 게임 API에 없으므로 사용하지 않는다.
 
+## YAML 기본 제외 설정
+- 파일: `Config/BulkActionExclusions.yml`.
+- 최상위 키는 일괄 명령 식별자(`BulkPack`, `BulkHack` 등), 하위 `ExcludedDefNames`는 해당 명령에서 제외할 ThingDef DefName 목록이다.
+- 현재 parser는 이 YAML 서브셋(액션 섹션 + ExcludedDefNames block sequence 또는 빈 inline list)을 읽는다. 주석과 단일/쌍따옴표를 지원한다. 임의의 전체 YAML 문법을 지원한다고 가정하지 않는다.
+- 새 명령의 제외 로직을 구현할 때 `BulkPackHackMod.ExclusionConfig.GetExcludedDefNames("ActionName")`를 호출해 해당 섹션을 사용한다. 기본 목록은 코드에 중복 하드코딩하지 않는다.
+- 파일이 없거나 BulkPack 섹션을 읽을 수 없으면 AncientHatch/AncientHatchExit 안전 대체값을 사용하고 로그를 남긴다.
+
 ## 모드 설정
 - SettingsCategory는 `Lilly_BPH_SettingsCategory` 번역 키를 사용한다. `BulkPackHackSettings : ModSettings`에 사용자 추가 DefName 목록 문자열을 저장한다.
-- 기본 제외 목록(`AncientHatch`, `AncientHatchExit`)은 코드에 내장되어 있어 설정 초기화/공백 값에도 계속 적용된다.
+- 기본 제외 목록은 모드 루트의 `Config/BulkActionExclusions.yml`에서 로드한다. 코드에 목록을 중복 하드코딩하지 않는다.
 - 추가 목록은 줄바꿈, 쉼표, 세미콜론으로 파싱하며 대소문자를 구분하지 않는다. 저장 키 `additionalExcludedPackDefNames`를 바꾸지 않는다.
 - 포장 보고서는 DefName 제외 건수를 마지막 인자로 표시한다.
 
@@ -24,7 +31,7 @@
 ### 포장
 - ThingDef.Minifiable인 Building만 검사한다.
 - Faction이 null 또는 플레이어에게 Hostile인 건물만 대상. 대상으로 선택되면 vanilla와 같이 SetFaction(Faction.OfPlayer, null) 후 DesignationDefOf.Uninstall 추가.
-- 기본 제외 ThingDef DefName은 `AncientHatch`, `AncientHatchExit`. `BulkPackHackSettings.GetExcludedPackDefNames()`가 기본 및 사용자 추가 목록을 대소문자 무시 HashSet으로 제공하며, 매칭된 건물은 포장 후보에서 제외하고 보고서의 DefName 제외 수에 반영한다. 사용자는 옵션 > 모드 설정 > 일괄 포장 제외 설정에서 추가 DefName을 줄바꿈/쉼표/세미콜론으로 지정한다.
+- 기본 제외 ThingDef DefName은 `Config/BulkActionExclusions.yml`의 `BulkPack.ExcludedDefNames`에서 읽는다. `BulkPackHackSettings.GetExcludedPackDefNames()`는 YAML 기본 목록과 사용자 추가 목록을 대소문자 무시 HashSet으로 합쳐 제공한다. 설정 파일은 `BulkActionExclusionConfig`가 ModContentPack.RootDir 기준으로 읽는다. YAML 최상위 액션 섹션 구조는 다른 일괄 명령으로 확장할 수 있으며, 현재 실제 적용은 BulkPack만 연결되어 있다. 사용자는 게임 설정창에서 개인 추가 목록도 관리할 수 있다.
 - 작업량 0, Frame, 기존 Uninstall, Deconstruct 충돌은 제외.
 - MapPortal, TransferableOneWay, HaulableEver 사용 금지. 실제 작업은 WorkGiver_Uninstall.
 

@@ -1,6 +1,6 @@
 # Lilly Bulk Actions
 
-RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.14.0입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.15.0입니다.
 
 ## Orders 명령
 
@@ -20,8 +20,19 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, 
 | 일괄 제초 | 야생 비수목 식물에 CutPlant 지시. 재배 작물과 성숙한 표준 수확 작물 보존 |
 | 일괄 취소 | 취소 가능 지시 및 플레이어 소유 Blueprint/Frame 취소 |
 
-## 일괄 포장 제외 설정
-옵션 > 모드 설정 > **일괄 포장 제외 설정**에서 추가로 제외할 ThingDef DefName을 입력할 수 있습니다. 한 줄에 하나씩 입력하거나 쉼표 또는 세미콜론으로 구분합니다. 기본 제외 항목인 `AncientHatch`, `AncientHatchExit`는 항상 적용됩니다. 입력값은 대소문자를 구분하지 않습니다.
+## 기본 제외 목록 및 사용자 설정
+기본 제외 목록은 모드 폴더의 `Config/BulkActionExclusions.yml`에서 관리합니다.
+
+```yaml
+BulkPack:
+  ExcludedDefNames:
+    - AncientHatch
+    - AncientHatchExit
+```
+
+새로운 제외 항목은 `- ThingDefName` 형태로 추가하면 됩니다. 각 최상위 섹션은 일괄 명령별 목록이며, 향후 다른 명령도 같은 구조로 제외 목록을 연결할 수 있습니다. 현재 버전에서 실제 적용되는 YAML 목록은 `BulkPack`입니다. 다른 명령 섹션은 향후 기능 확장을 위한 준비 항목입니다.
+
+게임 내 옵션 > 모드 설정 > **일괄 포장 제외 설정**에서 추가로 제외할 DefName을 입력하는 기능도 유지됩니다. 사용자 설정은 YAML 기본 목록에 합쳐 적용되며, 줄바꿈·쉼표·세미콜론을 지원합니다. DefName 비교는 대소문자를 구분하지 않습니다.
 
 ### 중요한 동작
 - 포장은 현재 맵의 ThingDef.Minifiable 건물만 검색합니다. 무소유/적대 소유만 대상으로 하고 바닐라 Uninstall 지시를 추가합니다. 실제 작업은 WorkGiver_Uninstall이 수행합니다. 포털 적재 목록은 사용하지 않습니다.

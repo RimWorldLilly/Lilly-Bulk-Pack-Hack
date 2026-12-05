@@ -1,3 +1,9 @@
+v1.15.0
+- Moved default exclusion names out of C# and into editable `Config/BulkActionExclusions.yml`.
+- Added a reusable action-keyed YAML structure with `ExcludedDefNames` sections prepared for all current bulk actions; only BulkPack is currently wired to apply the list.
+- Kept user-added exclusions in the in-game Mod Settings UI and merge them with the YAML defaults.
+- Added a safe fallback to AncientHatch and AncientHatchExit when the YAML file is missing or invalid.
+
 v1.14.0
 - Fixed newline and line-feed character literals in the custom Bulk Pack exclusion-list parser.
 

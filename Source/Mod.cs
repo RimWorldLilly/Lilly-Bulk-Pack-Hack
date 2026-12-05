@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
@@ -10,9 +11,11 @@ namespace Lilly.BulkPackHack
     public sealed class BulkPackHackMod : Mod
     {
         public static BulkPackHackSettings Settings { get; private set; }
+        internal static BulkActionExclusionConfig ExclusionConfig { get; private set; }
 
         public BulkPackHackMod(ModContentPack content) : base(content)
         {
+            ExclusionConfig = BulkActionExclusionConfig.Load(content);
             Settings = GetSettings<BulkPackHackSettings>();
 
             var harmony = new Harmony("lilly.bulkpackhack");
@@ -31,7 +34,13 @@ namespace Lilly.BulkPackHack
 
             listing.Label("Lilly_BPH_SettingsHeader".Translate());
             listing.Label("Lilly_BPH_SettingsDescription".Translate());
-            listing.Label("Lilly_BPH_SettingsBuiltInExclusions".Translate());
+            listing.Label("Lilly_BPH_SettingsYamlFile".Translate());
+            listing.Label("Lilly_BPH_SettingsCurrentDefaults".Translate());
+            if (ExclusionConfig != null)
+            {
+                listing.Label(string.Join(", ", ExclusionConfig.GetExcludedDefNames("BulkPack")));
+            }
+
             listing.Gap(8f);
             listing.Label("Lilly_BPH_SettingsAdditionalExclusions".Translate());
             Settings.AdditionalExcludedPackDefNames = listing.TextEntry(
@@ -44,40 +53,31 @@ namespace Lilly.BulkPackHack
     }
 
     /// <summary>
-    /// Stores additional ThingDef DefNames excluded by the Bulk Pack command.
-    /// The built-in exclusions are always active and cannot be removed in settings.
+    /// Stores user-added exclusions. Default exclusions are loaded from Config/BulkActionExclusions.yml.
     /// </summary>
     public sealed class BulkPackHackSettings : ModSettings
     {
-        public static readonly string[] DefaultExcludedPackDefNames =
-        {
-            "AncientHatch",
-            "AncientHatchExit"
-        };
-
         public string AdditionalExcludedPackDefNames = string.Empty;
 
         public HashSet<string> GetExcludedPackDefNames()
         {
-            HashSet<string> result = new HashSet<string>(
-                DefaultExcludedPackDefNames,
-                StringComparer.OrdinalIgnoreCase);
+            HashSet<string> result = BulkPackHackMod.ExclusionConfig != null
+                ? BulkPackHackMod.ExclusionConfig.GetExcludedDefNames("BulkPack")
+                : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            if (string.IsNullOrWhiteSpace(AdditionalExcludedPackDefNames))
+            if (!string.IsNullOrWhiteSpace(AdditionalExcludedPackDefNames))
             {
-                return result;
-            }
+                string[] entries = AdditionalExcludedPackDefNames.Split(
+                    new[] { '\r', '\n', ',', ';' },
+                    StringSplitOptions.RemoveEmptyEntries);
 
-            string[] entries = AdditionalExcludedPackDefNames.Split(
-                new[] { '\r', '\n', ',', ';' },
-                StringSplitOptions.RemoveEmptyEntries);
-
-            foreach (string entry in entries)
-            {
-                string defName = entry.Trim();
-                if (!string.IsNullOrWhiteSpace(defName))
+                foreach (string entry in entries)
                 {
-                    result.Add(defName);
+                    string defName = entry.Trim();
+                    if (!string.IsNullOrWhiteSpace(defName))
+                    {
+                        result.Add(defName);
+                    }
                 }
             }
 

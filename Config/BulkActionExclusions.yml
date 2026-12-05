@@ -1,0 +1,64 @@
+# Lilly Bulk Actions - default exclusion lists
+#
+# Each top-level key identifies a bulk command.
+# Add ThingDef DefNames below ExcludedDefNames to skip them for that command.
+# Use one item per line. Empty lists are written as [].
+#
+# Currently, BulkPack is connected to this exclusion list.
+# Other sections are prepared for future command-specific exclusions.
+
+BulkPack:
+  ExcludedDefNames:
+    - AncientHatch
+    - AncientHatchExit
+
+BulkHack:
+  ExcludedDefNames: []
+
+BulkMine:
+  ExcludedDefNames: []
+
+BulkWoodHarvest:
+  ExcludedDefNames: []
+
+BulkCropHarvest:
+  ExcludedDefNames: []
+
+BulkOpen:
+  ExcludedDefNames: []
+
+BulkConfirmKill:
+  ExcludedDefNames: []
+
+BulkHunt:
+  ExcludedDefNames: []
+
+BulkSlaughter:
+  ExcludedDefNames: []
+
+BulkTame:
+  ExcludedDefNames: []
+
+BulkHaul:
+  ExcludedDefNames: []
+
+BulkAllowHandling:
+  ExcludedDefNames: []
+
+BulkClaim:
+  ExcludedDefNames: []
+
+BulkWeed:
+  ExcludedDefNames: []
+
+BulkCancel:
+  ExcludedDefNames: []
+
+BulkFishingZone:
+  ExcludedDefNames: []
+
+BulkFertileGrowingZone:
+  ExcludedDefNames: []
+
+BulkNormalGrowingZone:
+  ExcludedDefNames: []

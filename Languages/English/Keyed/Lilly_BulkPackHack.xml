@@ -23,7 +23,9 @@
 <Lilly_BPH_SettingsCategory>Bulk Pack Exclusions</Lilly_BPH_SettingsCategory>
 <Lilly_BPH_SettingsHeader>Bulk Pack Exclusion List</Lilly_BPH_SettingsHeader>
 <Lilly_BPH_SettingsDescription>Bulk Pack skips buildings whose ThingDef DefName appears in the exclusion list below.</Lilly_BPH_SettingsDescription>
-<Lilly_BPH_SettingsBuiltInExclusions>Built-in exclusions: AncientHatch, AncientHatchExit</Lilly_BPH_SettingsBuiltInExclusions>
+<Lilly_BPH_SettingsBuiltInExclusions>Default exclusions are loaded from Config/BulkActionExclusions.yml.</Lilly_BPH_SettingsBuiltInExclusions>
 <Lilly_BPH_SettingsAdditionalExclusions>Additional ThingDef DefNames to exclude</Lilly_BPH_SettingsAdditionalExclusions>
 <Lilly_BPH_SettingsInputHint>Enter one DefName per line, or separate entries with commas/semicolons. Matching is case-insensitive.</Lilly_BPH_SettingsInputHint>
+<Lilly_BPH_SettingsYamlFile>Default list file: Config/BulkActionExclusions.yml</Lilly_BPH_SettingsYamlFile>
+<Lilly_BPH_SettingsCurrentDefaults>Currently loaded YAML defaults:</Lilly_BPH_SettingsCurrentDefaults>
 </LanguageData>
