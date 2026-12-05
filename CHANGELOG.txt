@@ -1,3 +1,8 @@
+v1.23.0
+- Fixed opened loot crates being skipped by the zero-market-value option: empty `Building_Crate` instances can be packed again even when their market value is zero.
+- Added an explicit unopened-crate guard: crates that still contain unknown contents and are not claimable are skipped regardless of faction ownership.
+- Kept the zero-market-value option for other buildings unchanged.
+
 v1.22.0
 - Added a persistent Mod Settings checkbox to skip Bulk Pack targets with market value at or below zero (enabled by default).
 - Added a separate report count for buildings skipped by the market-value option.

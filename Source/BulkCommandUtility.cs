@@ -102,6 +102,7 @@ namespace Lilly.BulkPackHack
             int neutralOwnedCount = 0;
             int unownedCount = 0;
             int excludedNotClaimableCount = 0;
+            int excludedUnopenedCrateCount = 0;
             int excludedZeroMarketValueCount = 0;
             int excludedNoWorkCount = 0;
             int alreadyDesignatedCount = 0;
@@ -122,6 +123,17 @@ namespace Lilly.BulkPackHack
                 }
 
                 minifiableBuildingCount++;
+
+                // Loot crates must not be packed while they still contain unknown/unopened contents.
+                // Building_Casket.ClaimableBy returns false until those contents have been revealed.
+                if (building is Building_Crate lootCrate &&
+                    lootCrate.HasAnyContents &&
+                    !lootCrate.ClaimableBy(Faction.OfPlayer).Accepted)
+                {
+                    excludedNotClaimableCount++;
+                    excludedUnopenedCrateCount++;
+                    continue;
+                }
 
                 Faction owner = building.Faction;
                 bool eligibleOwner = false;
@@ -168,10 +180,15 @@ namespace Lilly.BulkPackHack
                     continue;
                 }
 
-                // Optional setting: skip buildings whose market value is zero or lower.
+                // Opened/empty loot crates remain packable even when their own market value is zero.
+                // Unopened crates with hidden contents were rejected above through ClaimableBy.
+                bool emptyLootCrate = building is Building_Crate crate && !crate.HasAnyContents;
+
+                // Optional setting: skip other buildings whose market value is zero or lower.
                 if (BulkPackHackMod.Settings != null &&
                     BulkPackHackMod.Settings.SkipZeroMarketValueBuildings &&
-                    building.MarketValue <= 0f)
+                    building.MarketValue <= 0f &&
+                    !emptyLootCrate)
                 {
                     excludedZeroMarketValueCount++;
                     continue;

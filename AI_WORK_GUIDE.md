@@ -32,7 +32,9 @@
 ### 포장
 - ThingDef.Minifiable인 Building만 검사한다.
 - Faction이 null 또는 플레이어에게 Hostile인 건물만 대상. 미소유 건물은 vanilla `Designator_Uninstall.CanDesignateThing` 조건을 따라 `building.def.building.alwaysUninstallable`이 아니면 `ClaimableBy(Faction.OfPlayer).Accepted`가 true여야 한다. 점유 불가 상자/컨테이너는 제외하고 `excludedNotClaimableCount`에 반영한다. 적대 소유 건물은 기존 모드 기능 요구에 따라 계속 허용한다. 대상으로 선택되면 `SetFaction(Faction.OfPlayer, null)` 후 `DesignationDefOf.Uninstall` 추가.
-- `SkipZeroMarketValueBuildings`가 true이면 `building.MarketValue <= 0f`인 건물을 `excludedZeroMarketValueCount`에 반영하고 건너뛴다. 기본값은 true.
+- `Building_Crate`에 내용물이 남아 있고 `ClaimableBy(Faction.OfPlayer)`가 거부하면 소유 세력과 관계없이 미개봉 상자로 판단해 제외한다(`excludedNotClaimableCount` 및 `excludedUnopenedCrateCount`).
+- `SkipZeroMarketValueBuildings`가 true이면 `building.MarketValue <= 0f`인 건물을 제외하되, `Building_Crate`이고 `HasAnyContents == false`인 비어 있는 상자는 예외로 재포장을 허용한다. 기본값은 true.
+- 열린 빈 보상 상자는 시장 가치 0 제외 옵션을 우회해 재포장할 수 있다. 이 예외는 `Building_Crate`에 한정한다.
 - 기본 제외 ThingDef DefName은 `Config/BulkActionExclusions.yml`의 `BulkPack.ExcludedDefNames`에서 읽는다. `BulkPackHackSettings.GetExcludedPackDefNames()`는 YAML 기본 목록과 사용자 추가 목록을 대소문자 무시 HashSet으로 합쳐 제공한다. 설정 파일은 `BulkActionExclusionConfig`가 ModContentPack.RootDir 기준으로 읽는다. YAML 최상위 액션 섹션 구조는 다른 일괄 명령으로 확장할 수 있으며, 현재 실제 적용은 BulkPack만 연결되어 있다. 사용자는 게임 설정창에서 개인 추가 목록도 관리할 수 있다.
 - 작업량 0, Frame, 기존 Uninstall, Deconstruct 충돌은 제외. 점유 불가 제외 수는 포장 결과의 마지막 인자 `{12}`로 표시.
 - MapPortal, TransferableOneWay, HaulableEver 사용 금지. 실제 작업은 WorkGiver_Uninstall.
