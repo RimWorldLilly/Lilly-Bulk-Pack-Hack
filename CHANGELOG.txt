@@ -1,3 +1,6 @@
+v1.19.0
+- Replaced the damaged confirm-kill asset with a freshly re-encoded 64x64 PNG extracted from the owner's original confirm-kill icon screenshot. Verified the PNG blob hash against the local PNG bytes before committing.
+
 v1.18.0
 - Rebuilt `BulkConfirmKill.png` as a validated 64x64, 8-bit RGBA PNG from the owner's original confirm-kill icon screenshot, replacing the previous indexed-color asset.
 
