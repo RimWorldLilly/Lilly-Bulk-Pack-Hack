@@ -1,6 +1,6 @@
 # Lilly Bulk Actions
 
-RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.11.0입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.12.0입니다.
 
 ## Orders 명령
 
@@ -15,7 +15,7 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, 
 | 일괄 확인 사살 | 쓰러진 적대 Pawn에게 초안 상태 플레이어 근접 전투원의 AttackMelee 작업 배정 |
 | 일괄 사냥/도축/길들이기 | 바닐라 Hunt/Slaughter/Tame 조건으로 각각 지시 추가 |
 | 일괄 운반 | designateHaulable이며 유효 저장고에 있지 않은 객체에 Haul 지시 |
-| 일괄 취급 허용 | 자유 정착민에게 Handling 작업 우선순위 3 설정 (사용자 제공 손 모양 아이콘 사용) |
+| 일괄 취급 허용 | 자유 정착민에게 Handling 작업 우선순위 3 설정 |
 | 일괄 점거 | ClaimableBy가 허용하는 객체를 플레이어 소유로 변경 |
 | 일괄 제초 | 야생 비수목 식물에 CutPlant 지시. 재배 작물과 성숙한 표준 수확 작물 보존 |
 | 일괄 취소 | 취소 가능 지시 및 플레이어 소유 Blueprint/Frame 취소 |
@@ -43,6 +43,6 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, 
 Harmony Postfix가 바닐라 DesignationCategoryDef.ResolveDesignators 실행 직후 AllResolvedDesignators에 인스턴스를 추가합니다. Orders는 DefName `Orders`, 구역 탭은 바닐라 DefName `Zone`(DesignationCategoryDefOf.Zone)으로 등록하며, 화면 표시 이름의 복수형 `Zones`를 DefName으로 사용하지 않습니다. 동일 명령의 중복 등록을 막습니다.
 
 ## 버튼 아이콘
-- 일괄 취급 허용: `Textures/UI/Designators/BulkHandling.png`에 포함한 손 모양 아이콘.
-- 일괄 확인 사살: `Textures/UI/Designators/BulkConfirmKill.png`에 포함한 단검 아이콘. 기존 `Hunt` 아이콘을 재사용하지 않는다.
-- 두 아이콘은 모드 내부 텍스처로 로드하므로 원본 아이콘을 제공하는 다른 모드에 의존하지 않는다.
+- 일괄 취급 허용: 사용자가 제공한 게임 화면에서 손 모양 아이콘만 추출한 투명 PNG.
+- 일괄 확인 사살: 사용자가 제공한 게임 화면에서 단검과 반짝임만 추출한 투명 PNG.
+- 두 아이콘은 `Textures/UI/Designators/`에 포함되어 별도 모드에 의존하지 않는다.

@@ -1,0 +1,11 @@
+Owner-provided icon extraction
+
+BulkHandling.png
+- Source: the project owner's uploaded "일괄 취급 허용" game-menu screenshot.
+- Extracted only the hand-and-circle icon; removed the button frame, hotkey marker, label, and background.
+- Output: 64x64 transparent PNG.
+
+BulkConfirmKill.png
+- Source: the project owner's uploaded "일괄 확인사살" game-menu screenshot.
+- Extracted only the dagger and its sparkle; removed the button frame, label, and background.
+- Output: 64x64 transparent PNG.

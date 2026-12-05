@@ -100,6 +100,6 @@
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_ZoneAdd_Fishing.cs
 
 ## 버튼 아이콘
-- `BulkActionKind.EnableHandling` -> `UI/Designators/BulkHandling` (`Textures/UI/Designators/BulkHandling.png`). 소유자가 제공한 손 모양을 바탕으로 만든 전용 투명 텍스처.
-- `BulkActionKind.ExecuteDowned` -> `UI/Designators/BulkConfirmKill` (`Textures/UI/Designators/BulkConfirmKill.png`). Allow Tool의 `finishOff.png`와 일치하는 단검 아이콘.
+- `BulkActionKind.EnableHandling` -> `UI/Designators/BulkHandling` (`Textures/UI/Designators/BulkHandling.png`). 프로젝트 소유자가 올린 게임 화면에서 손 모양과 상단 원형 표시를 추출한 64×64 투명 PNG.
+- `BulkActionKind.ExecuteDowned` -> `UI/Designators/BulkConfirmKill` (`Textures/UI/Designators/BulkConfirmKill.png`). 프로젝트 소유자가 올린 게임 화면에서 단검과 반짝임을 추출한 64×64 투명 PNG.
 - 같은 의미의 다른 아이콘으로 임의 대체하지 말고, 두 액션은 항상 전용 경로를 사용한다.
