@@ -43,3 +43,8 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 `일괄 포장`과
 - 출력: `Assemblies/LillyBulkPackHack.dll`
 
 게임 DLL 경로는 상대 경로를 기준으로 해석하며 드라이브 문자를 하드코딩하지 않습니다.
+
+## 소스 파일 구조
+
+- `BulkCommandUtility`는 `Source/BulkCommandUtility.cs` 한 곳에서만 정의합니다.
+- `Source/Utilities/BulkCommandUtility.cs`와 같이 같은 클래스를 다른 경로에 복제하지 마세요. SDK 프로젝트가 `Source/**/*.cs`를 자동 포함하므로 클래스 중복 컴파일 오류가 발생합니다.
