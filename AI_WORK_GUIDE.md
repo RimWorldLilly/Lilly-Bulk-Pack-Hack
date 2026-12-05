@@ -60,10 +60,10 @@
 
 ### 확인 사살
 - 현재 맵의 Downed/non-dead/hostile Pawn만 대상으로 한다.
-- `DefDatabase<DesignationDef>.GetNamedSilentFail("FinishOffDesignation")`로 Allow Tool의 표식을 동적으로 찾는다. 이 Def는 Allow Tool의 `DesignationDefs.xml`에 정의된다.
-- 대상에 `FinishOffDesignation`이 없을 때만 `new Designation(target, finishOffDesignation, null)`을 추가한다. 이미 있는 표식은 중복하지 않는다.
-- Pawn을 고르거나 `JobMaker`, `TryTakeOrderedJob`, `AttackMelee`로 정착민을 직접 배정하지 않는다. Allow Tool의 `WorkGiver_FinishOff`와 `JobDriver_FinishOff`가 표식을 소비해 작업한다.
-- Allow Tool Def가 없으면 명령 버튼 자체가 표시되지 않는다. 실행 메서드에도 방어 검사를 남겨 잘못된 호출을 막는다. `About.xml`은 `UnlimitedHugs.AllowTool`을 `loadAfter`에 둔다(하드 의존성은 아님).
+- `DefDatabase<DesignationDef>.GetNamedSilentFail("KAU_FinishOffDesignation")`로 Keyz' Allow Utilities의 표식을 동적으로 찾는다. 이 Def는 Keyz' Allow Utilities의 `DesignationDefs.xml`에 정의된다.
+- 대상에 `KAU_FinishOffDesignation`이 없을 때만 `new Designation(target, finishOffDesignation, null)`을 추가한다. 이미 있는 표식은 중복하지 않는다.
+- Pawn을 고르거나 `JobMaker`, `TryTakeOrderedJob`, `AttackMelee`로 정착민을 직접 배정하지 않는다. Keyz' Allow Utilities의 `WorkGiver_FinishOff`와 `JobDriver_FinishOff`가 표식을 소비해 작업한다.
+- Keyz' Allow Utilities Def가 없으면 명령 버튼 자체가 표시되지 않는다. 실행 메서드에도 방어 검사를 남겨 잘못된 호출을 막는다. `About.xml`은 `UnlimitedHugs.AllowTool`을 `loadAfter`에 둔다(하드 의존성은 아님).
 
 ### 사냥/도축/길들이기
 - Hunt: AnimalOrWildMan, 감옥 내 죄수 아님, Faction 없음 또는 non-humanlike faction, 기존 Hunt 없음. Vanilla처럼 RemoveAllDesignationsOn 후 Hunt.
