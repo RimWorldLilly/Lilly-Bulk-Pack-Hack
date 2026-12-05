@@ -1,3 +1,6 @@
+v1.10.0
+- Renamed the displayed mod name to Lilly Bulk Actions to reflect the full set of bulk Orders and Zones features. Kept PackageId, Harmony ID, and assembly name unchanged for compatibility.
+
 v1.9.0
 - Added a bilingual Korean/English About.xml description explaining the mod's commands, map-wide behavior, requirements, and important limitations for new users.
 

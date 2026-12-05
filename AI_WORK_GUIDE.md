@@ -1,7 +1,7 @@
 # AI 작업 가이드
 
 ## 프로젝트
-- 모드: Lilly Bulk Pack & Hack
+- 모드 표시 이름: Lilly Bulk Actions (이전 표시 이름: Lilly Bulk Pack & Hack)
 - PackageId / Harmony ID: lilly.bulkpackhack
 - RimWorld 1.7, target net10.0
 

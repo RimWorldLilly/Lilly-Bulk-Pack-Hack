@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Lilly Bulk Pack &amp; Hack</name>
+  <name>Lilly Bulk Actions</name>
   <packageId>lilly.bulkpackhack</packageId>
   <author>Lilly</author>
   <url>https://github.com/RimWorldLilly</url>
@@ -77,5 +77,5 @@ Every bulk button targets the entire current map. Some actions happen immediatel
 Required mod: Harmony
 Supported game: RimWorld 1.7
   ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.9.0</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.10.0</modVersion>
 </ModMetaData>
