@@ -90,6 +90,13 @@ namespace Lilly.BulkPackHack
         {
             get
             {
+                // Allow Tool이 제공하는 FinishOffDesignation이 없으면 확인 사살 명령을 표시하지 않는다.
+                if (Action == BulkActionKind.ExecuteDowned &&
+                    DefDatabase<DesignationDef>.GetNamedSilentFail("FinishOffDesignation") == null)
+                {
+                    return false;
+                }
+
                 if (Action == BulkActionKind.FishingZone)
                 {
                     if (!ModsConfig.OdysseyActive)

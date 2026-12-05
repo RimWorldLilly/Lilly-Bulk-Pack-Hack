@@ -1,3 +1,10 @@
+v1.25.0
+- Hide Bulk Confirm Kill from Architect > Orders when Allow Tool's `FinishOffDesignation` Def is not loaded (Allow Tool missing or inactive).
+- Keep the runtime guard in the action handler and update the designator documentation.
+- Keep the FinishOff work-marker workflow; Allow Tool's work giver selects and assigns colonists.
+- Preserve the existing zero/negative market-value exclusion, including opened empty reward crates when the option is enabled.
+- Updated README and AI handoff documentation.
+
 v1.24.0
 - Changed Bulk Confirm Kill to add Allow Tool's `FinishOffDesignation` work marker instead of assigning `AttackMelee` jobs to drafted pawns.
 - Allow Tool's `WorkGiver_FinishOff` now handles pawn selection and job assignment; shows a localized message if the designation Def is unavailable.

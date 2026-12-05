@@ -1,6 +1,6 @@
 # Lilly Bulk Actions
 
-RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.24.0입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.25.0입니다.
 
 ## Orders 명령
 
@@ -12,7 +12,7 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, 
 | 일괄 다자란 벌목 | 성숙한 수확 가능 나무에 HarvestPlant(목재) 지시 |
 | 일괄 다자란 수확 | 성숙하고 수확량이 있는 Standard 작물에 HarvestPlant 지시 |
 | 일괄 열기 | 소유 세력이 없는 IOpenable 객체에 Open 지시. 관/매장 시설 제외 |
-| 일괄 확인 사살 | 다운된 적대 Pawn에 Allow Tool의 FinishOffDesignation 표식을 추가해 작업 시스템에 위임 (Allow Tool 필요) |
+| 일괄 확인 사살 | Allow Tool이 설치된 경우에만 버튼 표시. 다운된 적대 Pawn에 FinishOffDesignation 표식을 추가해 Allow Tool 작업 시스템에 위임 |
 | 일괄 사냥/도축/길들이기 | 바닐라 Hunt/Slaughter/Tame 조건으로 각각 지시 추가 |
 | 일괄 운반 | designateHaulable이며 유효 저장고에 있지 않은 객체에 Haul 지시 |
 | 일괄 취급 허용 | 자유 정착민에게 Handling 작업 우선순위 3 설정 |
@@ -35,9 +35,9 @@ BulkPack:
 게임 내 옵션 > 모드 설정 > **일괄 포장 설정**에서 추가로 제외할 DefName을 입력하는 기능도 유지됩니다. 같은 설정 화면에서 **시장 가치가 0 이하인 건물 포장 제외**를 켜거나 끌 수 있으며, 기본값은 켜짐입니다. 사용자 설정은 YAML 기본 목록에 합쳐 적용되며, 줄바꿈·쉼표·세미콜론을 지원합니다. DefName 비교는 대소문자를 구분하지 않습니다.
 
 ### 중요한 동작
-- 포장은 현재 맵의 ThingDef.Minifiable 건물만 검색합니다. 모드 설정이 켜져 있으면 시장 가치가 0 이하인 건물은 예외 없이 제외합니다. 미개봉 상태에서 확인되지 않은 내용물이 남은 상자는 점유 불가로 제외합니다. 미소유 건물은 바닐라와 같이 `ClaimableBy(Faction.OfPlayer)`가 허용하거나 `alwaysUninstallable`인 경우에만 대상으로 삼습니다. 열기 전 점유가 불가능한 상자 등은 제외합니다. 적대 소유 건물은 기존 동작대로 대상에 포함합니다. 실제 작업은 WorkGiver_Uninstall이 수행합니다.
+- 포장은 현재 맵의 ThingDef.Minifiable 건물만 검색합니다. 모드 설정이 켜져 있으면 시장 가치가 0 이하인 건물은 예외 없이 제외합니다. 개봉된 보상 상자도 이 시장 가치 조건을 우회하지 않습니다. 미개봉 상태에서 확인되지 않은 내용물이 남은 상자는 점유 불가로 제외합니다. 미소유 건물은 바닐라와 같이 `ClaimableBy(Faction.OfPlayer)`가 허용하거나 `alwaysUninstallable`인 경우에만 대상으로 삼습니다. 열기 전 점유가 불가능한 상자 등은 제외합니다. 적대 소유 건물은 기존 동작대로 대상에 포함합니다. 실제 작업은 WorkGiver_Uninstall이 수행합니다.
 - 열기는 `IOpenable.CanOpen`인 객체를 대상으로 합니다. 일반 상자는 무소유만 열며, 실제 관·매장 시설(`Building_CorpseCasket`, `Building_CryptosleepCasket`)은 플레이어 소유인 경우에만 제외합니다. 보상 상자인 `Building_Crate`는 `Building_Casket`의 하위 클래스이지만 관으로 분류하지 않습니다.
-- 확인 사살은 Allow Tool의 `FinishOffDesignation` 표식만 추가합니다. Allow Tool의 `WorkGiver_FinishOff`가 표식 대상을 찾아 작업 우선순위에 따라 정착민에게 배정합니다. 이 명령 자체는 Pawn에 직접 Job을 지정하지 않습니다. Allow Tool이 필요합니다.
+- 확인 사살 버튼은 Allow Tool의 `FinishOffDesignation` Def가 존재할 때만 표시됩니다. 버튼 실행 시 다운된 적대 Pawn에 표식만 추가하며, Allow Tool의 `WorkGiver_FinishOff`가 작업 우선순위에 따라 정착민을 선택하고 작업을 배정합니다. 이 명령 자체는 Pawn에 직접 Job을 지정하지 않습니다. Allow Tool이 비활성화되었거나 설치되지 않았다면 버튼도 표시되지 않습니다.
 - 취급 허용은 현재 맵의 자유 정착민 중 Handling 작업이 꺼진 Pawn의 우선순위를 3으로 변경합니다.
 - 일괄 취소는 designateCancelable인 지시와 플레이어 소유 Blueprint/Frame만 취소합니다. 구역과 완성된 건물은 삭제하지 않습니다.
 

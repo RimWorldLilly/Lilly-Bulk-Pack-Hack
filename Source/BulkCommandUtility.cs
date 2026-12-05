@@ -518,7 +518,8 @@ namespace Lilly.BulkPackHack
         }
 
         /// <summary>
-        /// 쓰러진 적대 Pawn마다 플레이어가 직접 조종 중인 초안 상태 근접 전투원에게 확인 사살 작업을 배정한다.
+        /// 쓰러진 적대 Pawn에 Allow Tool의 확인 사살 작업 표식만 추가한다.
+        /// 실제 작업자 선택과 작업 배정은 Allow Tool이 처리한다.
         /// </summary>
         private static void ExecuteDownedHostiles(Map map)
         {

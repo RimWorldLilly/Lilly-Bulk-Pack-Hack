@@ -33,7 +33,7 @@
 - ThingDef.Minifiable인 Building만 검사한다.
 - Faction이 null 또는 플레이어에게 Hostile인 건물만 대상. 미소유 건물은 vanilla `Designator_Uninstall.CanDesignateThing` 조건을 따라 `building.def.building.alwaysUninstallable`이 아니면 `ClaimableBy(Faction.OfPlayer).Accepted`가 true여야 한다. 점유 불가 상자/컨테이너는 제외하고 `excludedNotClaimableCount`에 반영한다. 적대 소유 건물은 기존 모드 기능 요구에 따라 계속 허용한다. 대상으로 선택되면 `SetFaction(Faction.OfPlayer, null)` 후 `DesignationDefOf.Uninstall` 추가.
 - `Building_Crate`에 내용물이 남아 있고 `ClaimableBy(Faction.OfPlayer)`가 거부하면 소유 세력과 관계없이 미개봉 상자로 판단해 제외한다(`excludedNotClaimableCount` 및 `excludedUnopenedCrateCount`).
-- `SkipZeroMarketValueBuildings`가 true이면 예외 없이 `building.MarketValue <= 0f`인 건물을 제외한다. 빈 `Building_Crate`도 예외가 아니다. 기본값은 true.
+- `SkipZeroMarketValueBuildings`가 true이면 예외 없이 `building.MarketValue <= 0f`인 건물을 제외한다. 개봉된 빈 `Building_Crate`도 예외가 아니다. 기본값은 true.
 - 열린 빈 보상 상자는 시장 가치 0 제외 옵션을 우회해 재포장할 수 있다. 이 예외는 `Building_Crate`에 한정한다.
 - 기본 제외 ThingDef DefName은 `Config/BulkActionExclusions.yml`의 `BulkPack.ExcludedDefNames`에서 읽는다. `BulkPackHackSettings.GetExcludedPackDefNames()`는 YAML 기본 목록과 사용자 추가 목록을 대소문자 무시 HashSet으로 합쳐 제공한다. 설정 파일은 `BulkActionExclusionConfig`가 ModContentPack.RootDir 기준으로 읽는다. YAML 최상위 액션 섹션 구조는 다른 일괄 명령으로 확장할 수 있으며, 현재 실제 적용은 BulkPack만 연결되어 있다. 사용자는 게임 설정창에서 개인 추가 목록도 관리할 수 있다.
 - 작업량 0, Frame, 기존 Uninstall, Deconstruct 충돌은 제외. 점유 불가 제외 수는 포장 결과의 마지막 인자 `{12}`로 표시.
@@ -63,7 +63,7 @@
 - `DefDatabase<DesignationDef>.GetNamedSilentFail("FinishOffDesignation")`로 Allow Tool의 표식을 동적으로 찾는다. 이 Def는 Allow Tool의 `DesignationDefs.xml`에 정의된다.
 - 대상에 `FinishOffDesignation`이 없을 때만 `new Designation(target, finishOffDesignation, null)`을 추가한다. 이미 있는 표식은 중복하지 않는다.
 - Pawn을 고르거나 `JobMaker`, `TryTakeOrderedJob`, `AttackMelee`로 정착민을 직접 배정하지 않는다. Allow Tool의 `WorkGiver_FinishOff`와 `JobDriver_FinishOff`가 표식을 소비해 작업한다.
-- Allow Tool Def가 없으면 번역된 안내 메시지를 표시하고 종료한다. `About.xml`은 `UnlimitedHugs.AllowTool`을 `loadAfter`에 둔다(하드 의존성은 아님).
+- Allow Tool Def가 없으면 명령 버튼 자체가 표시되지 않는다. 실행 메서드에도 방어 검사를 남겨 잘못된 호출을 막는다. `About.xml`은 `UnlimitedHugs.AllowTool`을 `loadAfter`에 둔다(하드 의존성은 아님).
 
 ### 사냥/도축/길들이기
 - Hunt: AnimalOrWildMan, 감옥 내 죄수 아님, Faction 없음 또는 non-humanlike faction, 기존 Hunt 없음. Vanilla처럼 RemoveAllDesignationsOn 후 Hunt.
