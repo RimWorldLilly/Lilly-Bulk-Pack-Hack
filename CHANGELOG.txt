@@ -1,3 +1,9 @@
+v1.26.0
+- Fixed Bulk Confirm Kill integration with Keyz' Allow Utilities (package ID: keyz182.KeyzAllowUtilities).
+- Use the actual designation DefName `KAU_FinishOffDesignation`; the previous generic `FinishOffDesignation` lookup was incorrect.
+- Add Keyz' Allow Utilities to loadAfter and update bilingual warning messages and handoff documentation.
+- Keep the work-marker-only workflow; Keyz' WorkGiver_FinishOff selects and assigns colonists.
+
 v1.25.0
 - Hide Bulk Confirm Kill from Architect > Orders when Allow Tool's `FinishOffDesignation` Def is not loaded (Allow Tool missing or inactive).
 - Keep the runtime guard in the action handler and update the designator documentation.
