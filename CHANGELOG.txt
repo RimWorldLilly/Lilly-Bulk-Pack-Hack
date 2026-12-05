@@ -5,6 +5,12 @@ v1.8.0
 - Changed the Bulk Allow Handling button icon from the Tame icon to the vanilla Adopt animal icon to distinguish it from Bulk Tame.
 
 v1.7.0
+
+테스
+
+----------------------------------------
+
+v1.7.0
 - Fixed fishing-zone command compilation by resolving the Odyssey Fishing research Def through DefDatabase instead of a missing ResearchProjectDefOf field.
 - Replaced the obsolete object-array Translator.Translate call with the NamedArgument-based TranslatorFormattedStringExtensions API.
 
