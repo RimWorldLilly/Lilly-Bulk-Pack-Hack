@@ -11,7 +11,7 @@
 - Zone: Designator_BulkAction의 낚시/재배 구역 Action. 바닐라 DefName은 정확히 `Zone`이며 DefOf 필드는 `DesignationCategoryDefOf.Zone`이다. Architect 화면의 한글 탭 이름이 '구역'이더라도 DefName에 복수형 `Zones`를 쓰지 않는다.
 - Designator_BulkAction은 BulkActionKind로 종류를 구분한다. 중복 Action은 추가하지 않는다.
 - 모든 버튼은 isOrder=true, CanDesignateCell=false, ProcessInput에서 Find.CurrentMap을 전달한다.
-- 낚시 구역은 Odyssey 및 Fishing 연구 해금 시에만 Visible=true.
+- 낚시 구역은 Odyssey 활성화가 필요하다. 신 모드에서는 연구 조건을 우회하며, 일반 모드에서는 `DefDatabase<ResearchProjectDef>.GetNamedSilentFail("Fishing")`로 연구 Def를 조회해 존재하고 완료된 경우에만 표시한다. `ResearchProjectDefOf.Fishing` 필드는 현재 게임 API에 없으므로 사용하지 않는다.
 
 ## 구현 규칙
 
@@ -68,6 +68,7 @@
 ## 번역
 - 신규 버튼 키와 Report 키는 Korean/English Keyed XML 양쪽에 유지.
 - Report에 전달하는 인자 수와 번역 placeholder 개수를 일치시킨다.
+- 객체 배열을 `Translator.Translate(string, params object[])`에 직접 전달하지 않는다. `NamedArgument[]`로 변환한 뒤 `key.Translate(namedArgs)`를 사용해 최신 `TranslatorFormattedStringExtensions` API를 호출한다. 번역 파일의 `{0}`, `{1}` 형식은 배열 순서에 대응한다.
 
 ## 빌드 규칙
 - 모든 코드 Source/ 아래. SDK default Compile glob으로 중복 클래스 복사 금지.

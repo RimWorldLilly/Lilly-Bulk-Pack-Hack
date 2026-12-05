@@ -1,6 +1,6 @@
 # Lilly Bulk Pack & Hack
 
-RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.7.0입니다.
 
 ## Orders 명령
 
@@ -31,7 +31,7 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, 
 - 일괄 낚시 구역: 낚시 가능한 담수/해수 셀을 분리해 연결 영역마다 Zone_Fishing 생성. Odyssey 및 낚시 연구 필요.
 - 일괄 재배구역(비옥함): 비옥도 1.0 초과인 재배 가능 셀.
 - 일괄 재배구역(일반): 바닐라 재배 최소 비옥도 이상, 1.0 이하인 셀.
-- 모든 구역 명령은 현재 맵 전체를 검색하고 기존 구역 및 바닐라 IsZoneableCell 검사에 걸리는 셀은 건너뜁니다.
+- 모든 구역 명령은 현재 맵 전체를 검색하고 기존 구역 및 바닐라 IsZoneableCell 검사에 걸리는 셀은 건너뜁니다. 낚시 구역 표시 여부는 Odyssey 활성화 및 `Fishing` 연구 Def의 완료 상태를 확인하며, 신 모드에서는 연구 조건을 우회합니다.
 
 ## 빌드
 모드 루트에서 Build.bat을 실행합니다. Target Framework는 net10.0, .NET SDK 10 또는 11입니다. Assembly-CSharp.dll과 UnityStubs.dll은 RimWorld 설치 루트, Harmony는 2009463077/1.7/Assemblies/0Harmony.dll을 참조합니다. 소스 프로젝트는 Source/Mod.csproj, 출력은 Assemblies/LillyBulkPackHack.dll입니다. 게임 DLL 경로는 상대 경로를 기준으로 해석하며 드라이브 문자를 하드코딩하지 않습니다.

@@ -1016,8 +1016,12 @@ namespace Lilly.BulkPackHack
         private static void Report(string key, object[] args, int successes)
         {
             SoundDefOf.Tick_High.PlayOneShotOnCamera(null);
+            NamedArgument[] namedArgs = args
+                .Select((arg, index) => new NamedArgument(arg, index.ToString()))
+                .ToArray();
+
             Messages.Message(
-                key.Translate(args),
+                key.Translate(namedArgs),
                 successes > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.RejectInput,
                 false);
         }

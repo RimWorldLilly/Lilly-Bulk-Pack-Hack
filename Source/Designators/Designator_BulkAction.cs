@@ -92,8 +92,20 @@ namespace Lilly.BulkPackHack
             {
                 if (Action == BulkActionKind.FishingZone)
                 {
-                    return ModsConfig.OdysseyActive &&
-                           (ResearchProjectDefOf.Fishing.IsFinished || DebugSettings.godMode);
+                    if (!ModsConfig.OdysseyActive)
+                    {
+                        return false;
+                    }
+
+                    if (DebugSettings.godMode)
+                    {
+                        return true;
+                    }
+
+                    // Fishing research is supplied by Odyssey and is not exposed by every game's ResearchProjectDefOf build.
+                    ResearchProjectDef fishingResearch =
+                        DefDatabase<ResearchProjectDef>.GetNamedSilentFail("Fishing");
+                    return fishingResearch != null && fishingResearch.IsFinished;
                 }
 
                 return true;

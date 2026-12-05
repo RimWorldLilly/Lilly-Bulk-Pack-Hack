@@ -1,3 +1,7 @@
+v1.7.0
+- Fixed fishing-zone command compilation by resolving the Odyssey Fishing research Def through DefDatabase instead of a missing ResearchProjectDefOf field.
+- Replaced the obsolete object-array Translator.Translate call with the NamedArgument-based TranslatorFormattedStringExtensions API.
+
 v1.6.0
 - Fixed bulk zone command registration to use the vanilla designation category DefName "Zone" (DesignationCategoryDefOf.Zone), not "Zones".
 
