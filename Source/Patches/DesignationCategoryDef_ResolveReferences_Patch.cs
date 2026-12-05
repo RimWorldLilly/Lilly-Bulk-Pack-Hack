@@ -1,38 +1,50 @@
-using System;
-using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using Verse;
 
 namespace Lilly.BulkPackHack.Patches
 {
     /// <summary>
-    /// Architect > Orders에 일괄 포장 및 일괄 해킹 명령을 등록한다.
+    /// Vanilla ResolveReferences schedules ResolveDesignators for later execution.
+    /// Add the commands after vanilla has rebuilt its resolved designator list,
+    /// so Architect > Orders receives the actual command instances.
     /// </summary>
-    [HarmonyPatch(typeof(DesignationCategoryDef), nameof(DesignationCategoryDef.ResolveReferences))]
-    internal static class DesignationCategoryDef_ResolveReferences_Patch
+    [HarmonyPatch(typeof(DesignationCategoryDef), "ResolveDesignators")]
+    internal static class DesignationCategoryDef_ResolveDesignators_Patch
     {
-        private static void Prefix(DesignationCategoryDef __instance)
+        private static void Postfix(DesignationCategoryDef __instance)
         {
             if (__instance == null || __instance.defName != "Orders")
             {
                 return;
             }
 
-            if (__instance.specialDesignatorClasses == null)
+            var resolved = __instance.AllResolvedDesignators;
+            if (resolved == null)
             {
-                __instance.specialDesignatorClasses = new List<Type>();
+                Log.Error("[Lilly Bulk Pack & Hack] Orders has no resolved designator list.");
+                return;
             }
 
-            AddDesignator(typeof(Designator_BulkPack), __instance.specialDesignatorClasses);
-            AddDesignator(typeof(Designator_BulkHack), __instance.specialDesignatorClasses);
-        }
-
-        private static void AddDesignator(Type type, List<Type> designators)
-        {
-            if (!designators.Contains(type))
+            if (!resolved.Any(designator => designator is Designator_BulkPack))
             {
-                designators.Add(type);
+                Designator_BulkPack pack = new Designator_BulkPack
+                {
+                    isOrder = true
+                };
+                resolved.Add(pack);
             }
+
+            if (!resolved.Any(designator => designator is Designator_BulkHack))
+            {
+                Designator_BulkHack hack = new Designator_BulkHack
+                {
+                    isOrder = true
+                };
+                resolved.Add(hack);
+            }
+
+            Log.Message("[Lilly Bulk Pack & Hack] Registered bulk pack and bulk hack commands in Architect > Orders.");
         }
     }
 }
