@@ -42,3 +42,8 @@
 - 포장: 소유권 없음/적대 객체 포함, 플레이어/중립/우호 객체 제외, Pawn 제외, 포털/출구/고대 저장고 사다리 제외, 기존 포장 대기 목록 보존 확인.
 - `MapPortal.leftToLoad`에만 항목이 추가되고, 포장 창이나 Pawn 선택이 자동으로 발생하지 않는지 확인.
 - 해킹: 미해킹/비잠금/비원격 객체만 해킹되는지 확인.
+
+## 중복 클래스 방지
+- `BulkCommandUtility` 구현은 `Source/BulkCommandUtility.cs` 한 곳에만 둔다.
+- `Mod.csproj`는 SDK 기본 Compile glob으로 `Source/` 아래의 C# 파일을 자동 포함한다. 같은 구현을 `Source/Utilities/` 등 다른 폴더에 복사하지 않는다.
+- 기존 Designator의 호출 메서드(`QueuePackableUnownedAndHostile`, `HackAllOnCurrentMap`)와 이름을 맞춘다.
