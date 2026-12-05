@@ -1,3 +1,6 @@
+v1.16.0
+- Simplified YAML quoted-value handling in the exclusion-list parser to keep the parser code straightforward and safe to maintain.
+
 v1.15.0
 - Moved default exclusion names out of C# and into editable `Config/BulkActionExclusions.yml`.
 - Added a reusable action-keyed YAML structure with `ExcludedDefNames` sections prepared for all current bulk actions; only BulkPack is currently wired to apply the list.

@@ -147,11 +147,18 @@ namespace Lilly.BulkPackHack
             string rawName)
         {
             string name = rawName.Trim();
-            if (name.Length >= 2 &&
-                ((name[0] == '"' && name[name.Length - 1] == '"') ||
-                 (name[0] == '\'' && name[name.Length - 1] == '\''))
+            if (name.Length >= 2)
             {
-                name = name.Substring(1, name.Length - 2).Trim();
+                char first = name[0];
+                char last = name[name.Length - 1];
+                bool wrappedInQuotes =
+                    (first == '"' && last == '"') ||
+                    (first == '\'' && last == '\'');
+
+                if (wrappedInQuotes)
+                {
+                    name = name.Substring(1, name.Length - 2).Trim();
+                }
             }
 
             if (string.IsNullOrWhiteSpace(name))
