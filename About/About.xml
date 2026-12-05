@@ -14,6 +14,68 @@
     </li>
   </modDependencies>
   <loadAfter><li>brrainz.harmony</li></loadAfter>
-  <description>Architect 명령 및 구역 메뉴에 다양한 일괄 작업을 추가합니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.8.0</modVersion>
+  <description><![CDATA[
+[한국어]
+현재 열려 있는 지도 전체를 한 번에 검사해 여러 작업을 실행하거나 바닐라 작업 지시를 일괄 추가하는 모드입니다.
+
+사용 방법
+게임에서 Architect(건축) 메뉴의 Orders(명령) 또는 Zones(구역) 탭을 열고 원하는 일괄 버튼을 클릭하세요. 별도로 영역을 드래그할 필요 없이 현재 지도의 모든 대상과 셀을 검사합니다. 조건에 맞지 않는 대상, 이미 처리된 대상, 기존 구역이 있는 셀 등은 자동으로 건너뜁니다.
+
+명령 메뉴 (Orders)
+• 일괄 포장: 소유권이 없거나 적대 세력이 소유한 포장 가능 건물에 바닐라 설치 해제(Uninstall) 지시를 추가합니다. 정착민이 실제 포장 작업을 수행하며, 플레이어·중립·우호 세력의 건물은 제외합니다.
+• 일괄 해킹: 해킹 가능하고 잠기지 않았으며 원격 전용이 아닌 대상을 즉시 해킹합니다.
+• 일괄 채굴: 채굴 가능한 광물과 벽에 바닐라 채굴 지시를 추가합니다.
+• 일괄 다자란 벌목 / 일괄 다자란 수확: 수확 가능한 성숙한 나무 또는 수확량이 있는 성숙한 일반 작물에 바닐라 수확 지시를 추가합니다.
+• 일괄 열기: 소유 세력이 없는 열 수 있는 대상에 열기 지시를 추가합니다. 관과 매장 시설은 제외합니다.
+• 일괄 확인 사살: 쓰러진 적대 대상에게 초안 상태의 플레이어 근접 전투원이 공격 작업을 수행하도록 배정합니다. 즉시 처형하는 기능은 아닙니다.
+• 일괄 사냥 / 도축 / 길들이기: 바닐라 조건에 맞는 동물과 대상을 찾아 각각 사냥·도축·길들이기 지시를 추가합니다.
+• 일괄 운반: 운반 가능한 물건 중 유효한 저장고에 이미 들어 있지 않은 물건에 운반 지시를 추가합니다.
+• 일괄 취급 허용: 현재 지도에 있는 자유 정착민의 동물 취급(Handling) 작업 우선순위를 기본값인 3으로 설정합니다. 취급 작업이 불가능한 정착민은 제외합니다.
+• 일괄 점거: 플레이어 세력이 소유권을 주장할 수 있는 대상을 플레이어 소유로 변경합니다.
+• 일괄 제초: 야생 비수목 식물에 제초 지시를 추가합니다. 재배 중인 작물과 성숙한 일반 수확 작물은 보존합니다.
+• 일괄 취소: 취소 가능한 작업 지시와 플레이어 소유 청사진·건설 프레임을 취소합니다. 완성된 건물과 구역은 삭제하지 않습니다.
+
+구역 메뉴 (Zones)
+• 일괄 낚시 구역: 낚시 가능한 담수와 해수를 구분해 낚시 구역을 생성합니다. Odyssey 확장과 낚시 연구가 필요합니다.
+• 일괄 재배구역(비옥함): 비옥도 1.0 초과인 재배 가능 셀에 구역을 생성합니다.
+• 일괄 재배구역(일반): 바닐라 재배 최소 비옥도 이상이고 1.0 이하인 셀에 구역을 생성합니다.
+
+참고
+일괄 버튼은 현재 지도 전체를 대상으로 합니다. 해킹처럼 즉시 처리되는 기능도 있고, 채굴·수확·운반·포장 등처럼 바닐라 작업 지시만 등록하여 정착민이 작업하도록 하는 기능도 있습니다. 낚시 구역 기능을 제외한 기본 기능은 Odyssey가 없어도 사용할 수 있습니다.
+
+필수 모드: Harmony
+지원 게임: RimWorld 1.7
+
+[English]
+Scan the entire currently open map to perform bulk actions or add vanilla work designations to every eligible target at once.
+
+How to use
+Open Architect, then choose Orders or Zones and click the bulk-action button you need. You do not need to drag-select an area: each command scans the current map. Targets that do not meet the vanilla requirements, have already been processed, or are inside an existing zone are skipped.
+
+Orders
+• Bulk Pack: Adds vanilla Uninstall designations to minifiable buildings that are unowned or owned by a hostile faction. Colonists perform the actual uninstall work. Player-owned, neutral, and allied buildings are excluded.
+• Bulk Hack: Immediately hacks eligible objects that are not hacked, locked out, or remote-only.
+• Bulk Mine: Adds vanilla mining designations to mineable walls and objects.
+• Bulk Mature Tree Harvest / Bulk Mature Crop Harvest: Adds vanilla harvest designations to mature harvestable trees or mature standard crops that can yield.
+• Bulk Open: Adds Open designations only to openable objects with no faction owner. Caskets and burial structures are excluded.
+• Bulk Confirm Kill: Assigns drafted player-controlled melee fighters to attack downed hostile pawns. This schedules an attack job; it does not instantly execute the target.
+• Bulk Hunt / Slaughter / Tame: Adds the corresponding vanilla designations to targets accepted by the game's hunt, slaughter, and tame rules.
+• Bulk Haul: Adds Haul designations to haulable things that are not already in valid storage.
+• Bulk Allow Handling: Sets Handling work to the default priority (3) for free colonists on the current map. Colonists incapable of Handling are skipped.
+• Bulk Claim: Changes claimable objects accepted by the vanilla claim rules to player ownership.
+• Bulk Weed Clearing: Adds CutPlant designations to wild non-tree plants while preserving sown crops and mature standard harvest crops.
+• Bulk Cancel: Cancels cancelable designations and player-owned blueprints/frames. It does not remove completed buildings or zones.
+
+Zones
+• Bulk Fishing Zone: Creates fishing zones on fishable freshwater and saltwater cells separately. Requires the Odyssey expansion and Fishing research.
+• Bulk Growing Zone (Fertile): Creates growing zones on eligible cells with fertility above 1.0.
+• Bulk Growing Zone (Normal): Creates growing zones on eligible cells from the vanilla minimum growing fertility through 1.0.
+
+Notes
+Every bulk button targets the entire current map. Some actions happen immediately, while others only add vanilla designations so colonists can carry out the work. All core features except fishing zones are available without Odyssey.
+
+Required mod: Harmony
+Supported game: RimWorld 1.7
+  ]]></description>
+  <modVersion IgnoreIfNoMatchingField="True">1.9.0</modVersion>
 </ModMetaData>

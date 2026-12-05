@@ -65,6 +65,12 @@
 - ZoneAt null, IsZoneableCell 통과. 연결 component마다 Zone_Growing 생성.
 - Zone_Growing.AddCell은 바닐라 plant warning을 발생시킬 수 있다.
 
+## About.xml 설명
+- `About/About.xml`의 `<description>`은 `ModMetaData.Description`에서 일반 문자열로 반환되며 `Languages/*/Keyed` 번역 키가 자동 적용되지 않는다.
+- `<descriptionsByVersion>`은 언어별이 아니라 게임 버전별 설명을 지정하는 기능이다.
+- 언어별 About 설명이 필요한 경우 별도 런타임 코드/모드 매니저 패치 없이는 구현하지 않는다. 현재 프로젝트는 모드 목록에서 모든 사용자가 읽을 수 있도록 `<description>`에 한국어와 영어를 함께 작성한다.
+- 처음 보는 사용자에게 사용 방법, 메뉴 위치, 각 명령의 효과, 현재 지도 전체 대상이라는 점, 즉시 실행과 바닐라 작업 지시의 차이, DLC/의존성을 설명한다.
+
 ## 번역
 - 신규 버튼 키와 Report 키는 Korean/English Keyed XML 양쪽에 유지.
 - Report에 전달하는 인자 수와 번역 placeholder 개수를 일치시킨다.

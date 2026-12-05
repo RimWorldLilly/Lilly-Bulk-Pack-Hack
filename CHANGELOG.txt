@@ -1,3 +1,6 @@
+v1.9.0
+- Added a bilingual Korean/English About.xml description explaining the mod's commands, map-wide behavior, requirements, and important limitations for new users.
+
 v1.8.0
 - Changed the Bulk Allow Handling button icon from the Tame icon to the vanilla Adopt animal icon to distinguish it from Bulk Tame.
 
