@@ -90,9 +90,9 @@ namespace Lilly.BulkPackHack
         {
             get
             {
-                // Allow Tool이 제공하는 FinishOffDesignation이 없으면 확인 사살 명령을 표시하지 않는다.
+                // Keyz' Allow Utilities가 제공하는 KAU_FinishOffDesignation이 없으면 확인 사살 명령을 표시하지 않는다.
                 if (Action == BulkActionKind.ExecuteDowned &&
-                    DefDatabase<DesignationDef>.GetNamedSilentFail("FinishOffDesignation") == null)
+                    DefDatabase<DesignationDef>.GetNamedSilentFail("KAU_FinishOffDesignation") == null)
                 {
                     return false;
                 }
