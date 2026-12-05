@@ -53,7 +53,7 @@ namespace Lilly.BulkPackHack
                     Configure("Lilly_BPH_Haul", "UI/Designators/Haul", -90f);
                     break;
                 case BulkActionKind.EnableHandling:
-                    Configure("Lilly_BPH_Handling", "UI/Designators/Tame", -89f);
+                    Configure("Lilly_BPH_Handling", "UI/Designators/Adopt", -89f);
                     break;
                 case BulkActionKind.Claim:
                     Configure("Lilly_BPH_Claim", "UI/Designators/Claim", -88f);

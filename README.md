@@ -1,6 +1,6 @@
 # Lilly Bulk Pack & Hack
 
-RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.7.0입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.8.0입니다.
 
 ## Orders 명령
 
@@ -15,7 +15,7 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, 
 | 일괄 확인 사살 | 쓰러진 적대 Pawn에게 초안 상태 플레이어 근접 전투원의 AttackMelee 작업 배정 |
 | 일괄 사냥/도축/길들이기 | 바닐라 Hunt/Slaughter/Tame 조건으로 각각 지시 추가 |
 | 일괄 운반 | designateHaulable이며 유효 저장고에 있지 않은 객체에 Haul 지시 |
-| 일괄 취급 허용 | 자유 정착민에게 Handling 작업 우선순위 3 설정 |
+| 일괄 취급 허용 | 자유 정착민에게 Handling 작업 우선순위 3 설정 (동물 입양 아이콘 사용) |
 | 일괄 점거 | ClaimableBy가 허용하는 객체를 플레이어 소유로 변경 |
 | 일괄 제초 | 야생 비수목 식물에 CutPlant 지시. 재배 작물과 성숙한 표준 수확 작물 보존 |
 | 일괄 취소 | 취소 가능 지시 및 플레이어 소유 Blueprint/Frame 취소 |

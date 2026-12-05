@@ -50,7 +50,7 @@
 
 ### 운반/취급 허용/점거
 - Haul: designateHaulable true, IsInValidStorage false, DesignationDefOf.Haul.
-- Handling: FreeColonistsSpawned 중 workSettings 존재, Handling disabled 아님, priority 0일 때 Pawn_WorkSettings.DefaultPriority 설정.
+- Handling: FreeColonistsSpawned 중 workSettings 존재, Handling disabled 아님, priority 0일 때 Pawn_WorkSettings.DefaultPriority 설정. 버튼 아이콘은 길들이기와 구분되도록 바닐라 `UI/Designators/Adopt`를 사용한다. `UI/Designators/Tame` 재사용 금지.
 - Claim: Faction != player, ClaimableBy(player).Accepted, SetFaction(player,null), OccupiedRect에 MetaPuffs.
 
 ### 취소
