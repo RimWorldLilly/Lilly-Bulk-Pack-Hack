@@ -22,7 +22,7 @@
 게임에서 Architect(건축) 메뉴의 Orders(명령) 또는 Zones(구역) 탭을 열고 원하는 일괄 버튼을 클릭하세요. 별도로 영역을 드래그할 필요 없이 현재 지도의 모든 대상과 셀을 검사합니다. 조건에 맞지 않는 대상, 이미 처리된 대상, 기존 구역이 있는 셀 등은 자동으로 건너뜁니다.
 
 명령 메뉴 (Orders)
-• 일괄 포장: 소유권이 없거나 적대 세력이 소유한 포장 가능 건물에 바닐라 설치 해제(Uninstall) 지시를 추가합니다. 정착민이 실제 포장 작업을 수행하며, 플레이어·중립·우호 세력의 건물은 제외합니다.
+• 일괄 포장: 점유 가능한 미소유 건물 또는 적대 세력 소유의 포장 가능 건물에 바닐라 설치 해제(Uninstall) 지시를 추가합니다. 열리지 않아 점유할 수 없는 상자 등은 제외합니다. 정착민이 실제 포장 작업을 수행합니다.
 • 일괄 해킹: 해킹 가능하고 잠기지 않았으며 원격 전용이 아닌 대상을 즉시 해킹합니다.
 • 일괄 채굴: 채굴 가능한 광물과 벽에 바닐라 채굴 지시를 추가합니다.
 • 일괄 다자란 벌목 / 일괄 다자란 수확: 수확 가능한 성숙한 나무 또는 수확량이 있는 성숙한 일반 작물에 바닐라 수확 지시를 추가합니다.
@@ -56,7 +56,7 @@ How to use
 Open Architect, then choose Orders or Zones and click the bulk-action button you need. You do not need to drag-select an area: each command scans the current map. Targets that do not meet the vanilla requirements, have already been processed, or are inside an existing zone are skipped.
 
 Orders
-• Bulk Pack: Adds vanilla Uninstall designations to minifiable buildings that are unowned or owned by a hostile faction. Colonists perform the actual uninstall work. Player-owned, neutral, and allied buildings are excluded.
+• Bulk Pack: Adds vanilla Uninstall designations to claimable unowned buildings or hostile-faction buildings. Sealed containers that cannot yet be claimed are skipped. Colonists perform the actual uninstall work.
 • Bulk Hack: Immediately hacks eligible objects that are not hacked, locked out, or remote-only.
 • Bulk Mine: Adds vanilla mining designations to mineable walls and objects.
 • Bulk Mature Tree Harvest / Bulk Mature Crop Harvest: Adds vanilla harvest designations to mature harvestable trees or mature standard crops that can yield.
@@ -83,5 +83,5 @@ Every bulk button targets the entire current map. Some actions happen immediatel
 Required mod: Harmony
 Supported game: RimWorld 1.7
   ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.19.0</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.20.0</modVersion>
 </ModMetaData>

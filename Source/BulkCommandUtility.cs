@@ -91,9 +91,9 @@ namespace Lilly.BulkPackHack
             List<Building> eligibleTargets = new List<Building>();
             HashSet<string> excludedPackDefNames = BulkPackHackMod.Settings != null
                 ? BulkPackHackMod.Settings.GetExcludedPackDefNames()
-                : new HashSet<string>(
-                    BulkPackHackSettings.DefaultExcludedPackDefNames,
-                    StringComparer.OrdinalIgnoreCase);
+                : BulkPackHackMod.ExclusionConfig != null
+                    ? BulkPackHackMod.ExclusionConfig.GetExcludedDefNames("BulkPack")
+                    : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             int minifiableBuildingCount = 0;
             int excludedByDefNameCount = 0;
@@ -101,6 +101,7 @@ namespace Lilly.BulkPackHack
             int hostileOwnedCount = 0;
             int neutralOwnedCount = 0;
             int unownedCount = 0;
+            int excludedNotClaimableCount = 0;
             int excludedNoWorkCount = 0;
             int alreadyDesignatedCount = 0;
             int deconstructConflictCount = 0;
@@ -127,7 +128,18 @@ namespace Lilly.BulkPackHack
                 if (owner == null)
                 {
                     unownedCount++;
-                    eligibleOwner = true;
+
+                    // Match vanilla Designator_Uninstall.CanDesignateThing:
+                    // unowned buildings must be claimable unless their Def is always uninstallable.
+                    bool alwaysUninstallable = building.def.building != null &&
+                                               building.def.building.alwaysUninstallable;
+                    eligibleOwner = alwaysUninstallable ||
+                                    building.ClaimableBy(Faction.OfPlayer).Accepted;
+
+                    if (!eligibleOwner)
+                    {
+                        excludedNotClaimableCount++;
+                    }
                 }
                 else if (owner == Faction.OfPlayer)
                 {
@@ -205,7 +217,8 @@ namespace Lilly.BulkPackHack
                 alreadyDesignatedCount,
                 excludedNoWorkCount,
                 deconstructConflictCount,
-                excludedByDefNameCount);
+                excludedByDefNameCount,
+                excludedNotClaimableCount);
 
             Messages.Message(
                 report,

@@ -1,3 +1,9 @@
+v1.20.0
+- Matched vanilla uninstall eligibility for unowned buildings: require `ClaimableBy(Faction.OfPlayer)` unless the Def sets `alwaysUninstallable`.
+- Prevented sealed/unopened containers that cannot yet be claimed from receiving Bulk Pack uninstall designations; added a separate report count.
+- Kept the existing hostile-faction bulk-pack behavior.
+- Removed the stale reference to the deleted `BulkPackHackSettings.DefaultExcludedPackDefNames` field and use the YAML exclusion config fallback.
+
 v1.19.0
 - Replaced the damaged confirm-kill asset with a freshly re-encoded 64x64 PNG extracted from the owner's original confirm-kill icon screenshot. Verified the PNG blob hash against the local PNG bytes before committing.
 
