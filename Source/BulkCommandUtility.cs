@@ -12,8 +12,8 @@ namespace Lilly.BulkPackHack
     internal static class BulkCommandUtility
     {
         /// <summary>
-        /// 바닐라의 HaulableEver 그룹을 기준으로 포장 가능한 물체를 찾는다.
-        /// 소유자 없음/적대 세력 소유 대상만 기존 포털의 포장 대기 목록에 추가한다.
+        /// Minifiable 건물에 바닐라 Uninstall 지시만 추가한다.
+        /// 실제 포장 작업은 바닐라 WorkGiver_Uninstall이 림에게 배정한다.
         /// </summary>
         public static void QueuePackableUnownedAndHostile(Map map)
         {
@@ -26,52 +26,43 @@ namespace Lilly.BulkPackHack
                 return;
             }
 
-            MapPortal portal = FindPortal(map);
             List<Thing> allThings = map.listerThings.AllThings.ToList();
+            List<Building> eligibleTargets = new List<Building>();
 
+            int minifiableBuildingCount = 0;
             int playerOwnedCount = 0;
             int hostileOwnedCount = 0;
             int neutralOwnedCount = 0;
             int unownedCount = 0;
-            int excludedPawnCount = 0;
-            int excludedPortalCount = 0;
-
-            List<Thing> eligibleTargets = new List<Thing>();
-
-            // ThingRequestGroup.HaulableEver는 바닐라 운반 지시에서 사용하는 실제 그룹이다.
-            ThingRequest haulableRequest = ThingRequest.ForGroup(ThingRequestGroup.HaulableEver);
+            int excludedNoWorkCount = 0;
+            int alreadyDesignatedCount = 0;
+            int deconstructConflictCount = 0;
+            int newlyDesignatedCount = 0;
 
             foreach (Thing thing in allThings)
             {
-                if (thing == null || thing.Destroyed || !thing.Spawned || thing.Map != map)
+                if (thing == null ||
+                    thing.Destroyed ||
+                    !thing.Spawned ||
+                    thing.Map != map ||
+                    thing is not Building building ||
+                    building.def == null ||
+                    !building.def.Minifiable)
                 {
                     continue;
                 }
 
-                if (thing is Pawn)
-                {
-                    excludedPawnCount++;
-                    continue;
-                }
+                // MinifyEverything처럼 ThingDef.Minifiable을 기준으로 판단한다.
+                // Minifiable은 ThingDef.minifiedDef가 설정된 경우 true가 된다.
+                minifiableBuildingCount++;
 
-                // 고대 저장고 사다리를 포함한 모든 맵 이동용 포털/출구는
-                // EverHaulable로 표시되어 있더라도 절대 포장하지 않는다.
-                if (thing is MapPortal || thing is PocketMapExit)
-                {
-                    excludedPortalCount++;
-                    continue;
-                }
+                Faction owner = building.Faction;
+                bool eligibleOwner = false;
 
-                if (thing.def == null || !haulableRequest.Accepts(thing))
-                {
-                    continue;
-                }
-
-                Faction owner = thing.Faction;
                 if (owner == null)
                 {
                     unownedCount++;
-                    eligibleTargets.Add(thing);
+                    eligibleOwner = true;
                 }
                 else if (owner == Faction.OfPlayer)
                 {
@@ -80,140 +71,80 @@ namespace Lilly.BulkPackHack
                 else if (owner.HostileTo(Faction.OfPlayer))
                 {
                     hostileOwnedCount++;
-                    eligibleTargets.Add(thing);
+                    eligibleOwner = true;
                 }
                 else
                 {
-                    // 중립 및 우호 세력 소유 물체는 통계에만 포함하고 포장하지 않는다.
+                    // 중립 및 우호 세력의 건물은 통계에만 포함하고 지시하지 않는다.
                     neutralOwnedCount++;
                 }
+
+                if (!eligibleOwner)
+                {
+                    continue;
+                }
+
+                // 바닐라 Designator_Uninstall은 작업량이 0이거나 Frame이면
+                // 림에게 맡기지 않고 즉시 Uninstall()을 실행한다.
+                // 이 명령은 림에게 작업을 맡기는 것이 목적이므로 해당 건물은 제외한다.
+                if (building.def.IsFrame ||
+                    building.GetStatValue(StatDefOf.WorkToBuild, true, -1) <= 0f)
+                {
+                    excludedNoWorkCount++;
+                    continue;
+                }
+
+                eligibleTargets.Add(building);
             }
 
-            int alreadyQueuedCount = 0;
-            int newlyQueuedCount = 0;
-
-            if (portal != null)
+            foreach (Building building in eligibleTargets)
             {
-                // 기존 포털 대기 목록을 보존하고, 같은 Thing 참조는 중복 등록하지 않는다.
-                HashSet<Thing> alreadyQueued = new HashSet<Thing>();
-                if (portal.leftToLoad != null)
+                if (map.designationManager.DesignationOn(building, DesignationDefOf.Uninstall) != null)
                 {
-                    foreach (TransferableOneWay queued in portal.leftToLoad)
-                    {
-                        if (queued?.things == null)
-                        {
-                            continue;
-                        }
-
-                        foreach (Thing queuedThing in queued.things)
-                        {
-                            if (queuedThing != null)
-                            {
-                                alreadyQueued.Add(queuedThing);
-                            }
-                        }
-                    }
+                    alreadyDesignatedCount++;
+                    continue;
                 }
 
-                List<Thing> newTargets = new List<Thing>();
-                foreach (Thing target in eligibleTargets)
+                // 철거 지시와 설치 해제 지시가 겹치지 않도록 한다.
+                if (map.designationManager.DesignationOn(building, DesignationDefOf.Deconstruct) != null)
                 {
-                    if (alreadyQueued.Contains(target))
-                    {
-                        alreadyQueuedCount++;
-                    }
-                    else
-                    {
-                        newTargets.Add(target);
-                    }
+                    deconstructConflictCount++;
+                    continue;
                 }
 
-                if (newTargets.Count > 0)
+                // 바닐라 Designator_Uninstall.DesignateThing과 동일하게
+                // 비플레이어 소유 건물은 플레이어 소유로 바꾼 뒤 Uninstall 지시를 추가한다.
+                if (building.Faction != Faction.OfPlayer)
                 {
-                    // 중요: MapPortal.AddToTheToLoadList는 같은 종류의 기존 Transferable에
-                    // 먼저 합친 뒤 수량 상한을 검사한다. 이미 가득 찬 묶음이면 새 물체가
-                    // 선택 수량에 들어가지 않는 문제가 생길 수 있다.
-                    // 새 대상끼리만 Transferable을 구성하고 leftToLoad에 별도 묶음으로 추가한다.
-                    List<TransferableOneWay> pending = new List<TransferableOneWay>();
-                    foreach (Thing thing in newTargets)
-                    {
-                        TransferableOneWay transferable =
-                            TransferableUtility.TransferableMatching<TransferableOneWay>(
-                                thing,
-                                pending,
-                                TransferAsOneMode.PodsOrCaravanPacking);
-
-                        if (transferable == null)
-                        {
-                            transferable = new TransferableOneWay();
-                            pending.Add(transferable);
-                        }
-
-                        if (!transferable.things.Contains(thing))
-                        {
-                            transferable.things.Add(thing);
-                        }
-                    }
-
-                    if (portal.leftToLoad == null)
-                    {
-                        portal.leftToLoad = new List<TransferableOneWay>();
-                    }
-
-                    foreach (TransferableOneWay transferable in pending)
-                    {
-                        if (transferable == null || !transferable.HasAnyThing)
-                        {
-                            continue;
-                        }
-
-                        transferable.AdjustTo(transferable.GetMaximumToTransfer());
-                        portal.leftToLoad.Add(transferable);
-                        newlyQueuedCount += transferable.things.Count;
-                    }
+                    building.SetFaction(Faction.OfPlayer, null);
                 }
+
+                map.designationManager.AddDesignation(
+                    new Designation(building, DesignationDefOf.Uninstall, null));
+
+                newlyDesignatedCount++;
             }
 
             SoundDefOf.Tick_High.PlayOneShotOnCamera(null);
 
-            string portalLabel = portal != null
-                ? portal.LabelCap
-                : "Lilly_BPH_NoPortalShort".Translate();
-
             string report = "Lilly_BPH_PackReport".Translate(
                 allThings.Count,
-                playerOwnedCount + hostileOwnedCount + neutralOwnedCount + unownedCount,
+                minifiableBuildingCount,
                 playerOwnedCount,
                 hostileOwnedCount,
                 neutralOwnedCount,
                 unownedCount,
                 eligibleTargets.Count,
-                newlyQueuedCount,
-                alreadyQueuedCount,
-                excludedPawnCount,
-                excludedPortalCount,
-                portalLabel);
+                newlyDesignatedCount,
+                alreadyDesignatedCount,
+                excludedNoWorkCount,
+                deconstructConflictCount);
 
-            MessageTypeDef messageType =
-                portal == null || newlyQueuedCount == 0
-                    ? MessageTypeDefOf.RejectInput
-                    : MessageTypeDefOf.PositiveEvent;
+            MessageTypeDef messageType = newlyDesignatedCount > 0
+                ? MessageTypeDefOf.PositiveEvent
+                : MessageTypeDefOf.RejectInput;
 
-            Messages.Message(report, portal, messageType, false);
-        }
-
-        /// <summary>
-        /// 기존 포장 대기 목록이 있는 포털을 우선 선택하고, 그다음 포켓 맵 출구를 선택한다.
-        /// 고대 저장고의 특정 Def 이름은 검사하지 않는다.
-        /// </summary>
-        private static MapPortal FindPortal(Map map)
-        {
-            return map.listerThings.AllThings
-                .OfType<MapPortal>()
-                .Where(portal => portal.Spawned && portal.Map == map)
-                .OrderByDescending(portal => portal.LoadInProgress)
-                .ThenBy(portal => portal is PocketMapExit ? 0 : 1)
-                .FirstOrDefault();
+            Messages.Message(report, messageType, false);
         }
 
         /// <summary>
@@ -235,9 +166,7 @@ namespace Lilly.BulkPackHack
             {
                 if (thing == null ||
                     thing.Destroyed ||
-                    !thing.Spawned ||
-                    thing is MapPortal ||
-                    thing is PocketMapExit)
+                    !thing.Spawned)
                 {
                     continue;
                 }

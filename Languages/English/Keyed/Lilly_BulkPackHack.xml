@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Lilly_BPH_Pack>Bulk Pack</Lilly_BPH_Pack>
-  <Lilly_BPH_PackDesc>Add vanilla haulable objects with no faction owner or a hostile faction owner on the current map to the portal packing queue. New entries are kept separate from existing transfer groups. Pawns, portals, and exits are excluded.</Lilly_BPH_PackDesc>
-  <Lilly_BPH_PackReport>Objects on current map: {0}&#10;Vanilla-haulable objects: {1}&#10;Player-owned: {2}&#10;Hostile faction-owned: {3}&#10;Neutral/allied faction-owned: {4}&#10;No faction owner: {5}&#10;Eligible targets (unowned + hostile): {6}&#10;Newly added this time: {7}&#10;Already in packing queue: {8}&#10;Excluded pawns: {9}&#10;Excluded portals/exits (including ladders): {10}&#10;Packing destination: {11}</Lilly_BPH_PackReport>
-  <Lilly_BPH_NoPortalShort>None</Lilly_BPH_NoPortalShort>
+  <Lilly_BPH_PackDesc>Adds the vanilla uninstall designation to minifiable buildings on the current map that have no faction owner or belong to a hostile faction. Pawns perform the actual uninstall work.</Lilly_BPH_PackDesc>
+  <Lilly_BPH_PackReport>Objects on current map: {0}&#10;Minifiable buildings: {1}&#10;Player-owned: {2}&#10;Hostile faction-owned: {3}&#10;Neutral/allied faction-owned: {4}&#10;No faction owner: {5}&#10;Eligible targets (unowned + hostile): {6}&#10;Newly designated: {7}&#10;Already designated for uninstall: {8}&#10;Skipped (no pawn work possible): {9}&#10;Skipped (deconstruct designation conflict): {10}</Lilly_BPH_PackReport>
   <Lilly_BPH_Hack>Bulk Hack</Lilly_BPH_Hack>
   <Lilly_BPH_HackDesc>Instantly hack hackable objects on the current map. Already hacked, locked-out, and remote-only objects are skipped.</Lilly_BPH_HackDesc>
   <Lilly_BPH_HackQueued>Hacked {0} objects.</Lilly_BPH_HackQueued>

@@ -1,3 +1,10 @@
+v1.4.0
+- Replaced the incorrect HaulableEver/MapPortal packing-queue implementation with vanilla uninstall designations.
+- Detects packable buildings through ThingDef.Minifiable, matching MinifyEverything's minifiedDef-based behavior.
+- Adds DesignationDefOf.Uninstall to unowned and hostile-faction buildings; pawns perform the actual uninstall work through WorkGiver_Uninstall.
+- Mirrors vanilla uninstall designation faction handling and skips existing uninstall or conflicting deconstruct designations.
+- Updated Korean/English reports and documentation with minifiable-building and designation counts.
+
 v1.3.0
 - Changed candidate detection to the vanilla HaulableEver request group.
 - Added detailed counts for player-owned, hostile, neutral/allied, and unowned haulable objects, plus queue and exclusion counts.
@@ -13,7 +20,5 @@ v1.1.0
 
 v1.0.0
 - Added Architect > Orders commands for Bulk Pack and Bulk Hack.
-- Bulk Pack adds only unowned/hostile packable objects from the current map to an existing MapPortal packing queue.
-- Excluded pawns, MapPortal, PocketMapExit, and the Ancient Hatch exit ladder even if marked haulable.
-- Avoided the vanilla portal dialog and its candidate calculation/acceptance flow; no pawn selection or loading lord is started.
+- Initial Bulk Pack implementation attempted to add unowned/hostile targets to an existing MapPortal packing queue.
 - Bulk Hack instantly hacks non-hacked, unlocked, non-remote hackable objects on the current map.

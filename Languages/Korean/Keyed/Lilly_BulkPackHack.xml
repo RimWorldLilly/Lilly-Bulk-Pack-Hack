@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Lilly_BPH_Pack>일괄 포장</Lilly_BPH_Pack>
-  <Lilly_BPH_PackDesc>현재 맵에서 소유권이 없거나 적대 세력이 소유한 바닐라 운반 지시 가능 객체를 포털의 포장 대기 목록에 추가합니다. 기존 대기 항목과 별도 묶음으로 추가하며 림과 포털·출구 객체는 제외합니다.</Lilly_BPH_PackDesc>
-  <Lilly_BPH_PackReport>현재 맵 객체: {0}&#10;포장 지시 가능 객체: {1}&#10;플레이어 소유: {2}&#10;적대 세력 소유: {3}&#10;중립/우호 세력 소유: {4}&#10;소유자 없음: {5}&#10;포장 대상(무소유+적대): {6}&#10;이번에 새로 추가: {7}&#10;이미 대기 목록에 있음: {8}&#10;제외된 림: {9}&#10;제외된 포털/출구(사다리 포함): {10}&#10;포장 목적지: {11}</Lilly_BPH_PackReport>
-  <Lilly_BPH_NoPortalShort>없음</Lilly_BPH_NoPortalShort>
+  <Lilly_BPH_PackDesc>현재 맵에서 포장이 가능한 건물 중 소유권이 없거나 적대 세력이 소유한 건물에 바닐라 포장(설치 해제) 지시를 추가합니다. 실제 작업은 림이 수행합니다.</Lilly_BPH_PackDesc>
+  <Lilly_BPH_PackReport>현재 맵 객체: {0}&#10;포장 가능 건물(Minifiable): {1}&#10;플레이어 소유: {2}&#10;적대 세력 소유: {3}&#10;중립/우호 세력 소유: {4}&#10;소유자 없음: {5}&#10;포장 지시 대상(무소유+적대): {6}&#10;이번에 새로 지정: {7}&#10;이미 포장 지시 있음: {8}&#10;작업 불가로 제외: {9}&#10;철거 지시 충돌로 제외: {10}</Lilly_BPH_PackReport>
   <Lilly_BPH_Hack>일괄 해킹</Lilly_BPH_Hack>
   <Lilly_BPH_HackDesc>현재 맵의 해킹 가능한 객체를 즉시 해킹합니다. 이미 해킹되었거나 잠금 상태 또는 원격 전용인 객체는 제외합니다.</Lilly_BPH_HackDesc>
   <Lilly_BPH_HackQueued>{0}개의 객체를 해킹했습니다.</Lilly_BPH_HackQueued>
