@@ -1,3 +1,7 @@
+v1.11.0
+- Added dedicated in-mod hand and dagger textures for Bulk Allow Handling and Bulk Confirm Kill, matching the icons supplied by the project owner.
+- Replaced the previous Adopt and Hunt icon reuse with `BulkHandling` and `BulkConfirmKill` textures.
+
 v1.10.0
 - Renamed the displayed mod name to Lilly Bulk Actions to reflect the full set of bulk Orders and Zones features. Kept PackageId, Harmony ID, and assembly name unchanged for compatibility.
 

@@ -50,7 +50,7 @@
 
 ### 운반/취급 허용/점거
 - Haul: designateHaulable true, IsInValidStorage false, DesignationDefOf.Haul.
-- Handling: FreeColonistsSpawned 중 workSettings 존재, Handling disabled 아님, priority 0일 때 Pawn_WorkSettings.DefaultPriority 설정. 버튼 아이콘은 길들이기와 구분되도록 바닐라 `UI/Designators/Adopt`를 사용한다. `UI/Designators/Tame` 재사용 금지.
+- Handling: FreeColonistsSpawned 중 workSettings 존재, Handling disabled 아님, priority 0일 때 Pawn_WorkSettings.DefaultPriority 설정. 버튼 아이콘은 `UI/Designators/BulkHandling`을 사용한다. 길들이기/입양 아이콘을 재사용하지 않는다.
 - Claim: Faction != player, ClaimableBy(player).Accepted, SetFaction(player,null), OccupiedRect에 MetaPuffs.
 
 ### 취소
@@ -98,3 +98,8 @@
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_Cancel.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_ZoneAdd_Growing.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_ZoneAdd_Fishing.cs
+
+## 버튼 아이콘
+- `BulkActionKind.EnableHandling` -> `UI/Designators/BulkHandling` (`Textures/UI/Designators/BulkHandling.png`). 소유자가 제공한 손 모양을 바탕으로 만든 전용 투명 텍스처.
+- `BulkActionKind.ExecuteDowned` -> `UI/Designators/BulkConfirmKill` (`Textures/UI/Designators/BulkConfirmKill.png`). Allow Tool의 `finishOff.png`와 일치하는 단검 아이콘.
+- 같은 의미의 다른 아이콘으로 임의 대체하지 말고, 두 액션은 항상 전용 경로를 사용한다.
