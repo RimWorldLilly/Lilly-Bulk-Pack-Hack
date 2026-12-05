@@ -1,3 +1,7 @@
+v1.26.55
+
+----------------------------------------
+
 v1.26.0
 - Fixed Bulk Confirm Kill integration with Keyz' Allow Utilities (package ID: keyz182.KeyzAllowUtilities).
 - Use the actual designation DefName `KAU_FinishOffDesignation`; the previous generic `FinishOffDesignation` lookup was incorrect.
