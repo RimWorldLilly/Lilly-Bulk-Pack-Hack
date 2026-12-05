@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Lilly_BPH_Pack>Bulk Pack</Lilly_BPH_Pack>
-  <Lilly_BPH_PackDesc>Add packable objects with no faction owner or a hostile faction owner on the current map to the portal's packing queue. Pawns, portals, and exits are excluded. The vanilla packing dialog is not opened.</Lilly_BPH_PackDesc>
-  <Lilly_BPH_PackQueued>Added {0} objects to the packing queue.</Lilly_BPH_PackQueued>
-  <Lilly_BPH_NoPackTargets>There are no new unowned or hostile packable objects to add; eligible objects may already be queued.</Lilly_BPH_NoPackTargets>
-  <Lilly_BPH_NoPortal>Could not find a portal on the current map to receive the packing queue.</Lilly_BPH_NoPortal>
+  <Lilly_BPH_PackDesc>Add vanilla haulable objects with no faction owner or a hostile faction owner on the current map to the portal packing queue. New entries are kept separate from existing transfer groups. Pawns, portals, and exits are excluded.</Lilly_BPH_PackDesc>
+  <Lilly_BPH_PackReport>Objects on current map: {0}\nVanilla-haulable objects: {1}\nPlayer-owned: {2}\nHostile faction-owned: {3}\nNeutral/allied faction-owned: {4}\nNo faction owner: {5}\nEligible targets (unowned + hostile): {6}\nNewly added this time: {7}\nAlready in packing queue: {8}\nExcluded pawns: {9}\nExcluded portals/exits (including ladders): {10}\nPacking destination: {11}</Lilly_BPH_PackReport>
+  <Lilly_BPH_NoPortalShort>None</Lilly_BPH_NoPortalShort>
   <Lilly_BPH_Hack>Bulk Hack</Lilly_BPH_Hack>
   <Lilly_BPH_HackDesc>Instantly hack hackable objects on the current map. Already hacked, locked-out, and remote-only objects are skipped.</Lilly_BPH_HackDesc>
   <Lilly_BPH_HackQueued>Hacked {0} objects.</Lilly_BPH_HackQueued>
