@@ -19,5 +19,5 @@
     <li>brrainz.harmony</li>
   </loadAfter>
   <description>Architect 명령 메뉴에 일괄 포장 및 일괄 해킹을 추가합니다. 포장은 무소유/적대 세력 소유의 포장 가능 물체만 기존 포털 대기 목록에 추가하며, 림과 포털/출구는 제외합니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.2.0</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.3.0</modVersion>
 </ModMetaData>
