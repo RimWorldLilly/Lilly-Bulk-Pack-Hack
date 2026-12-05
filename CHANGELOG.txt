@@ -1,3 +1,6 @@
+v1.6.0
+- Fixed bulk zone command registration to use the vanilla designation category DefName "Zone" (DesignationCategoryDefOf.Zone), not "Zones".
+
 v1.5.0
 - Added Bulk Mine, Bulk Mature Tree Harvest, Bulk Mature Crop Harvest, Bulk Open, Bulk Confirm Kill, Bulk Hunt, Bulk Slaughter, Bulk Tame, Bulk Haul, Bulk Allow Handling, Bulk Claim, Bulk Weed Clearing, and Bulk Cancel to Architect > Orders.
 - Added Bulk Fishing Zone, Bulk Growing Zone (Fertile), and Bulk Growing Zone (Normal) to Architect > Zones.

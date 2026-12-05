@@ -37,4 +37,4 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, 
 모드 루트에서 Build.bat을 실행합니다. Target Framework는 net10.0, .NET SDK 10 또는 11입니다. Assembly-CSharp.dll과 UnityStubs.dll은 RimWorld 설치 루트, Harmony는 2009463077/1.7/Assemblies/0Harmony.dll을 참조합니다. 소스 프로젝트는 Source/Mod.csproj, 출력은 Assemblies/LillyBulkPackHack.dll입니다. 게임 DLL 경로는 상대 경로를 기준으로 해석하며 드라이브 문자를 하드코딩하지 않습니다.
 
 ## Architect 명령 등록
-Harmony Postfix가 바닐라 DesignationCategoryDef.ResolveDesignators 실행 직후 AllResolvedDesignators에 인스턴스를 추가합니다. Orders 및 Zones 카테고리를 별도로 처리하며 동일 명령의 중복 등록을 막습니다.
+Harmony Postfix가 바닐라 DesignationCategoryDef.ResolveDesignators 실행 직후 AllResolvedDesignators에 인스턴스를 추가합니다. Orders는 DefName `Orders`, 구역 탭은 바닐라 DefName `Zone`(DesignationCategoryDefOf.Zone)으로 등록하며, 화면 표시 이름의 복수형 `Zones`를 DefName으로 사용하지 않습니다. 동일 명령의 중복 등록을 막습니다.

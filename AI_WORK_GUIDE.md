@@ -8,7 +8,7 @@
 ## 명령 등록
 - DesignationCategoryDef.ResolveDesignators Postfix에서 최종 AllResolvedDesignators에 추가한다.
 - Orders: 기존 Designator_BulkPack/Designator_BulkHack 및 Designator_BulkAction의 비구역 Action.
-- Zones: Designator_BulkAction의 낚시/재배 구역 Action.
+- Zone: Designator_BulkAction의 낚시/재배 구역 Action. 바닐라 DefName은 정확히 `Zone`이며 DefOf 필드는 `DesignationCategoryDefOf.Zone`이다. Architect 화면의 한글 탭 이름이 '구역'이더라도 DefName에 복수형 `Zones`를 쓰지 않는다.
 - Designator_BulkAction은 BulkActionKind로 종류를 구분한다. 중복 Action은 추가하지 않는다.
 - 모든 버튼은 isOrder=true, CanDesignateCell=false, ProcessInput에서 Find.CurrentMap을 전달한다.
 - 낚시 구역은 Odyssey 및 Fishing 연구 해금 시에만 Visible=true.

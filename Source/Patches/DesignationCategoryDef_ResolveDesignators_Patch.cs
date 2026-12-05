@@ -47,7 +47,7 @@ namespace Lilly.BulkPackHack.Patches
 
                 Log.Message("[Lilly Bulk Pack & Hack] Registered bulk commands in Architect > Orders.");
             }
-            else if (__instance.defName == "Zones")
+            else if (__instance.defName == "Zone")
             {
                 foreach (BulkActionKind action in new[]
                 {
