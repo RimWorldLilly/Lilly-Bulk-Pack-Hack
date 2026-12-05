@@ -12,9 +12,8 @@ namespace Lilly.BulkPackHack
     internal static class BulkCommandUtility
     {
         /// <summary>
-        /// 현재 맵에서 무소유 또는 적대 세력 소유의 포장 가능 객체를 찾아
-        /// 현재 맵의 MapPortal 포장 대기 목록에만 추가한다.
-        /// 바닐라 선택 창, 후보 수집, Pawn 선택, 포장 작업 시작은 호출하지 않는다.
+        /// 바닐라의 HaulableEver 그룹을 기준으로 포장 가능한 물체를 찾는다.
+        /// 소유자 없음/적대 세력 소유 대상만 기존 포털의 포장 대기 목록에 추가한다.
         /// </summary>
         public static void QueuePackableUnownedAndHostile(Map map)
         {
@@ -28,109 +27,179 @@ namespace Lilly.BulkPackHack
             }
 
             MapPortal portal = FindPortal(map);
-            if (portal == null)
+            List<Thing> allThings = map.listerThings.AllThings.ToList();
+
+            int playerOwnedCount = 0;
+            int hostileOwnedCount = 0;
+            int neutralOwnedCount = 0;
+            int unownedCount = 0;
+            int excludedPawnCount = 0;
+            int excludedPortalCount = 0;
+
+            List<Thing> eligibleTargets = new List<Thing>();
+
+            // ThingRequestGroup.HaulableEver는 바닐라 운반 지시에서 사용하는 실제 그룹이다.
+            ThingRequest haulableRequest = ThingRequest.ForGroup(ThingRequestGroup.HaulableEver);
+
+            foreach (Thing thing in allThings)
             {
-                Messages.Message(
-                    "Lilly_BPH_NoPortal".Translate(),
-                    MessageTypeDefOf.RejectInput,
-                    false);
-                return;
+                if (thing == null || thing.Destroyed || !thing.Spawned || thing.Map != map)
+                {
+                    continue;
+                }
+
+                if (thing is Pawn)
+                {
+                    excludedPawnCount++;
+                    continue;
+                }
+
+                // 고대 저장고 사다리를 포함한 모든 맵 이동용 포털/출구는
+                // EverHaulable로 표시되어 있더라도 절대 포장하지 않는다.
+                if (thing is MapPortal || thing is PocketMapExit)
+                {
+                    excludedPortalCount++;
+                    continue;
+                }
+
+                if (thing.def == null || !haulableRequest.Accepts(thing))
+                {
+                    continue;
+                }
+
+                Faction owner = thing.Faction;
+                if (owner == null)
+                {
+                    unownedCount++;
+                    eligibleTargets.Add(thing);
+                }
+                else if (owner == Faction.OfPlayer)
+                {
+                    playerOwnedCount++;
+                }
+                else if (owner.HostileTo(Faction.OfPlayer))
+                {
+                    hostileOwnedCount++;
+                    eligibleTargets.Add(thing);
+                }
+                else
+                {
+                    // 중립 및 우호 세력 소유 물체는 통계에만 포함하고 포장하지 않는다.
+                    neutralOwnedCount++;
+                }
             }
 
-            // 이미 포장 대기 목록에 있는 객체는 다시 추가하지 않는다.
-            // AddToTheToLoadList는 전달된 수량을 기존 수량에 더하므로 중복 추가를 막아야 한다.
-            HashSet<Thing> alreadyQueued = new HashSet<Thing>();
-            if (portal.leftToLoad != null)
-            {
-                foreach (TransferableOneWay queued in portal.leftToLoad)
-                {
-                    if (queued?.things == null)
-                    {
-                        continue;
-                    }
+            int alreadyQueuedCount = 0;
+            int newlyQueuedCount = 0;
 
-                    foreach (Thing queuedThing in queued.things)
+            if (portal != null)
+            {
+                // 기존 포털 대기 목록을 보존하고, 같은 Thing 참조는 중복 등록하지 않는다.
+                HashSet<Thing> alreadyQueued = new HashSet<Thing>();
+                if (portal.leftToLoad != null)
+                {
+                    foreach (TransferableOneWay queued in portal.leftToLoad)
                     {
-                        if (queuedThing != null)
+                        if (queued?.things == null)
                         {
-                            alreadyQueued.Add(queuedThing);
+                            continue;
+                        }
+
+                        foreach (Thing queuedThing in queued.things)
+                        {
+                            if (queuedThing != null)
+                            {
+                                alreadyQueued.Add(queuedThing);
+                            }
                         }
                     }
                 }
-            }
 
-            List<Thing> targets = map.listerThings.AllThings
-                .ToList()
-                .Where(thing => IsPackTarget(thing, map) && !alreadyQueued.Contains(thing))
-                .ToList();
-
-            if (targets.Count == 0)
-            {
-                Messages.Message(
-                    "Lilly_BPH_NoPackTargets".Translate(),
-                    portal,
-                    MessageTypeDefOf.RejectInput,
-                    false);
-                return;
-            }
-
-            // 먼저 포장 가능한 객체들을 Transferable 단위로 묶는다.
-            // Portal.AddToTheToLoadList는 기존 대기 목록을 유지하면서 항목을 합친다.
-            List<TransferableOneWay> pending = new List<TransferableOneWay>();
-            foreach (Thing thing in targets)
-            {
-                TransferableOneWay transferable =
-                    TransferableUtility.TransferableMatching<TransferableOneWay>(
-                        thing,
-                        pending,
-                        TransferAsOneMode.PodsOrCaravanPacking);
-
-                if (transferable == null)
+                List<Thing> newTargets = new List<Thing>();
+                foreach (Thing target in eligibleTargets)
                 {
-                    transferable = new TransferableOneWay();
-                    pending.Add(transferable);
+                    if (alreadyQueued.Contains(target))
+                    {
+                        alreadyQueuedCount++;
+                    }
+                    else
+                    {
+                        newTargets.Add(target);
+                    }
                 }
 
-                if (!transferable.things.Contains(thing))
+                if (newTargets.Count > 0)
                 {
-                    transferable.things.Add(thing);
-                }
-            }
+                    // 중요: MapPortal.AddToTheToLoadList는 같은 종류의 기존 Transferable에
+                    // 먼저 합친 뒤 수량 상한을 검사한다. 이미 가득 찬 묶음이면 새 물체가
+                    // 선택 수량에 들어가지 않는 문제가 생길 수 있다.
+                    // 새 대상끼리만 Transferable을 구성하고 leftToLoad에 별도 묶음으로 추가한다.
+                    List<TransferableOneWay> pending = new List<TransferableOneWay>();
+                    foreach (Thing thing in newTargets)
+                    {
+                        TransferableOneWay transferable =
+                            TransferableUtility.TransferableMatching<TransferableOneWay>(
+                                thing,
+                                pending,
+                                TransferAsOneMode.PodsOrCaravanPacking);
 
-            foreach (TransferableOneWay transferable in pending)
-            {
-                transferable.AdjustTo(transferable.GetMaximumToTransfer());
-                portal.AddToTheToLoadList(transferable, transferable.CountToTransfer);
+                        if (transferable == null)
+                        {
+                            transferable = new TransferableOneWay();
+                            pending.Add(transferable);
+                        }
+
+                        if (!transferable.things.Contains(thing))
+                        {
+                            transferable.things.Add(thing);
+                        }
+                    }
+
+                    if (portal.leftToLoad == null)
+                    {
+                        portal.leftToLoad = new List<TransferableOneWay>();
+                    }
+
+                    foreach (TransferableOneWay transferable in pending)
+                    {
+                        if (transferable == null || !transferable.HasAnyThing)
+                        {
+                            continue;
+                        }
+
+                        transferable.AdjustTo(transferable.GetMaximumToTransfer());
+                        portal.leftToLoad.Add(transferable);
+                        newlyQueuedCount += transferable.things.Count;
+                    }
+                }
             }
 
             SoundDefOf.Tick_High.PlayOneShotOnCamera(null);
-            Messages.Message(
-                "Lilly_BPH_PackQueued".Translate(targets.Count),
-                portal,
-                MessageTypeDefOf.PositiveEvent,
-                false);
-        }
 
-        /// <summary>
-        /// 포장 대상 필터. 무소유/적대 세력 물체만 허용하고 Pawn 및 맵 이동용 포털은 제외한다.
-        /// </summary>
-        private static bool IsPackTarget(Thing thing, Map map)
-        {
-            if (thing == null ||
-                thing.Destroyed ||
-                !thing.Spawned ||
-                thing.Map != map ||
-                thing.def == null ||
-                thing is Pawn ||
-                thing is MapPortal ||
-                thing is PocketMapExit ||
-                !thing.def.EverHaulable)
-            {
-                return false;
-            }
+            string portalLabel = portal != null
+                ? portal.LabelCap
+                : "Lilly_BPH_NoPortalShort".Translate();
 
-            Faction owner = thing.Faction;
-            return owner == null || owner.HostileTo(Faction.OfPlayer);
+            string report = "Lilly_BPH_PackReport".Translate(
+                allThings.Count,
+                playerOwnedCount + hostileOwnedCount + neutralOwnedCount + unownedCount,
+                playerOwnedCount,
+                hostileOwnedCount,
+                neutralOwnedCount,
+                unownedCount,
+                eligibleTargets.Count,
+                newlyQueuedCount,
+                alreadyQueuedCount,
+                excludedPawnCount,
+                excludedPortalCount,
+                portalLabel);
+
+            MessageTypeDef messageType =
+                portal == null || newlyQueuedCount == 0
+                    ? MessageTypeDefOf.RejectInput
+                    : MessageTypeDefOf.PositiveEvent;
+
+            Messages.Message(report, portal, messageType, false);
         }
 
         /// <summary>
