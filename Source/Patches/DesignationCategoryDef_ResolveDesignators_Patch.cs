@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using HarmonyLib;
 using Verse;
@@ -5,16 +6,14 @@ using Verse;
 namespace Lilly.BulkPackHack.Patches
 {
     /// <summary>
-    /// Vanilla ResolveReferences schedules ResolveDesignators for later execution.
-    /// Add the commands after vanilla has rebuilt its resolved designator list,
-    /// so Architect > Orders receives the actual command instances.
+    /// Add command instances after vanilla has rebuilt the final resolved designator lists.
     /// </summary>
     [HarmonyPatch(typeof(DesignationCategoryDef), "ResolveDesignators")]
     internal static class DesignationCategoryDef_ResolveDesignators_Patch
     {
         private static void Postfix(DesignationCategoryDef __instance)
         {
-            if (__instance == null || __instance.defName != "Orders")
+            if (__instance == null)
             {
                 return;
             }
@@ -22,29 +21,58 @@ namespace Lilly.BulkPackHack.Patches
             var resolved = __instance.AllResolvedDesignators;
             if (resolved == null)
             {
-                Log.Error("[Lilly Bulk Pack & Hack] Orders has no resolved designator list.");
+                Log.Error("[Lilly Bulk Pack & Hack] A designation category has no resolved designator list.");
                 return;
             }
 
-            if (!resolved.Any(designator => designator is Designator_BulkPack))
+            if (__instance.defName == "Orders")
             {
-                Designator_BulkPack pack = new Designator_BulkPack
-                {
-                    isOrder = true
-                };
-                resolved.Add(pack);
-            }
+                AddIfMissing<Designator_BulkPack>(resolved, () => new Designator_BulkPack());
+                AddIfMissing<Designator_BulkHack>(resolved, () => new Designator_BulkHack());
 
-            if (!resolved.Any(designator => designator is Designator_BulkHack))
+                foreach (BulkActionKind action in Enum.GetValues(typeof(BulkActionKind)))
+                {
+                    if (action == BulkActionKind.FishingZone ||
+                        action == BulkActionKind.FertileGrowingZone ||
+                        action == BulkActionKind.NormalGrowingZone)
+                    {
+                        continue;
+                    }
+
+                    if (!resolved.Any(d => d is Designator_BulkAction bulk && bulk.Action == action))
+                    {
+                        resolved.Add(new Designator_BulkAction(action));
+                    }
+                }
+
+                Log.Message("[Lilly Bulk Pack & Hack] Registered bulk commands in Architect > Orders.");
+            }
+            else if (__instance.defName == "Zones")
             {
-                Designator_BulkHack hack = new Designator_BulkHack
+                foreach (BulkActionKind action in new[]
                 {
-                    isOrder = true
-                };
-                resolved.Add(hack);
-            }
+                    BulkActionKind.FishingZone,
+                    BulkActionKind.FertileGrowingZone,
+                    BulkActionKind.NormalGrowingZone
+                })
+                {
+                    if (!resolved.Any(d => d is Designator_BulkAction bulk && bulk.Action == action))
+                    {
+                        resolved.Add(new Designator_BulkAction(action));
+                    }
+                }
 
-            Log.Message("[Lilly Bulk Pack & Hack] Registered bulk pack and bulk hack commands in Architect > Orders.");
+                Log.Message("[Lilly Bulk Pack & Hack] Registered bulk zone commands in Architect > Zones.");
+            }
+        }
+
+        private static void AddIfMissing<T>(System.Collections.Generic.List<Designator> resolved, Func<T> factory)
+            where T : Designator
+        {
+            if (!resolved.Any(d => d is T))
+            {
+                resolved.Add(factory());
+            }
         }
     }
 }

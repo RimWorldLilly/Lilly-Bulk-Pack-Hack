@@ -1,51 +1,40 @@
 # Lilly Bulk Pack & Hack
 
-RimWorld 1.7용 독립 모드입니다. Architect > Orders에 `일괄 포장`과 `일괄 해킹` 명령을 추가합니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다.
 
-## 기능
+## Orders 명령
 
-### 일괄 포장
+| 명령 | 처리 내용 |
+|---|---|
+| 일괄 포장 | 무소유/적대 세력의 Minifiable 건물에 바닐라 Uninstall 지시 |
+| 일괄 해킹 | 현재 맵의 미해킹·비잠금·비원격 CompHackable 즉시 해킹 |
+| 일괄 채굴 | mineable 객체 위치에 바닐라 Mine 셀 지시 |
+| 일괄 다자란 벌목 | 성숙한 수확 가능 나무에 HarvestPlant(목재) 지시 |
+| 일괄 다자란 수확 | 성숙하고 수확량이 있는 Standard 작물에 HarvestPlant 지시 |
+| 일괄 열기 | 소유 세력이 없는 IOpenable 객체에 Open 지시. 관/매장 시설 제외 |
+| 일괄 확인 사살 | 쓰러진 적대 Pawn에게 초안 상태 플레이어 근접 전투원의 AttackMelee 작업 배정 |
+| 일괄 사냥/도축/길들이기 | 바닐라 Hunt/Slaughter/Tame 조건으로 각각 지시 추가 |
+| 일괄 운반 | designateHaulable이며 유효 저장고에 있지 않은 객체에 Haul 지시 |
+| 일괄 취급 허용 | 자유 정착민에게 Handling 작업 우선순위 3 설정 |
+| 일괄 점거 | ClaimableBy가 허용하는 객체를 플레이어 소유로 변경 |
+| 일괄 제초 | 야생 비수목 식물에 CutPlant 지시. 재배 작물과 성숙한 표준 수확 작물 보존 |
+| 일괄 취소 | 취소 가능 지시 및 플레이어 소유 Blueprint/Frame 취소 |
 
-현재 맵의 건물 중 `ThingDef.Minifiable`이 true인 건물을 검색합니다. 소유자 없음 또는 플레이어에게 적대적인 세력 소유 건물만 대상으로 바닐라 `DesignationDefOf.Uninstall` 지시를 추가합니다.
+### 중요한 동작
+- 포장은 현재 맵의 ThingDef.Minifiable 건물만 검색합니다. 무소유/적대 소유만 대상으로 하고 바닐라 Uninstall 지시를 추가합니다. 실제 작업은 WorkGiver_Uninstall이 수행합니다. 포털 적재 목록은 사용하지 않습니다.
+- 열기는 IOpenable.CanOpen이고 Faction == null인 객체만 대상으로 합니다. Building_Casket은 소유 여부와 관계없이 제외하므로 관/무덤 등 매장 시설을 열지 않습니다.
+- 확인 사살은 쓰러진 적대 Pawn마다 초안 상태의 플레이어 소유 근접 공격 가능 Pawn 하나를 찾아 AttackMelee 작업을 예약하고 killIncappedTarget을 true로 설정합니다. 직접 즉사시키지 않습니다.
+- 취급 허용은 현재 맵의 자유 정착민 중 Handling 작업이 꺼진 Pawn의 우선순위를 3으로 변경합니다.
+- 일괄 취소는 designateCancelable인 지시와 플레이어 소유 Blueprint/Frame만 취소합니다. 구역과 완성된 건물은 삭제하지 않습니다.
 
-- 실제 포장/설치 해제 작업은 바닐라 `WorkGiver_Uninstall`이 림에게 배정합니다. 모드는 포털 적재 목록이나 운반 작업을 만들지 않습니다.
-- 플레이어 소유 및 중립/우호 세력 소유 건물은 대상에서 제외합니다.
-- 무소유/적대 세력 건물은 바닐라 `Designator_Uninstall.DesignateThing`과 동일하게 플레이어 소유로 변경한 뒤 지시를 추가합니다. 이 소유권 변경은 바닐라 설치 해제 지정 동작과 동일합니다.
-- 작업량이 0인 건물과 Frame은 바닐라 지정자에서 즉시 설치 해제되는 대상이므로, 림이 처리하도록 하는 일괄 명령에서는 제외합니다.
-- 이미 설치 해제 지시가 있는 건물은 중복 지정하지 않습니다. 철거(`Deconstruct`) 지시가 있는 건물도 충돌 방지를 위해 건너뜁니다.
-- 저장 구역, 홈 영역, 예약 여부는 검사하지 않습니다.
-
-포장 가능 여부는 바닐라 `ThingDef.Minifiable` 속성을 사용합니다. 이 속성은 `ThingDef.minifiedDef`가 설정되어 있는지로 결정됩니다. [MinifyEverything](https://github.com/erdelf/MinifyEverything/blob/master/Source/MinifyEverything/MinifyEverything.cs)는 추가 건물 정의에 minifiedDef 및 설치 청사진 정의를 생성해 Minifiable 상태로 만드는 방식을 사용하므로, 해당 모드가 활성화되어 있다면 그 모드가 포장 가능하게 만든 건물도 이 명령에서 찾을 수 있습니다.
-
-실행 결과 메시지에는 맵 전체 객체 수, 포장 가능 건물 수, 플레이어/적대/중립·우호/무소유 건물 수, 지시 대상 수, 신규 지정 수, 기존 지정 수, 작업 불가 및 철거 지시 충돌로 제외된 수를 표시합니다.
-
-### 일괄 해킹
-
-현재 맵의 `CompHackable` 객체를 검색해 즉시 해킹합니다. 이미 해킹된 객체, 잠금 상태인 객체, 원격 해킹 전용 객체는 제외합니다.
-
-## 설치
-
-모드 폴더에 `Lilly-Bulk-Pack-Hack` 폴더를 넣고 Harmony 3.0을 함께 사용합니다.
+## Zones 명령
+- 일괄 낚시 구역: 낚시 가능한 담수/해수 셀을 분리해 연결 영역마다 Zone_Fishing 생성. Odyssey 및 낚시 연구 필요.
+- 일괄 재배구역(비옥함): 비옥도 1.0 초과인 재배 가능 셀.
+- 일괄 재배구역(일반): 바닐라 재배 최소 비옥도 이상, 1.0 이하인 셀.
+- 모든 구역 명령은 현재 맵 전체를 검색하고 기존 구역 및 바닐라 IsZoneableCell 검사에 걸리는 셀은 건너뜁니다.
 
 ## 빌드
-
-모드 루트에서 `Build.bat`을 실행합니다.
-
-- Target Framework: `net10.0`
-- .NET SDK: 10 또는 11
-- `Assembly-CSharp.dll`: RimWorld 설치 루트
-- `UnityStubs.dll`: RimWorld 설치 루트
-- Harmony: `2009463077/1.7/Assemblies/0Harmony.dll`
-- 프로젝트: `Source/Mod.csproj`
-- 출력: `Assemblies/LillyBulkPackHack.dll`
-
-게임 DLL 경로는 상대 경로를 기준으로 해석하며 드라이브 문자를 하드코딩하지 않습니다.
-
-## 소스 파일 구조
-
-- `BulkCommandUtility`는 `Source/BulkCommandUtility.cs` 한 곳에서만 정의합니다.
-- `Source/Utilities/BulkCommandUtility.cs`와 같이 같은 클래스를 다른 경로에 복제하지 마세요. SDK 프로젝트가 `Source/**/*.cs`를 자동 포함하므로 클래스 중복 컴파일 오류가 발생합니다.
+모드 루트에서 Build.bat을 실행합니다. Target Framework는 net10.0, .NET SDK 10 또는 11입니다. Assembly-CSharp.dll과 UnityStubs.dll은 RimWorld 설치 루트, Harmony는 2009463077/1.7/Assemblies/0Harmony.dll을 참조합니다. 소스 프로젝트는 Source/Mod.csproj, 출력은 Assemblies/LillyBulkPackHack.dll입니다. 게임 DLL 경로는 상대 경로를 기준으로 해석하며 드라이브 문자를 하드코딩하지 않습니다.
 
 ## Architect 명령 등록
-
-Architect > Orders의 실제 표시 목록인 `DesignationCategoryDef.AllResolvedDesignators`에 바닐라 `ResolveDesignators` 실행 직후 명령 인스턴스를 추가합니다. 각 명령은 목록에 이미 존재하는지 확인한 후 추가하므로 중복되지 않습니다.
+Harmony Postfix가 바닐라 DesignationCategoryDef.ResolveDesignators 실행 직후 AllResolvedDesignators에 인스턴스를 추가합니다. Orders 및 Zones 카테고리를 별도로 처리하며 동일 명령의 중복 등록을 막습니다.

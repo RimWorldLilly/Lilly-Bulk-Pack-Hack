@@ -1,16 +1,80 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
+using UnityEngine;
 using Verse;
+using Verse.AI;
 using Verse.Sound;
 
 namespace Lilly.BulkPackHack
 {
     /// <summary>
-    /// 현재 보고 있는 맵에 대한 일괄 포장/해킹 명령을 처리한다.
+    /// 현재 보고 있는 맵에 대한 일괄 명령과 일괄 구역 생성을 처리한다.
     /// </summary>
     internal static class BulkCommandUtility
     {
+        public static void Execute(BulkActionKind action, Map map)
+        {
+            if (map == null)
+            {
+                Messages.Message("Lilly_BPH_NoCurrentMap".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+
+            switch (action)
+            {
+                case BulkActionKind.Mine:
+                    MineAllOnCurrentMap(map);
+                    break;
+                case BulkActionKind.WoodHarvest:
+                    HarvestMatureTrees(map);
+                    break;
+                case BulkActionKind.CropHarvest:
+                    HarvestMatureCrops(map);
+                    break;
+                case BulkActionKind.OpenUnowned:
+                    OpenUnownedObjects(map);
+                    break;
+                case BulkActionKind.ExecuteDowned:
+                    ExecuteDownedHostiles(map);
+                    break;
+                case BulkActionKind.Hunt:
+                    DesignateHunt(map);
+                    break;
+                case BulkActionKind.Slaughter:
+                    DesignateSlaughter(map);
+                    break;
+                case BulkActionKind.Tame:
+                    DesignateTame(map);
+                    break;
+                case BulkActionKind.Haul:
+                    DesignateHaul(map);
+                    break;
+                case BulkActionKind.EnableHandling:
+                    EnableHandlingForColonists(map);
+                    break;
+                case BulkActionKind.Claim:
+                    ClaimClaimableThings(map);
+                    break;
+                case BulkActionKind.CutWeeds:
+                    DesignateWeedsForCutting(map);
+                    break;
+                case BulkActionKind.Cancel:
+                    CancelAllCancelableOrders(map);
+                    break;
+                case BulkActionKind.FishingZone:
+                    CreateFishingZones(map);
+                    break;
+                case BulkActionKind.FertileGrowingZone:
+                    CreateGrowingZones(map, true);
+                    break;
+                case BulkActionKind.NormalGrowingZone:
+                    CreateGrowingZones(map, false);
+                    break;
+            }
+        }
+
         /// <summary>
         /// Minifiable 건물에 바닐라 Uninstall 지시만 추가한다.
         /// 실제 포장 작업은 바닐라 WorkGiver_Uninstall이 림에게 배정한다.
@@ -19,10 +83,7 @@ namespace Lilly.BulkPackHack
         {
             if (map == null)
             {
-                Messages.Message(
-                    "Lilly_BPH_NoCurrentMap".Translate(),
-                    MessageTypeDefOf.RejectInput,
-                    false);
+                Messages.Message("Lilly_BPH_NoCurrentMap".Translate(), MessageTypeDefOf.RejectInput, false);
                 return;
             }
 
@@ -52,8 +113,6 @@ namespace Lilly.BulkPackHack
                     continue;
                 }
 
-                // MinifyEverything처럼 ThingDef.Minifiable을 기준으로 판단한다.
-                // Minifiable은 ThingDef.minifiedDef가 설정된 경우 true가 된다.
                 minifiableBuildingCount++;
 
                 Faction owner = building.Faction;
@@ -75,7 +134,6 @@ namespace Lilly.BulkPackHack
                 }
                 else
                 {
-                    // 중립 및 우호 세력의 건물은 통계에만 포함하고 지시하지 않는다.
                     neutralOwnedCount++;
                 }
 
@@ -84,9 +142,8 @@ namespace Lilly.BulkPackHack
                     continue;
                 }
 
-                // 바닐라 Designator_Uninstall은 작업량이 0이거나 Frame이면
-                // 림에게 맡기지 않고 즉시 Uninstall()을 실행한다.
-                // 이 명령은 림에게 작업을 맡기는 것이 목적이므로 해당 건물은 제외한다.
+                // 바닐라 Uninstall 지정자는 Frame 또는 작업량 0인 대상은 즉시 처리한다.
+                // 이 명령은 림에게 작업을 맡기므로 이러한 대상은 제외한다.
                 if (building.def.IsFrame ||
                     building.GetStatValue(StatDefOf.WorkToBuild, true, -1) <= 0f)
                 {
@@ -105,15 +162,13 @@ namespace Lilly.BulkPackHack
                     continue;
                 }
 
-                // 철거 지시와 설치 해제 지시가 겹치지 않도록 한다.
                 if (map.designationManager.DesignationOn(building, DesignationDefOf.Deconstruct) != null)
                 {
                     deconstructConflictCount++;
                     continue;
                 }
 
-                // 바닐라 Designator_Uninstall.DesignateThing과 동일하게
-                // 비플레이어 소유 건물은 플레이어 소유로 바꾼 뒤 Uninstall 지시를 추가한다.
+                // 바닐라 Designator_Uninstall.DesignateThing과 동일한 소유권 처리.
                 if (building.Faction != Faction.OfPlayer)
                 {
                     building.SetFaction(Faction.OfPlayer, null);
@@ -121,12 +176,10 @@ namespace Lilly.BulkPackHack
 
                 map.designationManager.AddDesignation(
                     new Designation(building, DesignationDefOf.Uninstall, null));
-
                 newlyDesignatedCount++;
             }
 
             SoundDefOf.Tick_High.PlayOneShotOnCamera(null);
-
             string report = "Lilly_BPH_PackReport".Translate(
                 allThings.Count,
                 minifiableBuildingCount,
@@ -140,11 +193,10 @@ namespace Lilly.BulkPackHack
                 excludedNoWorkCount,
                 deconstructConflictCount);
 
-            MessageTypeDef messageType = newlyDesignatedCount > 0
-                ? MessageTypeDefOf.PositiveEvent
-                : MessageTypeDefOf.RejectInput;
-
-            Messages.Message(report, messageType, false);
+            Messages.Message(
+                report,
+                newlyDesignatedCount > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.RejectInput,
+                false);
         }
 
         /// <summary>
@@ -154,19 +206,14 @@ namespace Lilly.BulkPackHack
         {
             if (map == null)
             {
-                Messages.Message(
-                    "Lilly_BPH_NoCurrentMap".Translate(),
-                    MessageTypeDefOf.RejectInput,
-                    false);
+                Messages.Message("Lilly_BPH_NoCurrentMap".Translate(), MessageTypeDefOf.RejectInput, false);
                 return;
             }
 
             int hackedCount = 0;
             foreach (Thing thing in map.listerThings.AllThings.ToList())
             {
-                if (thing == null ||
-                    thing.Destroyed ||
-                    !thing.Spawned)
+                if (thing == null || thing.Destroyed || !thing.Spawned)
                 {
                     continue;
                 }
@@ -199,6 +246,780 @@ namespace Lilly.BulkPackHack
                     MessageTypeDefOf.RejectInput,
                     false);
             }
+        }
+
+        /// <summary>
+        /// 현재 맵의 모든 채굴 가능 객체에 바닐라 Mine 지시를 셀 단위로 추가한다.
+        /// </summary>
+        private static void MineAllOnCurrentMap(Map map)
+        {
+            HashSet<IntVec3> visitedCells = new HashSet<IntVec3>();
+            List<IntVec3> newCells = new List<IntVec3>();
+            int mineableCount = 0;
+            int alreadyMineCount = 0;
+            int mineVeinCount = 0;
+            int duplicateCellCount = 0;
+
+            foreach (Thing thing in map.listerThings.AllThings.ToList())
+            {
+                if (thing == null || thing.Destroyed || !thing.Spawned ||
+                    thing.Map != map || thing.def == null || !thing.def.mineable)
+                {
+                    continue;
+                }
+
+                mineableCount++;
+                IntVec3 cell = thing.Position;
+                if (!visitedCells.Add(cell))
+                {
+                    duplicateCellCount++;
+                    continue;
+                }
+
+                if (map.designationManager.DesignationAt(cell, DesignationDefOf.Mine) != null)
+                {
+                    alreadyMineCount++;
+                    continue;
+                }
+
+                if (map.designationManager.DesignationAt(cell, DesignationDefOf.MineVein) != null)
+                {
+                    mineVeinCount++;
+                    continue;
+                }
+
+                newCells.Add(cell);
+            }
+
+            foreach (IntVec3 cell in newCells)
+            {
+                map.designationManager.AddDesignation(
+                    new Designation(cell, DesignationDefOf.Mine, null));
+                map.designationManager.TryRemoveDesignation(cell, DesignationDefOf.SmoothWall);
+            }
+
+            SoundDefOf.Tick_High.PlayOneShotOnCamera(null);
+            Messages.Message(
+                "Lilly_BPH_MineReport".Translate(
+                    mineableCount,
+                    visitedCells.Count,
+                    newCells.Count,
+                    alreadyMineCount,
+                    mineVeinCount,
+                    duplicateCellCount),
+                newCells.Count > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.RejectInput,
+                false);
+        }
+
+        /// <summary>
+        /// 성숙한 나무에 바닐라 HarvestPlant(목재 수확) 지시를 추가한다.
+        /// </summary>
+        private static void HarvestMatureTrees(Map map)
+        {
+            int found = 0;
+            int already = 0;
+            int added = 0;
+            int protectedCount = 0;
+
+            foreach (Plant plant in GetSpawnedPlants(map))
+            {
+                if (plant.def.plant == null ||
+                    !plant.def.plant.IsTree ||
+                    plant.def.plant.isStump ||
+                    plant.LifeStage != PlantLifeStage.Mature ||
+                    !plant.HarvestableNow)
+                {
+                    continue;
+                }
+
+                found++;
+                if (IsPreventCutting(plant))
+                {
+                    protectedCount++;
+                    continue;
+                }
+
+                if (map.designationManager.DesignationOn(plant, DesignationDefOf.HarvestPlant) != null)
+                {
+                    already++;
+                    continue;
+                }
+
+                map.designationManager.AddDesignation(
+                    new Designation(plant, DesignationDefOf.HarvestPlant, null));
+                added++;
+            }
+
+            Report("Lilly_BPH_WoodHarvestReport", new object[] { found, added, already, protectedCount }, added);
+        }
+
+        /// <summary>
+        /// 수확 가능한 Standard 작물 중 성장 단계가 Mature인 작물에 HarvestPlant 지시를 추가한다.
+        /// </summary>
+        private static void HarvestMatureCrops(Map map)
+        {
+            int found = 0;
+            int already = 0;
+            int added = 0;
+            int noYield = 0;
+            int protectedCount = 0;
+
+            foreach (Plant plant in GetSpawnedPlants(map))
+            {
+                if (plant.def.plant == null ||
+                    plant.def.plant.harvestTag != "Standard" ||
+                    plant.LifeStage != PlantLifeStage.Mature ||
+                    !plant.HarvestableNow)
+                {
+                    continue;
+                }
+
+                found++;
+                if (IsPreventCutting(plant))
+                {
+                    protectedCount++;
+                    continue;
+                }
+
+                if (!plant.CanYieldNow())
+                {
+                    noYield++;
+                    continue;
+                }
+
+                if (map.designationManager.DesignationOn(plant, DesignationDefOf.HarvestPlant) != null)
+                {
+                    already++;
+                    continue;
+                }
+
+                map.designationManager.AddDesignation(
+                    new Designation(plant, DesignationDefOf.HarvestPlant, null));
+                added++;
+            }
+
+            Report("Lilly_BPH_CropHarvestReport", new object[] { found, added, already, noYield, protectedCount }, added);
+        }
+
+        /// <summary>
+        /// 소유 세력이 없고 실제로 열 수 있는 객체만 Open 지시 대상으로 삼는다.
+        /// 관/매장 시설은 소유권과 관계없이 제외한다.
+        /// </summary>
+        private static void OpenUnownedObjects(Map map)
+        {
+            int openableFound = 0;
+            int ownedSkipped = 0;
+            int casketSkipped = 0;
+            int already = 0;
+            int added = 0;
+
+            foreach (Thing thing in map.listerThings.AllThings.ToList())
+            {
+                if (thing == null || thing.Destroyed || !thing.Spawned)
+                {
+                    continue;
+                }
+
+                IOpenable openable = thing as IOpenable;
+                if (openable == null || !openable.CanOpen)
+                {
+                    continue;
+                }
+
+                openableFound++;
+                if (thing is Building_Casket)
+                {
+                    casketSkipped++;
+                    continue;
+                }
+
+                if (thing.Faction != null)
+                {
+                    ownedSkipped++;
+                    continue;
+                }
+
+                if (map.designationManager.DesignationOn(thing, DesignationDefOf.Open) != null)
+                {
+                    already++;
+                    continue;
+                }
+
+                map.designationManager.AddDesignation(
+                    new Designation(thing, DesignationDefOf.Open, null));
+                added++;
+            }
+
+            Report(
+                "Lilly_BPH_OpenReport",
+                new object[] { openableFound, added, already, ownedSkipped, casketSkipped },
+                added);
+        }
+
+        /// <summary>
+        /// 쓰러진 적대 Pawn마다 플레이어가 직접 조종 중인 초안 상태 근접 전투원에게 확인 사살 작업을 배정한다.
+        /// </summary>
+        private static void ExecuteDownedHostiles(Map map)
+        {
+            List<Pawn> targets = map.listerThings.AllThings
+                .OfType<Pawn>()
+                .Where(p => p.Spawned &&
+                            p.Downed &&
+                            !p.Dead &&
+                            p.Faction != null &&
+                            p.Faction.HostileTo(Faction.OfPlayer))
+                .ToList();
+
+            List<Pawn> attackers = map.listerThings.AllThings
+                .OfType<Pawn>()
+                .Where(p => p.Spawned &&
+                            !p.Downed &&
+                            !p.Dead &&
+                            p.Faction == Faction.OfPlayer &&
+                            p.Drafted)
+                .ToList();
+
+            HashSet<Pawn> assignedAttackers = new HashSet<Pawn>();
+            int assigned = 0;
+            int noAttacker = 0;
+
+            foreach (Pawn target in targets.OrderBy(p => p.Position.GetHashCode()))
+            {
+                Pawn attacker = attackers
+                    .Where(p => !assignedAttackers.Contains(p) &&
+                                p.meleeVerbs != null &&
+                                p.meleeVerbs.TryGetMeleeVerb(target) != null &&
+                                p.CanReach(target, PathEndMode.Touch, Danger.Deadly, false, false, TraverseMode.ByPawn))
+                    .OrderBy(p => p.Position.DistanceToSquared(target.Position))
+                    .FirstOrDefault();
+
+                if (attacker == null)
+                {
+                    noAttacker++;
+                    continue;
+                }
+
+                Job job = JobMaker.MakeJob(JobDefOf.AttackMelee, target);
+                job.killIncappedTarget = true;
+                if (attacker.jobs.TryTakeOrderedJob(job, new JobTag?(JobTag.Misc), false))
+                {
+                    assignedAttackers.Add(attacker);
+                    assigned++;
+                }
+                else
+                {
+                    noAttacker++;
+                }
+            }
+
+            Report(
+                "Lilly_BPH_ExecuteReport",
+                new object[] { targets.Count, assigned, noAttacker },
+                assigned);
+        }
+
+        /// <summary>
+        /// 바닐라 Designator_Hunt와 같은 대상 조건으로 Hunt 지시를 추가한다.
+        /// </summary>
+        private static void DesignateHunt(Map map)
+        {
+            int eligible = 0;
+            int added = 0;
+            int already = 0;
+
+            foreach (Pawn pawn in GetSpawnedPawns(map))
+            {
+                if (!pawn.AnimalOrWildMan() ||
+                    pawn.IsPrisonerInPrisonCell() ||
+                    (pawn.Faction != null && pawn.Faction.def.humanlikeFaction))
+                {
+                    continue;
+                }
+
+                eligible++;
+                if (map.designationManager.DesignationOn(pawn, DesignationDefOf.Hunt) != null)
+                {
+                    already++;
+                    continue;
+                }
+
+                map.designationManager.RemoveAllDesignationsOn(pawn, false);
+                map.designationManager.AddDesignation(
+                    new Designation(pawn, DesignationDefOf.Hunt, null));
+                added++;
+            }
+
+            Report("Lilly_BPH_HuntReport", new object[] { eligible, added, already }, added);
+        }
+
+        /// <summary>
+        /// 바닐라 Designator_Slaughter와 같은 플레이어 소유 동물 조건으로 Slaughter 지시를 추가한다.
+        /// </summary>
+        private static void DesignateSlaughter(Map map)
+        {
+            int eligible = 0;
+            int added = 0;
+            int already = 0;
+
+            foreach (Pawn pawn in GetSpawnedPawns(map))
+            {
+                if (!pawn.IsAnimal ||
+                    pawn.Faction != Faction.OfPlayer ||
+                    pawn.InAggroMentalState)
+                {
+                    continue;
+                }
+
+                eligible++;
+                if (map.designationManager.DesignationOn(pawn, DesignationDefOf.Slaughter) != null)
+                {
+                    already++;
+                    continue;
+                }
+
+                map.designationManager.AddDesignation(
+                    new Designation(pawn, DesignationDefOf.Slaughter, null));
+                map.designationManager.TryRemoveDesignationOn(pawn, DesignationDefOf.ReleaseAnimalToWild);
+                added++;
+            }
+
+            Report("Lilly_BPH_SlaughterReport", new object[] { eligible, added, already }, added);
+        }
+
+        /// <summary>
+        /// 바닐라 Designator_Tame과 동일한 TameUtility 조건으로 Tame 지시를 추가한다.
+        /// </summary>
+        private static void DesignateTame(Map map)
+        {
+            int eligible = 0;
+            int added = 0;
+            int already = 0;
+
+            foreach (Pawn pawn in GetSpawnedPawns(map))
+            {
+                if (!TameUtility.CanTame(pawn))
+                {
+                    continue;
+                }
+
+                eligible++;
+                if (map.designationManager.DesignationOn(pawn, DesignationDefOf.Tame) != null)
+                {
+                    already++;
+                    continue;
+                }
+
+                map.designationManager.RemoveAllDesignationsOn(pawn, false);
+                map.designationManager.AddDesignation(
+                    new Designation(pawn, DesignationDefOf.Tame, null));
+                added++;
+            }
+
+            Report("Lilly_BPH_TameReport", new object[] { eligible, added, already }, added);
+        }
+
+        /// <summary>
+        /// 바닐라 Designator_Haul과 같은 designateHaulable/유효 저장고 조건으로 Haul 지시를 추가한다.
+        /// </summary>
+        private static void DesignateHaul(Map map)
+        {
+            int haulable = 0;
+            int inStorage = 0;
+            int already = 0;
+            int added = 0;
+
+            foreach (Thing thing in map.listerThings.AllThings.ToList())
+            {
+                if (thing == null || thing.Destroyed || !thing.Spawned || !thing.def.designateHaulable)
+                {
+                    continue;
+                }
+
+                haulable++;
+                if (thing.IsInValidStorage())
+                {
+                    inStorage++;
+                    continue;
+                }
+
+                if (map.designationManager.DesignationOn(thing, DesignationDefOf.Haul) != null)
+                {
+                    already++;
+                    continue;
+                }
+
+                map.designationManager.AddDesignation(
+                    new Designation(thing, DesignationDefOf.Haul, null));
+                added++;
+            }
+
+            Report("Lilly_BPH_HaulReport", new object[] { haulable, added, already, inStorage }, added);
+        }
+
+        /// <summary>
+        /// 현재 맵의 자유 정착민에게 동물 취급 작업을 기본 우선순위로 허용한다.
+        /// </summary>
+        private static void EnableHandlingForColonists(Map map)
+        {
+            int colonists = 0;
+            int enabled = 0;
+            int already = 0;
+            int disabledByPawn = 0;
+
+            foreach (Pawn pawn in map.mapPawns.FreeColonistsSpawned.ToList())
+            {
+                if (pawn.workSettings == null)
+                {
+                    continue;
+                }
+
+                colonists++;
+                if (pawn.WorkTypeIsDisabled(WorkTypeDefOf.Handling))
+                {
+                    disabledByPawn++;
+                    continue;
+                }
+
+                if (pawn.workSettings.GetPriority(WorkTypeDefOf.Handling) > 0)
+                {
+                    already++;
+                    continue;
+                }
+
+                pawn.workSettings.SetPriority(WorkTypeDefOf.Handling, Pawn_WorkSettings.DefaultPriority);
+                enabled++;
+            }
+
+            Report(
+                "Lilly_BPH_HandlingReport",
+                new object[] { colonists, enabled, already, disabledByPawn },
+                enabled);
+        }
+
+        /// <summary>
+        /// 바닐라 Designator_Claim과 같이 플레이어가 Claimable한 객체를 즉시 플레이어 소유로 만든다.
+        /// </summary>
+        private static void ClaimClaimableThings(Map map)
+        {
+            int checkedThings = 0;
+            int alreadyPlayerOwned = 0;
+            int added = 0;
+
+            foreach (Thing thing in map.listerThings.AllThings.ToList())
+            {
+                if (thing == null || thing.Destroyed || !thing.Spawned)
+                {
+                    continue;
+                }
+
+                if (thing.Faction == Faction.OfPlayer)
+                {
+                    alreadyPlayerOwned++;
+                    continue;
+                }
+
+                checkedThings++;
+                if (!thing.ClaimableBy(Faction.OfPlayer).Accepted)
+                {
+                    continue;
+                }
+
+                thing.SetFaction(Faction.OfPlayer, null);
+                foreach (IntVec3 cell in thing.OccupiedRect())
+                {
+                    FleckMaker.ThrowMetaPuffs(new TargetInfo(cell, map, false));
+                }
+
+                added++;
+            }
+
+            Report("Lilly_BPH_ClaimReport", new object[] { checkedThings, added, alreadyPlayerOwned }, added);
+        }
+
+        /// <summary>
+        /// 재배 작물은 보존하고, 야생 비수목 식물에 CutPlant 지시를 추가한다.
+        /// </summary>
+        private static void DesignateWeedsForCutting(Map map)
+        {
+            int wildPlants = 0;
+            int added = 0;
+            int already = 0;
+            int protectedCount = 0;
+
+            foreach (Plant plant in GetSpawnedPlants(map))
+            {
+                if (plant.def.plant == null ||
+                    plant.def.plant.IsTree ||
+                    plant.sown ||
+                    (plant.HarvestableNow && plant.def.plant.harvestTag == "Standard"))
+                {
+                    continue;
+                }
+
+                wildPlants++;
+                if (IsPreventCutting(plant))
+                {
+                    protectedCount++;
+                    continue;
+                }
+
+                if (map.designationManager.DesignationOn(plant, DesignationDefOf.CutPlant) != null)
+                {
+                    already++;
+                    continue;
+                }
+
+                map.designationManager.AddDesignation(
+                    new Designation(plant, DesignationDefOf.CutPlant, null));
+                added++;
+            }
+
+            Report("Lilly_BPH_WeedReport", new object[] { wildPlants, added, already, protectedCount }, added);
+        }
+
+        /// <summary>
+        /// 바닐라 취소 지정자와 동일하게 취소 가능한 지시 및 플레이어 소유 Blueprint/Frame만 취소한다.
+        /// Zone 및 일반 건물/물체는 삭제하지 않는다.
+        /// </summary>
+        private static void CancelAllCancelableOrders(Map map)
+        {
+            List<Designation> designations = map.designationManager.AllDesignations.ToList();
+            int cancelable = 0;
+            foreach (Designation designation in designations)
+            {
+                if (designation == null || !designation.def.designateCancelable)
+                {
+                    continue;
+                }
+
+                map.designationManager.RemoveDesignation(designation);
+                cancelable++;
+            }
+
+            int blueprintsAndFrames = 0;
+            foreach (Thing thing in map.listerThings.AllThings.ToList())
+            {
+                if ((thing is Blueprint || thing is Frame) &&
+                    thing.Faction == Faction.OfPlayer)
+                {
+                    thing.Destroy(DestroyMode.Cancel);
+                    blueprintsAndFrames++;
+                }
+            }
+
+            Report(
+                "Lilly_BPH_CancelReport",
+                new object[] { cancelable, blueprintsAndFrames },
+                cancelable + blueprintsAndFrames);
+        }
+
+        /// <summary>
+        /// Odyssey 낚시 해금 이후 현재 맵의 모든 적합한 담수/해수 셀로 낚시 구역을 만든다.
+        /// </summary>
+        private static void CreateFishingZones(Map map)
+        {
+            if (!ModLister.CheckOdyssey("Fishing"))
+            {
+                return;
+            }
+
+            int fishableCells = 0;
+            int createdZones = 0;
+            int alreadyZoned = 0;
+            foreach (WaterBodyType waterType in new[] { WaterBodyType.Freshwater, WaterBodyType.Saltwater })
+            {
+                HashSet<IntVec3> cells = new HashSet<IntVec3>();
+                foreach (IntVec3 cell in AllMapCells(map))
+                {
+                    if (cell.GetWaterBodyType(map) != waterType)
+                    {
+                        continue;
+                    }
+
+                    TerrainDef terrain = cell.GetTerrain(map);
+                    if (terrain == null ||
+                        !terrain.IsWater ||
+                        terrain.passability == Traversability.Impassable ||
+                        !map.waterBodyTracker.AnyFishPopulationAt(cell))
+                    {
+                        continue;
+                    }
+
+                    if (map.zoneManager.ZoneAt(cell) != null)
+                    {
+                        alreadyZoned++;
+                        continue;
+                    }
+
+                    if (!Designator_ZoneAdd.IsZoneableCell(cell, map).Accepted)
+                    {
+                        continue;
+                    }
+
+                    cells.Add(cell);
+                }
+
+                fishableCells += cells.Count;
+                createdZones += RegisterConnectedZones(
+                    map,
+                    cells,
+                    () => new Zone_Fishing(map.zoneManager));
+            }
+
+            Report(
+                "Lilly_BPH_FishingZoneReport",
+                new object[] { fishableCells, createdZones, alreadyZoned },
+                createdZones);
+        }
+
+        /// <summary>
+        /// 현재 맵 전체를 바닐라 비옥도 최소값으로 검사하고, 비옥한 토양(>1.0)과 일반 토양(<=1.0)을 분리해 재배 구역을 만든다.
+        /// </summary>
+        private static void CreateGrowingZones(Map map, bool fertileOnly)
+        {
+            float minimumFertility = ModsConfig.BiotechActive
+                ? 0.5f
+                : ThingDefOf.Plant_Potato.plant.fertilityMin;
+
+            if (ModsConfig.IdeologyActive &&
+                BuildCopyCommandUtility.FindAllowedDesignator(TerrainDefOf.FungalGravel, true) != null)
+            {
+                minimumFertility = Mathf.Min(
+                    minimumFertility,
+                    ThingDefOf.Plant_Nutrifungus.plant.fertilityMin);
+            }
+
+            HashSet<IntVec3> cells = new HashSet<IntVec3>();
+            int alreadyZoned = 0;
+            foreach (IntVec3 cell in AllMapCells(map))
+            {
+                float fertility = cell.GetFertility(map);
+                if (fertility < minimumFertility ||
+                    (fertileOnly ? fertility <= 1f : fertility > 1f))
+                {
+                    continue;
+                }
+
+                if (map.zoneManager.ZoneAt(cell) != null)
+                {
+                    alreadyZoned++;
+                    continue;
+                }
+
+                if (!Designator_ZoneAdd.IsZoneableCell(cell, map).Accepted)
+                {
+                    continue;
+                }
+
+                cells.Add(cell);
+            }
+
+            int createdZones = RegisterConnectedZones(
+                map,
+                cells,
+                () => new Zone_Growing(map.zoneManager));
+
+            Report(
+                fertileOnly ? "Lilly_BPH_FertileGrowingZoneReport" : "Lilly_BPH_NormalGrowingZoneReport",
+                new object[] { cells.Count, createdZones, alreadyZoned, minimumFertility },
+                createdZones);
+        }
+
+        private static int RegisterConnectedZones(Map map, HashSet<IntVec3> cells, Func<Zone> zoneFactory)
+        {
+            int created = 0;
+            HashSet<IntVec3> remaining = new HashSet<IntVec3>(cells);
+
+            while (remaining.Count > 0)
+            {
+                IntVec3 start = remaining.First();
+                Queue<IntVec3> queue = new Queue<IntVec3>();
+                List<IntVec3> component = new List<IntVec3>();
+
+                remaining.Remove(start);
+                queue.Enqueue(start);
+
+                while (queue.Count > 0)
+                {
+                    IntVec3 current = queue.Dequeue();
+                    component.Add(current);
+
+                    for (int i = 0; i < GenAdj.CardinalDirections.Length; i++)
+                    {
+                        IntVec3 neighbor = current + GenAdj.CardinalDirections[i];
+                        if (remaining.Remove(neighbor))
+                        {
+                            queue.Enqueue(neighbor);
+                        }
+                    }
+                }
+
+                if (component.Count == 0)
+                {
+                    continue;
+                }
+
+                Zone zone = zoneFactory();
+                map.zoneManager.RegisterZone(zone);
+                foreach (IntVec3 cell in component)
+                {
+                    zone.AddCell(cell);
+                }
+
+                if (zone.CellCount > 0)
+                {
+                    zone.CheckContiguous();
+                    created++;
+                }
+                else
+                {
+                    zone.Deregister();
+                }
+            }
+
+            return created;
+        }
+
+        private static IEnumerable<IntVec3> AllMapCells(Map map)
+        {
+            for (int z = 0; z < map.Size.z; z++)
+            {
+                for (int x = 0; x < map.Size.x; x++)
+                {
+                    yield return new IntVec3(x, 0, z);
+                }
+            }
+        }
+
+        private static List<Plant> GetSpawnedPlants(Map map)
+        {
+            return map.listerThings.AllThings
+                .OfType<Plant>()
+                .Where(p => p.Spawned && !p.Destroyed && p.Map == map)
+                .ToList();
+        }
+
+        private static List<Pawn> GetSpawnedPawns(Map map)
+        {
+            return map.listerThings.AllThings
+                .OfType<Pawn>()
+                .Where(p => p.Spawned && !p.Destroyed && p.Map == map)
+                .ToList();
+        }
+
+        private static bool IsPreventCutting(Plant plant)
+        {
+            CompPlantPreventCutting preventCutting = plant.TryGetComp<CompPlantPreventCutting>();
+            return preventCutting != null && preventCutting.PreventCutting;
+        }
+
+        private static void Report(string key, object[] args, int successes)
+        {
+            SoundDefOf.Tick_High.PlayOneShotOnCamera(null);
+            Messages.Message(
+                key.Translate(args),
+                successes > 0 ? MessageTypeDefOf.PositiveEvent : MessageTypeDefOf.RejectInput,
+                false);
         }
     }
 }

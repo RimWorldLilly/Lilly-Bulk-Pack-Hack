@@ -1,3 +1,14 @@
+v1.5.0
+- Added Bulk Mine, Bulk Mature Tree Harvest, Bulk Mature Crop Harvest, Bulk Open, Bulk Confirm Kill, Bulk Hunt, Bulk Slaughter, Bulk Tame, Bulk Haul, Bulk Allow Handling, Bulk Claim, Bulk Weed Clearing, and Bulk Cancel to Architect > Orders.
+- Added Bulk Fishing Zone, Bulk Growing Zone (Fertile), and Bulk Growing Zone (Normal) to Architect > Zones.
+- Uses vanilla designations for mining, harvesting, hunting, slaughter, taming, hauling, opening, and plant cutting.
+- Bulk Open only targets factionless IOpenable objects and excludes caskets/burial containers.
+- Bulk Confirm Kill assigns AttackMelee jobs with killIncappedTarget to drafted player-controlled melee pawns for downed hostiles.
+- Bulk Allow Handling enables Handling work at default priority for free colonists on the current map.
+- Bulk Claim mirrors vanilla ClaimableBy; Bulk Cancel removes cancelable designations and player-owned blueprints/frames without deleting zones or completed buildings.
+- Adds connected fishing/growing zones, splitting freshwater/saltwater and fertile (>1.0)/normal cells.
+- Updated Korean/English translations and handoff documentation.
+
 v1.4.0
 - Replaced the incorrect HaulableEver/MapPortal packing-queue implementation with vanilla uninstall designations.
 - Detects packable buildings through ThingDef.Minifiable, matching MinifyEverything's minifiedDef-based behavior.

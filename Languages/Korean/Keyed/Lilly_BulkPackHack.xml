@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <Lilly_BPH_Pack>일괄 포장</Lilly_BPH_Pack>
-  <Lilly_BPH_PackDesc>현재 맵에서 포장이 가능한 건물 중 소유권이 없거나 적대 세력이 소유한 건물에 바닐라 포장(설치 해제) 지시를 추가합니다. 실제 작업은 림이 수행합니다.</Lilly_BPH_PackDesc>
-  <Lilly_BPH_PackReport>현재 맵 객체: {0}&#10;포장 가능 건물(Minifiable): {1}&#10;플레이어 소유: {2}&#10;적대 세력 소유: {3}&#10;중립/우호 세력 소유: {4}&#10;소유자 없음: {5}&#10;포장 지시 대상(무소유+적대): {6}&#10;이번에 새로 지정: {7}&#10;이미 포장 지시 있음: {8}&#10;작업 불가로 제외: {9}&#10;철거 지시 충돌로 제외: {10}</Lilly_BPH_PackReport>
-  <Lilly_BPH_Hack>일괄 해킹</Lilly_BPH_Hack>
-  <Lilly_BPH_HackDesc>현재 맵의 해킹 가능한 객체를 즉시 해킹합니다. 이미 해킹되었거나 잠금 상태 또는 원격 전용인 객체는 제외합니다.</Lilly_BPH_HackDesc>
-  <Lilly_BPH_HackQueued>{0}개의 객체를 해킹했습니다.</Lilly_BPH_HackQueued>
-  <Lilly_BPH_NoHackTargets>해킹할 수 있는 객체가 없습니다.</Lilly_BPH_NoHackTargets>
-  <Lilly_BPH_NoCurrentMap>현재 지도를 찾을 수 없습니다.</Lilly_BPH_NoCurrentMap>
+<Lilly_BPH_Pack>일괄 포장</Lilly_BPH_Pack><Lilly_BPH_PackDesc>무소유 또는 적대 세력 소유의 Minifiable 건물에 바닐라 설치 해제 지시를 추가합니다.</Lilly_BPH_PackDesc><Lilly_BPH_PackReport>현재 맵 객체: {0}&#10;포장 가능 건물: {1}&#10;플레이어 소유: {2}&#10;적대 세력 소유: {3}&#10;중립/우호 소유: {4}&#10;소유자 없음: {5}&#10;포장 대상: {6}&#10;새 지시: {7}&#10;이미 지정: {8}&#10;작업 불가 제외: {9}&#10;철거 충돌 제외: {10}</Lilly_BPH_PackReport>
+<Lilly_BPH_Hack>일괄 해킹</Lilly_BPH_Hack><Lilly_BPH_HackDesc>현재 맵의 미해킹·비잠금·비원격 해킹 객체를 즉시 해킹합니다.</Lilly_BPH_HackDesc><Lilly_BPH_HackQueued>{0}개의 객체를 해킹했습니다.</Lilly_BPH_HackQueued><Lilly_BPH_NoHackTargets>해킹할 수 있는 객체가 없습니다.</Lilly_BPH_NoHackTargets>
+<Lilly_BPH_Mine>일괄 채굴</Lilly_BPH_Mine><Lilly_BPH_MineDesc>현재 맵의 모든 채굴 가능 객체에 바닐라 채굴 지시를 추가합니다.</Lilly_BPH_MineDesc><Lilly_BPH_MineReport>채굴 가능 객체: {0}&#10;채굴 가능 셀: {1}&#10;새 지시: {2}&#10;이미 지정: {3}&#10;광맥 충돌: {4}&#10;같은 셀 중복 객체: {5}</Lilly_BPH_MineReport>
+<Lilly_BPH_WoodHarvest>일괄 다자란 벌목</Lilly_BPH_WoodHarvest><Lilly_BPH_WoodHarvestDesc>성숙한 수확 가능 나무에 바닐라 목재 수확 지시를 추가합니다.</Lilly_BPH_WoodHarvestDesc><Lilly_BPH_WoodHarvestReport>성숙한 나무: {0}&#10;새 벌목 지시: {1}&#10;이미 지정: {2}&#10;취급 금지 제외: {3}</Lilly_BPH_WoodHarvestReport>
+<Lilly_BPH_CropHarvest>일괄 다자란 수확</Lilly_BPH_CropHarvest><Lilly_BPH_CropHarvestDesc>성숙하고 수확량이 있는 Standard 작물에 바닐라 수확 지시를 추가합니다.</Lilly_BPH_CropHarvestDesc><Lilly_BPH_CropHarvestReport>성숙한 작물: {0}&#10;새 수확 지시: {1}&#10;이미 지정: {2}&#10;수확량 없음: {3}&#10;취급 금지 제외: {4}</Lilly_BPH_CropHarvestReport>
+<Lilly_BPH_Open>일괄 열기</Lilly_BPH_Open><Lilly_BPH_OpenDesc>소유 세력이 없는 열 수 있는 객체에만 열기 지시를 추가합니다. 관과 매장 시설은 제외합니다.</Lilly_BPH_OpenDesc><Lilly_BPH_OpenReport>열 수 있는 객체: {0}&#10;새 열기 지시: {1}&#10;이미 지정: {2}&#10;소유 객체 제외: {3}&#10;관/매장 시설 제외: {4}</Lilly_BPH_OpenReport>
+<Lilly_BPH_Execute>일괄 확인 사살</Lilly_BPH_Execute><Lilly_BPH_ExecuteDesc>쓰러진 적대 Pawn에게 초안 상태의 플레이어 근접 전투원으로 확인 사살 공격 작업을 배정합니다.</Lilly_BPH_ExecuteDesc><Lilly_BPH_ExecuteReport>쓰러진 적대 대상: {0}&#10;공격 작업 배정: {1}&#10;전투원 없음/작업 배정 실패: {2}</Lilly_BPH_ExecuteReport>
+<Lilly_BPH_Hunt>일괄 사냥</Lilly_BPH_Hunt><Lilly_BPH_HuntDesc>바닐라 사냥 지정 조건에 맞는 동물과 야생인을 사냥 대상으로 지정합니다.</Lilly_BPH_HuntDesc><Lilly_BPH_HuntReport>사냥 대상: {0}&#10;새 지시: {1}&#10;이미 지정: {2}</Lilly_BPH_HuntReport>
+<Lilly_BPH_Slaughter>일괄 도축</Lilly_BPH_Slaughter><Lilly_BPH_SlaughterDesc>플레이어 소유 동물에 도축 지시를 추가합니다.</Lilly_BPH_SlaughterDesc><Lilly_BPH_SlaughterReport>도축 대상: {0}&#10;새 지시: {1}&#10;이미 지정: {2}</Lilly_BPH_SlaughterReport>
+<Lilly_BPH_Tame>일괄 길들이기</Lilly_BPH_Tame><Lilly_BPH_TameDesc>TameUtility 조건을 만족하는 동물과 야생인에게 길들이기 지시를 추가합니다.</Lilly_BPH_TameDesc><Lilly_BPH_TameReport>길들이기 대상: {0}&#10;새 지시: {1}&#10;이미 지정: {2}</Lilly_BPH_TameReport>
+<Lilly_BPH_Haul>일괄 운반</Lilly_BPH_Haul><Lilly_BPH_HaulDesc>designateHaulable이고 유효한 저장고에 있지 않은 객체에 운반 지시를 추가합니다.</Lilly_BPH_HaulDesc><Lilly_BPH_HaulReport>운반 가능 객체: {0}&#10;새 지시: {1}&#10;이미 지정: {2}&#10;저장고 안에 있어 제외: {3}</Lilly_BPH_HaulReport>
+<Lilly_BPH_Handling>일괄 취급 허용</Lilly_BPH_Handling><Lilly_BPH_HandlingDesc>현재 맵의 자유 정착민에게 취급 작업 우선순위 3을 설정합니다. 작업 불가능한 정착민은 제외합니다.</Lilly_BPH_HandlingDesc><Lilly_BPH_HandlingReport>자유 정착민: {0}&#10;취급 허용 변경: {1}&#10;이미 허용: {2}&#10;작업 불가능: {3}</Lilly_BPH_HandlingReport>
+<Lilly_BPH_Claim>일괄 점거</Lilly_BPH_Claim><Lilly_BPH_ClaimDesc>플레이어가 소유권을 주장할 수 있는 객체를 플레이어 소유로 변경합니다.</Lilly_BPH_ClaimDesc><Lilly_BPH_ClaimReport>점거 여부 확인 객체: {0}&#10;새로 점거: {1}&#10;이미 플레이어 소유: {2}</Lilly_BPH_ClaimReport>
+<Lilly_BPH_Weed>일괄 제초</Lilly_BPH_Weed><Lilly_BPH_WeedDesc>야생 비수목 식물에 제초 지시를 추가합니다. 재배 작물과 성숙한 표준 수확 작물은 보존합니다.</Lilly_BPH_WeedDesc><Lilly_BPH_WeedReport>제초 후보: {0}&#10;새 제초 지시: {1}&#10;이미 지정: {2}&#10;취급 금지 제외: {3}</Lilly_BPH_WeedReport>
+<Lilly_BPH_Cancel>일괄 취소</Lilly_BPH_Cancel><Lilly_BPH_CancelDesc>현재 맵의 모든 취소 가능 지시와 플레이어 소유 청사진·건설 프레임을 취소합니다. 구역과 완성된 건물은 삭제하지 않습니다.</Lilly_BPH_CancelDesc><Lilly_BPH_CancelReport>취소한 지시: {0}&#10;취소한 청사진/건설 프레임: {1}</Lilly_BPH_CancelReport>
+<Lilly_BPH_FishingZone>일괄 낚시 구역</Lilly_BPH_FishingZone><Lilly_BPH_FishingZoneDesc>낚시 가능한 담수와 해수 셀 전체에 낚시 구역을 생성합니다. Odyssey와 낚시 연구가 필요합니다.</Lilly_BPH_FishingZoneDesc><Lilly_BPH_FishingZoneReport>낚시 가능 셀: {0}&#10;생성한 구역: {1}&#10;기존 구역이 있어 제외한 셀: {2}</Lilly_BPH_FishingZoneReport>
+<Lilly_BPH_FertileGrowingZone>일괄 재배구역(비옥함)</Lilly_BPH_FertileGrowingZone><Lilly_BPH_FertileGrowingZoneDesc>비옥도 1.0 초과인 재배 가능 셀에 재배 구역을 생성합니다.</Lilly_BPH_FertileGrowingZoneDesc><Lilly_BPH_FertileGrowingZoneReport>비옥한 재배 셀: {0}&#10;생성한 구역: {1}&#10;기존 구역이라 제외: {2}&#10;최소 재배 비옥도: {3}</Lilly_BPH_FertileGrowingZoneReport>
+<Lilly_BPH_NormalGrowingZone>일괄 재배구역(일반)</Lilly_BPH_NormalGrowingZone><Lilly_BPH_NormalGrowingZoneDesc>바닐라 재배 최소 비옥도 이상, 1.0 이하인 셀에 재배 구역을 생성합니다.</Lilly_BPH_NormalGrowingZoneDesc><Lilly_BPH_NormalGrowingZoneReport>일반 재배 셀: {0}&#10;생성한 구역: {1}&#10;기존 구역이라 제외: {2}&#10;최소 재배 비옥도: {3}</Lilly_BPH_NormalGrowingZoneReport>
+<Lilly_BPH_NoCurrentMap>현재 지도를 찾을 수 없습니다.</Lilly_BPH_NoCurrentMap>
 </LanguageData>

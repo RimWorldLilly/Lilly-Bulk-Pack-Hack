@@ -4,9 +4,7 @@
   <packageId>lilly.bulkpackhack</packageId>
   <author>Lilly</author>
   <url>https://github.com/RimWorldLilly</url>
-  <supportedVersions>
-    <li>1.7</li>
-  </supportedVersions>
+  <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>
@@ -15,9 +13,7 @@
       <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
     </li>
   </modDependencies>
-  <loadAfter>
-    <li>brrainz.harmony</li>
-  </loadAfter>
-  <description>Architect 명령 메뉴에 일괄 포장 및 일괄 해킹을 추가합니다. 포장은 Minifiable 건물 중 무소유/적대 세력 소유 건물에 바닐라 설치 해제 지시를 추가하며, 실제 작업은 림이 수행합니다.</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.4.0</modVersion>
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description>Architect 명령 및 구역 메뉴에 다양한 일괄 작업을 추가합니다.</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.5.0</modVersion>
 </ModMetaData>
