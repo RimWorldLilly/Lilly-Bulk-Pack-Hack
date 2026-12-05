@@ -83,5 +83,5 @@ Every bulk button targets the entire current map. Some actions happen immediatel
 Required mod: Harmony
 Supported game: RimWorld 1.7
   ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.16.0</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.17.0</modVersion>
 </ModMetaData>

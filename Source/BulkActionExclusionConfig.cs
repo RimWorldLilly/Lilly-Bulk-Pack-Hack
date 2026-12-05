@@ -200,7 +200,7 @@ namespace Lilly.BulkPackHack
             return line;
         }
 
-        private static BulkActionExclusionConfig CreateFallback()
+        internal static BulkActionExclusionConfig CreateFallback()
         {
             return Parse(new[]
             {

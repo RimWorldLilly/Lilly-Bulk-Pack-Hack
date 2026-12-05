@@ -18,7 +18,7 @@
 - 최상위 키는 일괄 명령 식별자(`BulkPack`, `BulkHack` 등), 하위 `ExcludedDefNames`는 해당 명령에서 제외할 ThingDef DefName 목록이다.
 - 현재 parser는 이 YAML 서브셋(액션 섹션 + ExcludedDefNames block sequence 또는 빈 inline list)을 읽는다. 주석과 단일/쌍따옴표를 지원한다. 임의의 전체 YAML 문법을 지원한다고 가정하지 않는다.
 - 새 명령의 제외 로직을 구현할 때 `BulkPackHackMod.ExclusionConfig.GetExcludedDefNames("ActionName")`를 호출해 해당 섹션을 사용한다. 기본 목록은 코드에 중복 하드코딩하지 않는다.
-- 파일이 없거나 BulkPack 섹션을 읽을 수 없으면 AncientHatch/AncientHatchExit 안전 대체값을 사용하고 로그를 남긴다.
+- 파일이 없거나 BulkPack 섹션을 읽을 수 없으면 AncientHatch/AncientHatchExit 안전 대체값을 사용하고 로그를 남긴다. BulkCommandUtility의 최종 fallback도 `BulkActionExclusionConfig.CreateFallback()`을 호출하며 이전 코드 상수 배열을 참조하지 않는다.
 
 ## 모드 설정
 - SettingsCategory는 `Lilly_BPH_SettingsCategory` 번역 키를 사용한다. `BulkPackHackSettings : ModSettings`에 사용자 추가 DefName 목록 문자열을 저장한다.
