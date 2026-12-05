@@ -1,3 +1,8 @@
+v1.3.0
+- Changed candidate detection to the vanilla HaulableEver request group.
+- Added detailed counts for player-owned, hostile, neutral/allied, and unowned haulable objects, plus queue and exclusion counts.
+- Added new Transferable groups directly to the portal queue instead of merging through AddToTheToLoadList, preventing full existing groups from rejecting selection increases for newly discovered targets.
+
 v1.2.0
 - Fixed Architect > Orders command visibility by appending command instances to AllResolvedDesignators after vanilla ResolveDesignators completes.
 - Moved both commands toward the beginning of the Architect command grid with earlier Order values.
