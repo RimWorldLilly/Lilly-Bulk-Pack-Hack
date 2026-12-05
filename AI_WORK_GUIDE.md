@@ -47,9 +47,12 @@
 - 실제 작업은 바닐라 식물 WorkGiver가 수행.
 
 ### 열기
-- IOpenable.CanOpen true이고 Faction == null인 객체만.
-- Building_Casket는 소유 여부와 관계없이 제외한다.
-- Open designation만 추가하고 Open() 직접 호출 금지.
+- `IOpenable.CanOpen`이 true인 객체를 찾는다.
+- 실제 관/매장 시설은 `Building_CorpseCasket` 또는 `Building_CryptosleepCasket`로 판별한다. 플레이어 소유일 때만 제외하고, 무소유/비플레이어 소유 관은 Open 대상에 포함한다.
+- 일반 객체는 기존대로 `Faction == null`인 경우만 대상으로 한다.
+- `Building_Casket`를 기준으로 분류하지 않는다. `Building_Crate : Building_Casket`이므로 보상 상자까지 관으로 오인한다. `Building_FleshSack`도 `Building_Casket` 하위 클래스이지만 실제 관/매장 시설은 아니다.
+- 보고서 `{3}`은 소유 일반 객체 제외 수, `{4}`는 플레이어 소유 관/매장 시설 제외 수.
+- Open designation만 추가하고 `Open()` 직접 호출 금지.
 
 ### 확인 사살
 - 현재 맵의 Downed/non-dead/hostile Pawn을 목표로 한다.

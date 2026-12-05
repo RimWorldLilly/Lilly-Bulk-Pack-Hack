@@ -34,7 +34,7 @@ namespace Lilly.BulkPackHack
                     HarvestMatureCrops(map);
                     break;
                 case BulkActionKind.OpenUnowned:
-                    OpenUnownedObjects(map);
+                    OpenEligibleObjects(map);
                     break;
                 case BulkActionKind.ExecuteDowned:
                     ExecuteDownedHostiles(map);
@@ -429,10 +429,10 @@ namespace Lilly.BulkPackHack
         }
 
         /// <summary>
-        /// 소유 세력이 없고 실제로 열 수 있는 객체만 Open 지시 대상으로 삼는다.
-        /// 관/매장 시설은 소유권과 관계없이 제외한다.
+        /// 실제로 열 수 있는 객체에 Open 지시를 추가한다.
+        /// 일반 객체는 무소유만 대상으로 하며, 관/매장 시설은 플레이어 소유인 경우에만 제외한다.
         /// </summary>
-        private static void OpenUnownedObjects(Map map)
+        private static void OpenEligibleObjects(Map map)
         {
             int openableFound = 0;
             int ownedSkipped = 0;
@@ -454,13 +454,24 @@ namespace Lilly.BulkPackHack
                 }
 
                 openableFound++;
-                if (thing is Building_Casket)
+
+                // Only actual corpse/cryptosleep caskets are treated as caskets here.
+                // Building_Crate also inherits Building_Casket, so checking the base type
+                // would incorrectly classify reward crates as burial facilities.
+                bool isCasketOrBurial = thing is Building_CorpseCasket ||
+                                        thing is Building_CryptosleepCasket;
+
+                // Player-owned caskets and burial structures are protected from bulk opening.
+                // Unowned or non-player-owned caskets remain eligible.
+                if (isCasketOrBurial && thing.Faction == Faction.OfPlayer)
                 {
                     casketSkipped++;
                     continue;
                 }
 
-                if (thing.Faction != null)
+                // Preserve the factionless-only rule for ordinary containers.
+                // Caskets/burial structures have the separate player-ownership rule above.
+                if (!isCasketOrBurial && thing.Faction != null)
                 {
                     ownedSkipped++;
                     continue;
