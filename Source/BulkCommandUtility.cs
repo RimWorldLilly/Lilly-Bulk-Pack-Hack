@@ -523,10 +523,10 @@ namespace Lilly.BulkPackHack
         /// </summary>
         private static void ExecuteDownedHostiles(Map map)
         {
-            // Allow Tool provides both FinishOffDesignation and WorkGiver_FinishOff.
+            // Keyz' Allow Utilities provides KAU_FinishOffDesignation and WorkGiver_FinishOff.
             // Only add the marker here; let its work system choose and assign colonists.
             DesignationDef finishOffDesignation =
-                DefDatabase<DesignationDef>.GetNamedSilentFail("FinishOffDesignation");
+                DefDatabase<DesignationDef>.GetNamedSilentFail("KAU_FinishOffDesignation");
 
             if (finishOffDesignation == null)
             {
