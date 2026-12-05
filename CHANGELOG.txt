@@ -1,3 +1,6 @@
+v1.14.0
+- Fixed newline and line-feed character literals in the custom Bulk Pack exclusion-list parser.
+
 v1.13.0
 - Added built-in Bulk Pack exclusions for `AncientHatch` and `AncientHatchExit`.
 - Added a bilingual Mod Settings page for user-defined ThingDef DefName exclusions (newline/comma/semicolon separated, case-insensitive).

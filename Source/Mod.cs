@@ -69,7 +69,7 @@ namespace Lilly.BulkPackHack
             }
 
             string[] entries = AdditionalExcludedPackDefNames.Split(
-                new[] { '\\r', '\\n', ',', ';' },
+                new[] { '\r', '\n', ',', ';' },
                 StringSplitOptions.RemoveEmptyEntries);
 
             foreach (string entry in entries)
