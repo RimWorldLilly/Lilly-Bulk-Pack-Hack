@@ -91,9 +91,9 @@ namespace Lilly.BulkPackHack
             List<Building> eligibleTargets = new List<Building>();
             HashSet<string> excludedPackDefNames = BulkPackHackMod.Settings != null
                 ? BulkPackHackMod.Settings.GetExcludedPackDefNames()
-                : BulkPackHackMod.ExclusionConfig != null
-                    ? BulkPackHackMod.ExclusionConfig.GetExcludedDefNames("BulkPack")
-                    : BulkActionExclusionConfig.CreateFallback().GetExcludedDefNames("BulkPack");
+                : new HashSet<string>(
+                    BulkPackHackSettings.DefaultExcludedPackDefNames,
+                    StringComparer.OrdinalIgnoreCase);
 
             int minifiableBuildingCount = 0;
             int excludedByDefNameCount = 0;

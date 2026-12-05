@@ -1,3 +1,6 @@
+v1.18.0
+- Rebuilt `BulkConfirmKill.png` as a validated 64x64, 8-bit RGBA PNG from the owner's original confirm-kill icon screenshot, replacing the previous indexed-color asset.
+
 v1.17.0
 - Fixed the remaining reference to the removed `BulkPackHackSettings.DefaultExcludedPackDefNames` field. The Bulk Pack fallback now reads through the YAML exclusion loader and its safety defaults.
 
