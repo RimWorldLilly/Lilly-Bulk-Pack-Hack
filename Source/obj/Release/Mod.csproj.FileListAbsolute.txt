@@ -1,0 +1,3 @@
+G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Bulk-Pack-Hack\Source\obj\Release\Mod.csproj.AssemblyReference.cache
+G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Bulk-Pack-Hack\Source\obj\Release\Mod.GeneratedMSBuildEditorConfig.editorconfig
+G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Bulk-Pack-Hack\Source\obj\Release\Mod.csproj.CoreCompileInputs.cache

@@ -1,0 +1,6 @@
+v1.0.0
+- Added Architect > Orders commands for Bulk Pack and Bulk Hack.
+- Bulk Pack adds only unowned/hostile packable objects from the current map to an existing MapPortal packing queue.
+- Excluded pawns, MapPortal, PocketMapExit, and the Ancient Hatch exit ladder even if marked haulable.
+- Avoided the vanilla portal dialog and its candidate calculation/acceptance flow; no pawn selection or loading lord is started.
+- Bulk Hack instantly hacks non-hacked, unlocked, non-remote hackable objects on the current map.

@@ -1,0 +1,44 @@
+# AI 작업 가이드
+
+## 프로젝트
+- 모드 이름: Lilly Bulk Pack & Hack
+- PackageId: `lilly.bulkpackhack`
+- Harmony ID: `lilly.bulkpackhack`
+- 대상: RimWorld 1.7
+
+## 기능
+- `DesignationCategoryDef.ResolveReferences` Prefix에서 `defName == "Orders"`인 `DesignationCategoryDef.specialDesignatorClasses`에 `Designator_BulkPack`과 `Designator_BulkHack`을 추가한다.
+- 두 Designator는 영역 지정 도구가 아닌 즉시 실행 명령이다. `CanDesignateCell`은 false를 반환하고 `ProcessInput`에서 현재 `Find.CurrentMap`을 처리한다.
+- 일괄 포장은 `map.listerThings.AllThings`를 직접 검색한다. `ThingDef.EverHaulable`이며 소유 세력이 없거나 플레이어에게 적대적인 객체만 대상이다.
+- Pawn, `MapPortal`, `PocketMapExit`를 항상 제외한다. 고대 저장고 사다리도 `PocketMapExit`/`MapPortal`이므로 제외된다.
+- `MapPortal.AddToTheToLoadList`만 사용해 대상 Transferable을 포털의 기존 포장 대기 목록에 추가한다. 기존 목록을 지우지 않는다.
+- 포장 시 `Dialog_EnterPortal`, `CalculateAndRecacheTransferables`, `TryAccept`, `EnterPortalUtility.MakeLordsAsAppropriate`를 호출하지 않는다. 바닐라 포장 창이나 Pawn 선택을 만들지 않는다. 대상 목록 추가만 수행한다.
+- 현재 맵에 여러 MapPortal이 있으면 `LoadInProgress`인 포털을 먼저, 그다음 `PocketMapExit`를 우선한다. 고대 저장고 Def 이름을 검사하지 않는다.
+- 일괄 해킹은 현재 맵의 모든 `CompHackable` 중 아직 해킹되지 않았고 잠금이 아니며 원격 전용이 아닌 객체를 `HackNow()`로 처리한다. MapPortal/PocketMapExit는 건너뛴다.
+
+## 중요 제외 조건
+포털/출구 자체는 `ThingDef.EverHaulable`이 true로 판정되더라도 포장 대상에 포함하지 않는다. 특히 고대 저장고 출구 사다리가 포장 목록에 들어가지 않도록 `thing is MapPortal`과 `thing is PocketMapExit` 검사를 유지한다.
+
+## 빌드 규칙
+- 모든 C# 코드는 `Source/` 아래에 둔다.
+- `Assembly-CSharp.dll`은 RimWorld 설치 루트에 있다. `RimWorldWin64_Data/Managed`를 사용하지 않는다.
+- `UnityStubs.dll`도 RimWorld 설치 루트에서 참조한다.
+- Harmony는 `2009463077/1.7/Assemblies/0Harmony.dll`을 사용한다.
+- 모드 루트의 `Build.bat`을 실행한다. 게임 루트는 모드 폴더 기준 `..\..`이다.
+- MSBuild로 전달하는 `GameRoot`와 `HarmonyPath`는 절대 경로로 정규화한다.
+- SDK 10 또는 11로 `net10.0`을 빌드한다.
+
+## 원본 API 참고
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/MapPortal.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/TransferableOneWay.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/TransferableUtility.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/CompHackable.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/Verse/DesignationCategoryDef.cs
+- https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD
+
+## 검증
+- 게임 DLL이 없는 환경에서 컴파일/인게임 테스트 완료라고 주장하지 않는다.
+- Architect > Orders의 두 명령 표시 여부를 확인한다.
+- 포장: 소유권 없음/적대 객체 포함, 플레이어/중립/우호 객체 제외, Pawn 제외, 포털/출구/고대 저장고 사다리 제외, 기존 포장 대기 목록 보존 확인.
+- `MapPortal.leftToLoad`에만 항목이 추가되고, 포장 창이나 Pawn 선택이 자동으로 발생하지 않는지 확인.
+- 해킹: 미해킹/비잠금/비원격 객체만 해킹되는지 확인.

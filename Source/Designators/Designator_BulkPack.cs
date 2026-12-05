@@ -1,0 +1,30 @@
+using UnityEngine;
+using Verse;
+
+namespace Lilly.BulkPackHack
+{
+    /// <summary>
+    /// Architect > Orders의 즉시 실행 일괄 포장 명령.
+    /// </summary>
+    public sealed class Designator_BulkPack : Designator
+    {
+        public Designator_BulkPack()
+        {
+            defaultLabel = "Lilly_BPH_Pack".Translate();
+            defaultDesc = "Lilly_BPH_PackDesc".Translate();
+            icon = ContentFinder<Texture2D>.Get("UI/Commands/ExitCave", true);
+            Order = 1000f;
+            isOrder = true;
+        }
+
+        public override AcceptanceReport CanDesignateCell(IntVec3 loc)
+        {
+            return false;
+        }
+
+        public override void ProcessInput(Event ev)
+        {
+            BulkCommandUtility.QueuePackableUnownedAndHostile(Find.CurrentMap);
+        }
+    }
+}
