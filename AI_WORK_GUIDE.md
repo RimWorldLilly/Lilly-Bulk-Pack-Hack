@@ -7,8 +7,8 @@
 - 대상: RimWorld 1.7
 
 ## 기능
-- `DesignationCategoryDef.ResolveReferences` Prefix에서 `defName == "Orders"`인 `DesignationCategoryDef.specialDesignatorClasses`에 `Designator_BulkPack`과 `Designator_BulkHack`을 추가한다.
-- 두 Designator는 영역 지정 도구가 아닌 즉시 실행 명령이다. `CanDesignateCell`은 false를 반환하고 `ProcessInput`에서 현재 `Find.CurrentMap`을 처리한다.
+- `DesignationCategoryDef.ResolveDesignators` Postfix에서 `defName == "Orders"`인 카테고리의 `AllResolvedDesignators`에 `Designator_BulkPack`과 `Designator_BulkHack` 인스턴스를 직접 추가한다. 바닐라가 목록을 Clear/재생성한 직후이므로 실제 Architect 표시 목록에 반영된다.
+- 두 Designator의 표시 순서는 `Order = -100f`, `-99f`로 바닐라 기본 명령 앞쪽에 둔다. 두 Designator는 영역 지정 도구가 아닌 즉시 실행 명령이다. `CanDesignateCell`은 false를 반환하고 `ProcessInput`에서 현재 `Find.CurrentMap`을 처리한다.
 - 일괄 포장은 `map.listerThings.AllThings`를 직접 검색한다. `ThingDef.EverHaulable`이며 소유 세력이 없거나 플레이어에게 적대적인 객체만 대상이다.
 - Pawn, `MapPortal`, `PocketMapExit`를 항상 제외한다. 고대 저장고 사다리도 `PocketMapExit`/`MapPortal`이므로 제외된다.
 - `MapPortal.AddToTheToLoadList`만 사용해 대상 Transferable을 포털의 기존 포장 대기 목록에 추가한다. 기존 목록을 지우지 않는다.
@@ -47,3 +47,5 @@
 - `BulkCommandUtility` 구현은 `Source/BulkCommandUtility.cs` 한 곳에만 둔다.
 - `Mod.csproj`는 SDK 기본 Compile glob으로 `Source/` 아래의 C# 파일을 자동 포함한다. 같은 구현을 `Source/Utilities/` 등 다른 폴더에 복사하지 않는다.
 - 기존 Designator의 호출 메서드(`QueuePackableUnownedAndHostile`, `HackAllOnCurrentMap`)와 이름을 맞춘다.
+
+- 버튼 등록은 `ResolveReferences`의 `specialDesignatorClasses` 사전 변경에 의존하지 않는다. `ResolveDesignators` Postfix에서 최종 표시 목록에 직접 추가한다. 바닐라 또는 다른 모드가 목록을 재생성하면 Postfix가 다시 등록한다.
