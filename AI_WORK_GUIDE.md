@@ -13,11 +13,18 @@
 - 모든 버튼은 isOrder=true, CanDesignateCell=false, ProcessInput에서 Find.CurrentMap을 전달한다.
 - 낚시 구역은 Odyssey 활성화가 필요하다. 신 모드에서는 연구 조건을 우회하며, 일반 모드에서는 `DefDatabase<ResearchProjectDef>.GetNamedSilentFail("Fishing")`로 연구 Def를 조회해 존재하고 완료된 경우에만 표시한다. `ResearchProjectDefOf.Fishing` 필드는 현재 게임 API에 없으므로 사용하지 않는다.
 
+## 모드 설정
+- SettingsCategory는 `Lilly_BPH_SettingsCategory` 번역 키를 사용한다. `BulkPackHackSettings : ModSettings`에 사용자 추가 DefName 목록 문자열을 저장한다.
+- 기본 제외 목록(`AncientHatch`, `AncientHatchExit`)은 코드에 내장되어 있어 설정 초기화/공백 값에도 계속 적용된다.
+- 추가 목록은 줄바꿈, 쉼표, 세미콜론으로 파싱하며 대소문자를 구분하지 않는다. 저장 키 `additionalExcludedPackDefNames`를 바꾸지 않는다.
+- 포장 보고서는 DefName 제외 건수를 마지막 인자로 표시한다.
+
 ## 구현 규칙
 
 ### 포장
 - ThingDef.Minifiable인 Building만 검사한다.
 - Faction이 null 또는 플레이어에게 Hostile인 건물만 대상. 대상으로 선택되면 vanilla와 같이 SetFaction(Faction.OfPlayer, null) 후 DesignationDefOf.Uninstall 추가.
+- 기본 제외 ThingDef DefName은 `AncientHatch`, `AncientHatchExit`. `BulkPackHackSettings.GetExcludedPackDefNames()`가 기본 및 사용자 추가 목록을 대소문자 무시 HashSet으로 제공하며, 매칭된 건물은 포장 후보에서 제외하고 보고서의 DefName 제외 수에 반영한다. 사용자는 옵션 > 모드 설정 > 일괄 포장 제외 설정에서 추가 DefName을 줄바꿈/쉼표/세미콜론으로 지정한다.
 - 작업량 0, Frame, 기존 Uninstall, Deconstruct 충돌은 제외.
 - MapPortal, TransferableOneWay, HaulableEver 사용 금지. 실제 작업은 WorkGiver_Uninstall.
 

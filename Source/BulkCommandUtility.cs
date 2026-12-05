@@ -89,8 +89,14 @@ namespace Lilly.BulkPackHack
 
             List<Thing> allThings = map.listerThings.AllThings.ToList();
             List<Building> eligibleTargets = new List<Building>();
+            HashSet<string> excludedPackDefNames = BulkPackHackMod.Settings != null
+                ? BulkPackHackMod.Settings.GetExcludedPackDefNames()
+                : new HashSet<string>(
+                    BulkPackHackSettings.DefaultExcludedPackDefNames,
+                    StringComparer.OrdinalIgnoreCase);
 
             int minifiableBuildingCount = 0;
+            int excludedByDefNameCount = 0;
             int playerOwnedCount = 0;
             int hostileOwnedCount = 0;
             int neutralOwnedCount = 0;
@@ -139,6 +145,13 @@ namespace Lilly.BulkPackHack
 
                 if (!eligibleOwner)
                 {
+                    continue;
+                }
+
+                // 기본 및 사용자 설정 DefName 제외 목록에 포함된 건물은 포장 후보에서 제외한다.
+                if (excludedPackDefNames.Contains(building.def.defName))
+                {
+                    excludedByDefNameCount++;
                     continue;
                 }
 
@@ -191,7 +204,8 @@ namespace Lilly.BulkPackHack
                 newlyDesignatedCount,
                 alreadyDesignatedCount,
                 excludedNoWorkCount,
-                deconstructConflictCount);
+                deconstructConflictCount,
+                excludedByDefNameCount);
 
             Messages.Message(
                 report,

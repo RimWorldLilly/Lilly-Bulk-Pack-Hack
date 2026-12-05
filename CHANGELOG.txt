@@ -1,3 +1,8 @@
+v1.13.0
+- Added built-in Bulk Pack exclusions for `AncientHatch` and `AncientHatchExit`.
+- Added a bilingual Mod Settings page for user-defined ThingDef DefName exclusions (newline/comma/semicolon separated, case-insensitive).
+- Added the excluded DefName count to the Bulk Pack report and documented the settings.
+
 v1.12.0
 - Re-extracted the Bulk Allow Handling and Bulk Confirm Kill icons directly from the two screenshots supplied by the project owner.
 - Replaced the previous icon files; both are now 64x64 transparent PNGs without the screenshot button frame, hotkey marker, or label.

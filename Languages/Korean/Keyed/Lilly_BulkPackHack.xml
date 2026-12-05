@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-<Lilly_BPH_Pack>일괄 포장</Lilly_BPH_Pack><Lilly_BPH_PackDesc>무소유 또는 적대 세력 소유의 Minifiable 건물에 바닐라 설치 해제 지시를 추가합니다.</Lilly_BPH_PackDesc><Lilly_BPH_PackReport>현재 맵 객체: {0}&#10;포장 가능 건물: {1}&#10;플레이어 소유: {2}&#10;적대 세력 소유: {3}&#10;중립/우호 소유: {4}&#10;소유자 없음: {5}&#10;포장 대상: {6}&#10;새 지시: {7}&#10;이미 지정: {8}&#10;작업 불가 제외: {9}&#10;철거 충돌 제외: {10}</Lilly_BPH_PackReport>
+<Lilly_BPH_Pack>일괄 포장</Lilly_BPH_Pack><Lilly_BPH_PackDesc>무소유 또는 적대 세력 소유의 Minifiable 건물에 바닐라 설치 해제 지시를 추가합니다.</Lilly_BPH_PackDesc><Lilly_BPH_PackReport>현재 맵 객체: {0}&#10;포장 가능 건물: {1}&#10;플레이어 소유: {2}&#10;적대 세력 소유: {3}&#10;중립/우호 소유: {4}&#10;소유자 없음: {5}&#10;포장 대상: {6}&#10;새 지시: {7}&#10;이미 지정: {8}&#10;작업 불가 제외: {9}&#10;철거 충돌 제외: {10}&#10;DefName 제외: {11}</Lilly_BPH_PackReport>
 <Lilly_BPH_Hack>일괄 해킹</Lilly_BPH_Hack><Lilly_BPH_HackDesc>현재 맵의 미해킹·비잠금·비원격 해킹 객체를 즉시 해킹합니다.</Lilly_BPH_HackDesc><Lilly_BPH_HackQueued>{0}개의 객체를 해킹했습니다.</Lilly_BPH_HackQueued><Lilly_BPH_NoHackTargets>해킹할 수 있는 객체가 없습니다.</Lilly_BPH_NoHackTargets>
 <Lilly_BPH_Mine>일괄 채굴</Lilly_BPH_Mine><Lilly_BPH_MineDesc>현재 맵의 모든 채굴 가능 객체에 바닐라 채굴 지시를 추가합니다.</Lilly_BPH_MineDesc><Lilly_BPH_MineReport>채굴 가능 객체: {0}&#10;채굴 가능 셀: {1}&#10;새 지시: {2}&#10;이미 지정: {3}&#10;광맥 충돌: {4}&#10;같은 셀 중복 객체: {5}</Lilly_BPH_MineReport>
 <Lilly_BPH_WoodHarvest>일괄 다자란 벌목</Lilly_BPH_WoodHarvest><Lilly_BPH_WoodHarvestDesc>성숙한 수확 가능 나무에 바닐라 목재 수확 지시를 추가합니다.</Lilly_BPH_WoodHarvestDesc><Lilly_BPH_WoodHarvestReport>성숙한 나무: {0}&#10;새 벌목 지시: {1}&#10;이미 지정: {2}&#10;취급 금지 제외: {3}</Lilly_BPH_WoodHarvestReport>
@@ -19,4 +19,11 @@
 <Lilly_BPH_FertileGrowingZone>일괄 재배구역(비옥함)</Lilly_BPH_FertileGrowingZone><Lilly_BPH_FertileGrowingZoneDesc>비옥도 1.0 초과인 재배 가능 셀에 재배 구역을 생성합니다.</Lilly_BPH_FertileGrowingZoneDesc><Lilly_BPH_FertileGrowingZoneReport>비옥한 재배 셀: {0}&#10;생성한 구역: {1}&#10;기존 구역이라 제외: {2}&#10;최소 재배 비옥도: {3}</Lilly_BPH_FertileGrowingZoneReport>
 <Lilly_BPH_NormalGrowingZone>일괄 재배구역(일반)</Lilly_BPH_NormalGrowingZone><Lilly_BPH_NormalGrowingZoneDesc>바닐라 재배 최소 비옥도 이상, 1.0 이하인 셀에 재배 구역을 생성합니다.</Lilly_BPH_NormalGrowingZoneDesc><Lilly_BPH_NormalGrowingZoneReport>일반 재배 셀: {0}&#10;생성한 구역: {1}&#10;기존 구역이라 제외: {2}&#10;최소 재배 비옥도: {3}</Lilly_BPH_NormalGrowingZoneReport>
 <Lilly_BPH_NoCurrentMap>현재 지도를 찾을 수 없습니다.</Lilly_BPH_NoCurrentMap>
+
+<Lilly_BPH_SettingsCategory>일괄 포장 제외 설정</Lilly_BPH_SettingsCategory>
+<Lilly_BPH_SettingsHeader>일괄 포장 제외 항목</Lilly_BPH_SettingsHeader>
+<Lilly_BPH_SettingsDescription>일괄 포장 명령은 아래 DefName에 해당하는 건물을 포장 후보에서 제외합니다.</Lilly_BPH_SettingsDescription>
+<Lilly_BPH_SettingsBuiltInExclusions>기본 제외 항목: AncientHatch, AncientHatchExit</Lilly_BPH_SettingsBuiltInExclusions>
+<Lilly_BPH_SettingsAdditionalExclusions>추가로 제외할 ThingDef DefName</Lilly_BPH_SettingsAdditionalExclusions>
+<Lilly_BPH_SettingsInputHint>한 줄에 하나씩 입력하거나 쉼표/세미콜론으로 구분하세요. DefName은 대소문자를 구분하지 않습니다.</Lilly_BPH_SettingsInputHint>
 </LanguageData>
