@@ -13,7 +13,7 @@ namespace Lilly.BulkPackHack
             defaultLabel = "Lilly_BPH_Pack".Translate();
             defaultDesc = "Lilly_BPH_PackDesc".Translate();
             icon = ContentFinder<Texture2D>.Get("UI/Commands/ExitCave", true);
-            Order = 1000f;
+            Order = -100f;
             isOrder = true;
         }
 
