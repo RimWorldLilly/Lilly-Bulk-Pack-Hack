@@ -13,7 +13,7 @@
       <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
     </li>
   </modDependencies>
-  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <loadAfter><li>brrainz.harmony</li><li>UnlimitedHugs.AllowTool</li></loadAfter>
   <description><![CDATA[
 [한국어]
 현재 열려 있는 지도 전체를 한 번에 검사해 여러 작업을 실행하거나 바닐라 작업 지시를 일괄 추가하는 모드입니다.
@@ -27,7 +27,7 @@
 • 일괄 채굴: 채굴 가능한 광물과 벽에 바닐라 채굴 지시를 추가합니다.
 • 일괄 다자란 벌목 / 일괄 다자란 수확: 수확 가능한 성숙한 나무 또는 수확량이 있는 성숙한 일반 작물에 바닐라 수확 지시를 추가합니다.
 • 일괄 열기: 일반 상자는 무소유일 때 열기 지시를 추가하고, 실제 관·매장 시설은 플레이어 소유인 경우에만 제외합니다. 보상 상자는 관으로 오인하지 않습니다.
-• 일괄 확인 사살: 쓰러진 적대 대상에게 초안 상태의 플레이어 근접 전투원이 공격 작업을 수행하도록 배정합니다. 즉시 처형하는 기능은 아닙니다.
+• 일괄 확인 사살: 쓰러진 적대 Pawn에 Allow Tool의 FinishOffDesignation 작업 표식을 추가합니다. 정착민 배정은 Allow Tool의 작업 시스템이 처리합니다. 이 기능에는 Allow Tool이 필요합니다.
 • 일괄 사냥 / 도축 / 길들이기: 바닐라 조건에 맞는 동물과 대상을 찾아 각각 사냥·도축·길들이기 지시를 추가합니다.
 • 일괄 운반: 운반 가능한 물건 중 유효한 저장고에 이미 들어 있지 않은 물건에 운반 지시를 추가합니다.
 • 일괄 취급 허용: 현재 지도에 있는 자유 정착민의 동물 취급(Handling) 작업 우선순위를 기본값인 3으로 설정합니다. 취급 작업이 불가능한 정착민은 제외합니다.
@@ -61,7 +61,7 @@ Orders
 • Bulk Mine: Adds vanilla mining designations to mineable walls and objects.
 • Bulk Mature Tree Harvest / Bulk Mature Crop Harvest: Adds vanilla harvest designations to mature harvestable trees or mature standard crops that can yield.
 • Bulk Open: Adds Open designations to factionless ordinary containers. Actual corpse/cryptosleep caskets and burial structures are skipped only when player-owned. Reward crates are not classified as caskets.
-• Bulk Confirm Kill: Assigns drafted player-controlled melee fighters to attack downed hostile pawns. This schedules an attack job; it does not instantly execute the target.
+• Bulk Confirm Kill: Adds Allow Tool's FinishOffDesignation work marker to downed hostile pawns. Allow Tool's work system assigns colonists automatically. Allow Tool is required for this command.
 • Bulk Hunt / Slaughter / Tame: Adds the corresponding vanilla designations to targets accepted by the game's hunt, slaughter, and tame rules.
 • Bulk Haul: Adds Haul designations to haulable things that are not already in valid storage.
 • Bulk Allow Handling: Sets Handling work to the default priority (3) for free colonists on the current map. Colonists incapable of Handling are skipped.
@@ -83,5 +83,5 @@ Every bulk button targets the entire current map. Some actions happen immediatel
 Required mod: Harmony
 Supported game: RimWorld 1.7
   ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.23.0</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.24.0</modVersion>
 </ModMetaData>

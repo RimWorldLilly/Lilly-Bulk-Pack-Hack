@@ -180,15 +180,10 @@ namespace Lilly.BulkPackHack
                     continue;
                 }
 
-                // Opened/empty loot crates remain packable even when their own market value is zero.
-                // Unopened crates with hidden contents were rejected above through ClaimableBy.
-                bool emptyLootCrate = building is Building_Crate crate && !crate.HasAnyContents;
-
-                // Optional setting: skip other buildings whose market value is zero or lower.
+                // Keep the existing option behavior: all zero/negative-market-value buildings are skipped.
                 if (BulkPackHackMod.Settings != null &&
                     BulkPackHackMod.Settings.SkipZeroMarketValueBuildings &&
-                    building.MarketValue <= 0f &&
-                    !emptyLootCrate)
+                    building.MarketValue <= 0f)
                 {
                     excludedZeroMarketValueCount++;
                     continue;
@@ -527,6 +522,20 @@ namespace Lilly.BulkPackHack
         /// </summary>
         private static void ExecuteDownedHostiles(Map map)
         {
+            // Allow Tool provides both FinishOffDesignation and WorkGiver_FinishOff.
+            // Only add the marker here; let its work system choose and assign colonists.
+            DesignationDef finishOffDesignation =
+                DefDatabase<DesignationDef>.GetNamedSilentFail("FinishOffDesignation");
+
+            if (finishOffDesignation == null)
+            {
+                Messages.Message(
+                    "Lilly_BPH_FinishOffRequiresAllowTool".Translate(),
+                    MessageTypeDefOf.RejectInput,
+                    false);
+                return;
+            }
+
             List<Pawn> targets = map.listerThings.AllThings
                 .OfType<Pawn>()
                 .Where(p => p.Spawned &&
@@ -536,57 +545,28 @@ namespace Lilly.BulkPackHack
                             p.Faction.HostileTo(Faction.OfPlayer))
                 .ToList();
 
-            List<Pawn> attackers = map.listerThings.AllThings
-                .OfType<Pawn>()
-                .Where(p => p.Spawned &&
-                            !p.Downed &&
-                            !p.Dead &&
-                            p.Faction == Faction.OfPlayer &&
-                            p.Drafted)
-                .ToList();
+            int added = 0;
+            int alreadyDesignated = 0;
 
-            HashSet<Pawn> assignedAttackers = new HashSet<Pawn>();
-            int assigned = 0;
-            int noAttacker = 0;
-
-            foreach (Pawn target in targets.OrderBy(p => p.Position.GetHashCode()))
+            foreach (Pawn target in targets)
             {
-                Pawn attacker = attackers
-                    .Where(p => !assignedAttackers.Contains(p) &&
-                                p.meleeVerbs != null &&
-                                p.meleeVerbs.TryGetMeleeVerb(target) != null &&
-                                p.CanReach(target, PathEndMode.Touch, Danger.Deadly, false, false, TraverseMode.ByPawn))
-                    .OrderBy(p => p.Position.DistanceToSquared(target.Position))
-                    .FirstOrDefault();
-
-                if (attacker == null)
+                if (map.designationManager.DesignationOn(target, finishOffDesignation) != null)
                 {
-                    noAttacker++;
+                    alreadyDesignated++;
                     continue;
                 }
 
-                Job job = JobMaker.MakeJob(JobDefOf.AttackMelee, target);
-                job.killIncappedTarget = true;
-                if (attacker.jobs.TryTakeOrderedJob(job, new JobTag?(JobTag.Misc), false))
-                {
-                    assignedAttackers.Add(attacker);
-                    assigned++;
-                }
-                else
-                {
-                    noAttacker++;
-                }
+                map.designationManager.AddDesignation(
+                    new Designation(target, finishOffDesignation, null));
+                added++;
             }
 
             Report(
                 "Lilly_BPH_ExecuteReport",
-                new object[] { targets.Count, assigned, noAttacker },
-                assigned);
+                new object[] { targets.Count, added, alreadyDesignated },
+                added);
         }
 
-        /// <summary>
-        /// 바닐라 Designator_Hunt와 같은 대상 조건으로 Hunt 지시를 추가한다.
-        /// </summary>
         private static void DesignateHunt(Map map)
         {
             int eligible = 0;

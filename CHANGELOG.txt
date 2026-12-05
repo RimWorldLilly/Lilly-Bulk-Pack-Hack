@@ -1,3 +1,9 @@
+v1.24.0
+- Changed Bulk Confirm Kill to add Allow Tool's `FinishOffDesignation` work marker instead of assigning `AttackMelee` jobs to drafted pawns.
+- Allow Tool's `WorkGiver_FinishOff` now handles pawn selection and job assignment; shows a localized message if the designation Def is unavailable.
+- Restored zero-market-value behavior: all buildings with market value <= 0 remain excluded when the option is enabled, including emptied crates.
+- Added Allow Tool load-after ordering and updated bilingual descriptions and handoff documentation.
+
 v1.23.0
 - Fixed opened loot crates being skipped by the zero-market-value option: empty `Building_Crate` instances can be packed again even when their market value is zero.
 - Added an explicit unopened-crate guard: crates that still contain unknown contents and are not claimable are skipped regardless of faction ownership.

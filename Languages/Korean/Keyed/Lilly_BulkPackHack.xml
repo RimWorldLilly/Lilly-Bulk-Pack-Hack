@@ -6,7 +6,7 @@
 <Lilly_BPH_WoodHarvest>일괄 다자란 벌목</Lilly_BPH_WoodHarvest><Lilly_BPH_WoodHarvestDesc>성숙한 수확 가능 나무에 바닐라 목재 수확 지시를 추가합니다.</Lilly_BPH_WoodHarvestDesc><Lilly_BPH_WoodHarvestReport>성숙한 나무: {0}&#10;새 벌목 지시: {1}&#10;이미 지정: {2}&#10;취급 금지 제외: {3}</Lilly_BPH_WoodHarvestReport>
 <Lilly_BPH_CropHarvest>일괄 다자란 수확</Lilly_BPH_CropHarvest><Lilly_BPH_CropHarvestDesc>성숙하고 수확량이 있는 Standard 작물에 바닐라 수확 지시를 추가합니다.</Lilly_BPH_CropHarvestDesc><Lilly_BPH_CropHarvestReport>성숙한 작물: {0}&#10;새 수확 지시: {1}&#10;이미 지정: {2}&#10;수확량 없음: {3}&#10;취급 금지 제외: {4}</Lilly_BPH_CropHarvestReport>
 <Lilly_BPH_Open>일괄 열기</Lilly_BPH_Open><Lilly_BPH_OpenDesc>일반 상자는 소유 세력이 없을 때 열기 지시를 추가합니다. 관과 매장 시설은 플레이어 소유인 경우에만 제외합니다.</Lilly_BPH_OpenDesc><Lilly_BPH_OpenReport>열 수 있는 객체: {0}&#10;새 열기 지시: {1}&#10;이미 지정: {2}&#10;소유 일반 객체 제외: {3}&#10;플레이어 소유 관/매장 시설 제외: {4}</Lilly_BPH_OpenReport>
-<Lilly_BPH_Execute>일괄 확인 사살</Lilly_BPH_Execute><Lilly_BPH_ExecuteDesc>쓰러진 적대 Pawn에게 초안 상태의 플레이어 근접 전투원으로 확인 사살 공격 작업을 배정합니다.</Lilly_BPH_ExecuteDesc><Lilly_BPH_ExecuteReport>쓰러진 적대 대상: {0}&#10;공격 작업 배정: {1}&#10;전투원 없음/작업 배정 실패: {2}</Lilly_BPH_ExecuteReport>
+<Lilly_BPH_Execute>일괄 확인 사살</Lilly_BPH_Execute><Lilly_BPH_ExecuteDesc>쓰러진 적대 Pawn에 Allow Tool 확인 사살 작업 표식을 추가합니다. 정착민 배정은 작업 시스템이 처리합니다.</Lilly_BPH_ExecuteDesc><Lilly_BPH_ExecuteReport>쓰러진 적대 대상: {0}&#10;새 확인 사살 표식: {1}&#10;이미 표식 있음: {2}</Lilly_BPH_ExecuteReport>
 <Lilly_BPH_Hunt>일괄 사냥</Lilly_BPH_Hunt><Lilly_BPH_HuntDesc>바닐라 사냥 지정 조건에 맞는 동물과 야생인을 사냥 대상으로 지정합니다.</Lilly_BPH_HuntDesc><Lilly_BPH_HuntReport>사냥 대상: {0}&#10;새 지시: {1}&#10;이미 지정: {2}</Lilly_BPH_HuntReport>
 <Lilly_BPH_Slaughter>일괄 도축</Lilly_BPH_Slaughter><Lilly_BPH_SlaughterDesc>플레이어 소유 동물에 도축 지시를 추가합니다.</Lilly_BPH_SlaughterDesc><Lilly_BPH_SlaughterReport>도축 대상: {0}&#10;새 지시: {1}&#10;이미 지정: {2}</Lilly_BPH_SlaughterReport>
 <Lilly_BPH_Tame>일괄 길들이기</Lilly_BPH_Tame><Lilly_BPH_TameDesc>TameUtility 조건을 만족하는 동물과 야생인에게 길들이기 지시를 추가합니다.</Lilly_BPH_TameDesc><Lilly_BPH_TameReport>길들이기 대상: {0}&#10;새 지시: {1}&#10;이미 지정: {2}</Lilly_BPH_TameReport>
@@ -31,4 +31,5 @@
 <Lilly_BPH_SettingsPackOptionsHeader>포장 추가 옵션</Lilly_BPH_SettingsPackOptionsHeader>
 <Lilly_BPH_SkipZeroMarketValue>시장 가치가 0 이하인 건물 포장 제외</Lilly_BPH_SkipZeroMarketValue>
 <Lilly_BPH_SkipZeroMarketValueTip>활성화하면 시장 가치가 0 이하인 건물은 일괄 포장 대상에서 제외합니다. 기본값은 켜짐입니다.</Lilly_BPH_SkipZeroMarketValueTip>
+<Lilly_BPH_FinishOffRequiresAllowTool>확인 사살 작업 표식을 만들 수 없습니다. Allow Tool 모드가 활성화되어 있는지 확인하세요.</Lilly_BPH_FinishOffRequiresAllowTool>
 </LanguageData>
