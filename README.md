@@ -1,6 +1,6 @@
 # Lilly Bulk Actions
 
-RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.21.0입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.22.0입니다.
 
 ## Orders 명령
 
@@ -32,10 +32,10 @@ BulkPack:
 
 새로운 제외 항목은 `- ThingDefName` 형태로 추가하면 됩니다. 각 최상위 섹션은 일괄 명령별 목록이며, 향후 다른 명령도 같은 구조로 제외 목록을 연결할 수 있습니다. 현재 버전에서 실제 적용되는 YAML 목록은 `BulkPack`입니다. 다른 명령 섹션은 향후 기능 확장을 위한 준비 항목입니다.
 
-게임 내 옵션 > 모드 설정 > **일괄 포장 제외 설정**에서 추가로 제외할 DefName을 입력하는 기능도 유지됩니다. 사용자 설정은 YAML 기본 목록에 합쳐 적용되며, 줄바꿈·쉼표·세미콜론을 지원합니다. DefName 비교는 대소문자를 구분하지 않습니다.
+게임 내 옵션 > 모드 설정 > **일괄 포장 설정**에서 추가로 제외할 DefName을 입력하는 기능도 유지됩니다. 같은 설정 화면에서 **시장 가치가 0 이하인 건물 포장 제외**를 켜거나 끌 수 있으며, 기본값은 켜짐입니다. 사용자 설정은 YAML 기본 목록에 합쳐 적용되며, 줄바꿈·쉼표·세미콜론을 지원합니다. DefName 비교는 대소문자를 구분하지 않습니다.
 
 ### 중요한 동작
-- 포장은 현재 맵의 ThingDef.Minifiable 건물만 검색합니다. 미소유 건물은 바닐라와 같이 `ClaimableBy(Faction.OfPlayer)`가 허용하거나 `alwaysUninstallable`인 경우에만 대상으로 삼습니다. 열기 전 점유가 불가능한 상자 등은 제외합니다. 적대 소유 건물은 기존 동작대로 대상에 포함합니다. 실제 작업은 WorkGiver_Uninstall이 수행합니다.
+- 포장은 현재 맵의 ThingDef.Minifiable 건물만 검색합니다. 모드 설정이 켜져 있으면 시장 가치가 0 이하인 건물은 제외합니다. 미소유 건물은 바닐라와 같이 `ClaimableBy(Faction.OfPlayer)`가 허용하거나 `alwaysUninstallable`인 경우에만 대상으로 삼습니다. 열기 전 점유가 불가능한 상자 등은 제외합니다. 적대 소유 건물은 기존 동작대로 대상에 포함합니다. 실제 작업은 WorkGiver_Uninstall이 수행합니다.
 - 열기는 `IOpenable.CanOpen`인 객체를 대상으로 합니다. 일반 상자는 무소유만 열며, 실제 관·매장 시설(`Building_CorpseCasket`, `Building_CryptosleepCasket`)은 플레이어 소유인 경우에만 제외합니다. 보상 상자인 `Building_Crate`는 `Building_Casket`의 하위 클래스이지만 관으로 분류하지 않습니다.
 - 확인 사살은 쓰러진 적대 Pawn마다 초안 상태의 플레이어 소유 근접 공격 가능 Pawn 하나를 찾아 AttackMelee 작업을 예약하고 killIncappedTarget을 true로 설정합니다. 직접 즉사시키지 않습니다.
 - 취급 허용은 현재 맵의 자유 정착민 중 Handling 작업이 꺼진 Pawn의 우선순위를 3으로 변경합니다.

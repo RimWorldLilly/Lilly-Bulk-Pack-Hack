@@ -102,6 +102,7 @@ namespace Lilly.BulkPackHack
             int neutralOwnedCount = 0;
             int unownedCount = 0;
             int excludedNotClaimableCount = 0;
+            int excludedZeroMarketValueCount = 0;
             int excludedNoWorkCount = 0;
             int alreadyDesignatedCount = 0;
             int deconstructConflictCount = 0;
@@ -167,6 +168,15 @@ namespace Lilly.BulkPackHack
                     continue;
                 }
 
+                // Optional setting: skip buildings whose market value is zero or lower.
+                if (BulkPackHackMod.Settings != null &&
+                    BulkPackHackMod.Settings.SkipZeroMarketValueBuildings &&
+                    building.MarketValue <= 0f)
+                {
+                    excludedZeroMarketValueCount++;
+                    continue;
+                }
+
                 // 바닐라 Uninstall 지정자는 Frame 또는 작업량 0인 대상은 즉시 처리한다.
                 // 이 명령은 림에게 작업을 맡기므로 이러한 대상은 제외한다.
                 if (building.def.IsFrame ||
@@ -218,7 +228,8 @@ namespace Lilly.BulkPackHack
                 excludedNoWorkCount,
                 deconstructConflictCount,
                 excludedByDefNameCount,
-                excludedNotClaimableCount);
+                excludedNotClaimableCount,
+                excludedZeroMarketValueCount);
 
             Messages.Message(
                 report,

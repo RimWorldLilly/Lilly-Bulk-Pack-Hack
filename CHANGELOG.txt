@@ -1,3 +1,8 @@
+v1.22.0
+- Added a persistent Mod Settings checkbox to skip Bulk Pack targets with market value at or below zero (enabled by default).
+- Added a separate report count for buildings skipped by the market-value option.
+- Updated the settings category, Korean/English translations, About description, README, and AI handoff guide.
+
 v1.21.0
 - Fixed Bulk Open misclassifying reward crates as coffins because `Building_Crate` inherits `Building_Casket`.
 - Only `Building_CorpseCasket` and `Building_CryptosleepCasket` are treated as actual casket/burial structures.

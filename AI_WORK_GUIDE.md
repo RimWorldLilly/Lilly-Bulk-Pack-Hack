@@ -24,13 +24,15 @@
 - SettingsCategory는 `Lilly_BPH_SettingsCategory` 번역 키를 사용한다. `BulkPackHackSettings : ModSettings`에 사용자 추가 DefName 목록 문자열을 저장한다.
 - 기본 제외 목록은 모드 루트의 `Config/BulkActionExclusions.yml`에서 로드한다. 코드에 목록을 중복 하드코딩하지 않는다.
 - 추가 목록은 줄바꿈, 쉼표, 세미콜론으로 파싱하며 대소문자를 구분하지 않는다. 저장 키 `additionalExcludedPackDefNames`를 바꾸지 않는다.
-- 포장 보고서는 DefName 제외 건수를 마지막 인자로 표시한다.
+- `SkipZeroMarketValueBuildings` 설정은 기본 true이며 `skipZeroMarketValueBuildings` 저장 키로 유지한다. 활성화 시 `building.MarketValue <= 0f`를 포장 후보에서 제외하고 `excludedZeroMarketValueCount`를 보고한다.
+- 포장 보고서는 DefName 제외, 점유 불가, 시장 가치 제외 건수를 각각 별도 인자로 표시한다.
 
 ## 구현 규칙
 
 ### 포장
 - ThingDef.Minifiable인 Building만 검사한다.
 - Faction이 null 또는 플레이어에게 Hostile인 건물만 대상. 미소유 건물은 vanilla `Designator_Uninstall.CanDesignateThing` 조건을 따라 `building.def.building.alwaysUninstallable`이 아니면 `ClaimableBy(Faction.OfPlayer).Accepted`가 true여야 한다. 점유 불가 상자/컨테이너는 제외하고 `excludedNotClaimableCount`에 반영한다. 적대 소유 건물은 기존 모드 기능 요구에 따라 계속 허용한다. 대상으로 선택되면 `SetFaction(Faction.OfPlayer, null)` 후 `DesignationDefOf.Uninstall` 추가.
+- `SkipZeroMarketValueBuildings`가 true이면 `building.MarketValue <= 0f`인 건물을 `excludedZeroMarketValueCount`에 반영하고 건너뛴다. 기본값은 true.
 - 기본 제외 ThingDef DefName은 `Config/BulkActionExclusions.yml`의 `BulkPack.ExcludedDefNames`에서 읽는다. `BulkPackHackSettings.GetExcludedPackDefNames()`는 YAML 기본 목록과 사용자 추가 목록을 대소문자 무시 HashSet으로 합쳐 제공한다. 설정 파일은 `BulkActionExclusionConfig`가 ModContentPack.RootDir 기준으로 읽는다. YAML 최상위 액션 섹션 구조는 다른 일괄 명령으로 확장할 수 있으며, 현재 실제 적용은 BulkPack만 연결되어 있다. 사용자는 게임 설정창에서 개인 추가 목록도 관리할 수 있다.
 - 작업량 0, Frame, 기존 Uninstall, Deconstruct 충돌은 제외. 점유 불가 제외 수는 포장 결과의 마지막 인자 `{12}`로 표시.
 - MapPortal, TransferableOneWay, HaulableEver 사용 금지. 실제 작업은 WorkGiver_Uninstall.

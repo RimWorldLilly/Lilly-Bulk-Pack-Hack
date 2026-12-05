@@ -48,6 +48,13 @@ namespace Lilly.BulkPackHack
                 8);
             listing.Label("Lilly_BPH_SettingsInputHint".Translate());
 
+            listing.Gap(12f);
+            listing.Label("Lilly_BPH_SettingsPackOptionsHeader".Translate());
+            listing.CheckboxLabeled(
+                "Lilly_BPH_SkipZeroMarketValue".Translate(),
+                ref Settings.SkipZeroMarketValueBuildings,
+                "Lilly_BPH_SkipZeroMarketValueTip".Translate());
+
             listing.End();
         }
     }
@@ -58,6 +65,9 @@ namespace Lilly.BulkPackHack
     public sealed class BulkPackHackSettings : ModSettings
     {
         public string AdditionalExcludedPackDefNames = string.Empty;
+
+        // Enabled by default: do not bulk-pack buildings with no market value.
+        public bool SkipZeroMarketValueBuildings = true;
 
         public HashSet<string> GetExcludedPackDefNames()
         {
@@ -90,6 +100,10 @@ namespace Lilly.BulkPackHack
                 ref AdditionalExcludedPackDefNames,
                 "additionalExcludedPackDefNames",
                 string.Empty);
+            Scribe_Values.Look(
+                ref SkipZeroMarketValueBuildings,
+                "skipZeroMarketValueBuildings",
+                true);
 
             base.ExposeData();
         }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-<Lilly_BPH_Pack>Bulk Pack</Lilly_BPH_Pack><Lilly_BPH_PackDesc>Adds vanilla uninstall designations to claimable unowned or hostile-faction minifiable buildings. Unclaimable containers are skipped.</Lilly_BPH_PackDesc><Lilly_BPH_PackReport>Map objects: {0}&#10;Minifiable buildings: {1}&#10;Player-owned: {2}&#10;Hostile-owned: {3}&#10;Neutral/allied-owned: {4}&#10;Unowned: {5}&#10;Eligible targets: {6}&#10;New designations: {7}&#10;Already designated: {8}&#10;Skipped (no pawn work): {9}&#10;Skipped (deconstruct conflict): {10}&#10;Skipped (excluded DefName): {11}&#10;Skipped (not claimable): {12}</Lilly_BPH_PackReport>
+<Lilly_BPH_Pack>Bulk Pack</Lilly_BPH_Pack><Lilly_BPH_PackDesc>Adds vanilla uninstall designations to claimable unowned or hostile-faction minifiable buildings. Unclaimable containers are skipped.</Lilly_BPH_PackDesc><Lilly_BPH_PackReport>Map objects: {0}&#10;Minifiable buildings: {1}&#10;Player-owned: {2}&#10;Hostile-owned: {3}&#10;Neutral/allied-owned: {4}&#10;Unowned: {5}&#10;Eligible targets: {6}&#10;New designations: {7}&#10;Already designated: {8}&#10;Skipped (no pawn work): {9}&#10;Skipped (deconstruct conflict): {10}&#10;Skipped (excluded DefName): {11}&#10;Skipped (not claimable): {12}&#10;Skipped (zero or lower market value): {13}</Lilly_BPH_PackReport>
 <Lilly_BPH_Hack>Bulk Hack</Lilly_BPH_Hack><Lilly_BPH_HackDesc>Instantly hacks objects that are not hacked, locked out, or remote-only.</Lilly_BPH_HackDesc><Lilly_BPH_HackQueued>Hacked {0} objects.</Lilly_BPH_HackQueued><Lilly_BPH_NoHackTargets>There are no hackable objects.</Lilly_BPH_NoHackTargets>
 <Lilly_BPH_Mine>Bulk Mine</Lilly_BPH_Mine><Lilly_BPH_MineDesc>Adds vanilla mining designations to all mineable objects.</Lilly_BPH_MineDesc><Lilly_BPH_MineReport>Mineable objects: {0}&#10;Mineable cells: {1}&#10;New designations: {2}&#10;Already designated: {3}&#10;Mine vein conflicts: {4}&#10;Duplicate objects on same cell: {5}</Lilly_BPH_MineReport>
 <Lilly_BPH_WoodHarvest>Bulk Mature Tree Harvest</Lilly_BPH_WoodHarvest><Lilly_BPH_WoodHarvestDesc>Adds vanilla wood harvest designations to mature harvestable trees.</Lilly_BPH_WoodHarvestDesc><Lilly_BPH_WoodHarvestReport>Mature trees: {0}&#10;New designations: {1}&#10;Already designated: {2}&#10;Skipped (cutting prevented): {3}</Lilly_BPH_WoodHarvestReport>
@@ -20,7 +20,7 @@
 <Lilly_BPH_NormalGrowingZone>Bulk Growing Zone (Normal)</Lilly_BPH_NormalGrowingZone><Lilly_BPH_NormalGrowingZoneDesc>Creates growing zones on eligible cells from vanilla minimum fertility through 1.0.</Lilly_BPH_NormalGrowingZoneDesc><Lilly_BPH_NormalGrowingZoneReport>Normal cells: {0}&#10;Zones created: {1}&#10;Already zoned: {2}&#10;Vanilla minimum fertility: {3}</Lilly_BPH_NormalGrowingZoneReport>
 <Lilly_BPH_NoCurrentMap>Could not find the current map.</Lilly_BPH_NoCurrentMap>
 
-<Lilly_BPH_SettingsCategory>Bulk Pack Exclusions</Lilly_BPH_SettingsCategory>
+<Lilly_BPH_SettingsCategory>Bulk Pack Settings</Lilly_BPH_SettingsCategory>
 <Lilly_BPH_SettingsHeader>Bulk Pack Exclusion List</Lilly_BPH_SettingsHeader>
 <Lilly_BPH_SettingsDescription>Bulk Pack skips buildings whose ThingDef DefName appears in the exclusion list below.</Lilly_BPH_SettingsDescription>
 <Lilly_BPH_SettingsBuiltInExclusions>Default exclusions are loaded from Config/BulkActionExclusions.yml.</Lilly_BPH_SettingsBuiltInExclusions>
@@ -28,4 +28,7 @@
 <Lilly_BPH_SettingsInputHint>Enter one DefName per line, or separate entries with commas/semicolons. Matching is case-insensitive.</Lilly_BPH_SettingsInputHint>
 <Lilly_BPH_SettingsYamlFile>Default list file: Config/BulkActionExclusions.yml</Lilly_BPH_SettingsYamlFile>
 <Lilly_BPH_SettingsCurrentDefaults>Currently loaded YAML defaults:</Lilly_BPH_SettingsCurrentDefaults>
+<Lilly_BPH_SettingsPackOptionsHeader>Additional Pack Options</Lilly_BPH_SettingsPackOptionsHeader>
+<Lilly_BPH_SkipZeroMarketValue>Skip buildings with zero or negative market value</Lilly_BPH_SkipZeroMarketValue>
+<Lilly_BPH_SkipZeroMarketValueTip>When enabled, Bulk Pack skips buildings whose market value is zero or lower. Enabled by default.</Lilly_BPH_SkipZeroMarketValueTip>
 </LanguageData>
