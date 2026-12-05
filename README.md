@@ -48,3 +48,7 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 `일괄 포장`과
 
 - `BulkCommandUtility`는 `Source/BulkCommandUtility.cs` 한 곳에서만 정의합니다.
 - `Source/Utilities/BulkCommandUtility.cs`와 같이 같은 클래스를 다른 경로에 복제하지 마세요. SDK 프로젝트가 `Source/**/*.cs`를 자동 포함하므로 클래스 중복 컴파일 오류가 발생합니다.
+
+## Architect 명령 등록
+
+Architect > Orders의 실제 표시 목록인 `DesignationCategoryDef.AllResolvedDesignators`에 바닐라 `ResolveDesignators` 실행 직후 명령 인스턴스를 추가합니다. 각 명령은 목록에 이미 존재하는지 확인한 후 추가하므로 중복되지 않습니다.
