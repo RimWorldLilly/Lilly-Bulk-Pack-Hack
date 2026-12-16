@@ -1,4 +1,7 @@
-v1.26.55
+v1.26.56
+- Exclude cells occupied by plants with CompPlantPreventCutting.PreventCutting enabled from both fertile and normal bulk growing zones.
+- Keep the existing protection checks for bulk tree harvest, crop harvest, and weed clearing; report protected-cell skips for growing zones.
+- Update Korean/English reports, README, and AI work guide.
 
 ----------------------------------------
 
