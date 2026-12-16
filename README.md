@@ -45,7 +45,8 @@ BulkPack:
 - 일괄 낚시 구역: 낚시 가능한 담수/해수 셀을 분리해 연결 영역마다 Zone_Fishing 생성. Odyssey 및 낚시 연구 필요.
 - 일괄 재배구역(비옥함): 비옥도 1.0 초과인 재배 가능 셀.
 - 일괄 재배구역(일반): 바닐라 재배 최소 비옥도 이상, 1.0 이하인 셀.
-- 모든 구역 명령은 현재 맵 전체를 검색하고 기존 구역 및 바닐라 IsZoneableCell 검사에 걸리는 셀은 건너뜁니다. 낚시 구역 표시 여부는 Odyssey 활성화 및 `Fishing` 연구 Def의 완료 상태를 확인하며, 신 모드에서는 연구 조건을 우회합니다.
+- 모든 구역 명령은 현재 맵 전체를 검색하고 기존 구역 및 바닐라 IsZoneableCell 검사에 걸리는 셀은 건너뜁니다. 비옥한/일반 재배 구역은 벌목·제초 방지(CompPlantPreventCutting.PreventCutting) 식물이 점유한 셀도 제외합니다. 낚시 구역 표시 여부는 Odyssey 활성화 및 `Fishing` 연구 Def의 완료 상태를 확인하며, 신 모드에서는 연구 조건을 우회합니다.
+- 일괄 벌목·수확·제초 명령은 CompPlantPreventCutting.PreventCutting이 true인 식물을 대상으로 지정하지 않습니다.
 
 ## About 설명 및 언어
 `About/About.xml`의 설명은 RimWorld가 일반 메타데이터 문자열로 읽으므로 `Languages` 폴더의 번역 키가 자동 적용되지 않습니다. 처음 보는 사용자를 위해 모드 설명에 한국어와 영어를 함께 수록했습니다. 게임 버전별 설명은 `<descriptionsByVersion>`으로 별도 지정할 수 있지만 언어별 설명 기능은 아닙니다.
