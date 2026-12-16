@@ -938,8 +938,15 @@ namespace Lilly.BulkPackHack
 
             HashSet<IntVec3> cells = new HashSet<IntVec3>();
             int alreadyZoned = 0;
+            int protectedPlantCells = 0;
             foreach (IntVec3 cell in AllMapCells(map))
             {
+                if (HasPreventCuttingPlantAt(map, cell))
+                {
+                    protectedPlantCells++;
+                    continue;
+                }
+
                 float fertility = cell.GetFertility(map);
                 if (fertility < minimumFertility ||
                     (fertileOnly ? fertility <= 1f : fertility > 1f))
@@ -968,7 +975,7 @@ namespace Lilly.BulkPackHack
 
             Report(
                 fertileOnly ? "Lilly_BPH_FertileGrowingZoneReport" : "Lilly_BPH_NormalGrowingZoneReport",
-                new object[] { cells.Count, createdZones, alreadyZoned, minimumFertility },
+                new object[] { cells.Count, createdZones, alreadyZoned, minimumFertility, protectedPlantCells },
                 createdZones);
         }
 
@@ -1058,6 +1065,24 @@ namespace Lilly.BulkPackHack
         {
             CompPlantPreventCutting preventCutting = plant.TryGetComp<CompPlantPreventCutting>();
             return preventCutting != null && preventCutting.PreventCutting;
+        }
+
+        /// <summary>
+        /// 보호 식물이 차지한 셀은 재배 구역에 포함하지 않는다.
+        /// 여러 셀을 차지하는 식물도 해당 셀마다 검사한다.
+        /// </summary>
+        private static bool HasPreventCuttingPlantAt(Map map, IntVec3 cell)
+        {
+            List<Thing> things = map.thingGrid.ThingsListAt(cell);
+            for (int i = 0; i < things.Count; i++)
+            {
+                if (things[i] is Plant plant && IsPreventCutting(plant))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static void Report(string key, object[] args, int successes)
