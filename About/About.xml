@@ -59,7 +59,7 @@ Orders
 • Bulk Pack: Adds vanilla Uninstall designations to claimable unowned buildings or hostile-faction buildings. Unopened crates with unknown contents are skipped. Opened crates with market value at or below zero are still skipped when the zero-market-value option is enabled. Colonists perform the actual uninstall work.
 • Bulk Hack: Immediately hacks eligible objects that are not hacked, locked out, or remote-only.
 • Bulk Mine: Adds vanilla mining designations to mineable walls and objects.
-• Bulk Mature Tree Harvest / Bulk Mature Crop Harvest: Adds vanilla harvest designations to mature harvestable trees or mature standard crops that can yield.
+• Bulk Mature Tree Harvest / Bulk Mature Crop Harvest: Adds vanilla harvest designations to mature harvestable trees or mature standard crops that can yield. Plants protected from cutting are skipped.
 • Bulk Open: Adds Open designations to factionless ordinary containers. Actual corpse/cryptosleep caskets and burial structures are skipped only when player-owned. Reward crates are not classified as caskets.
 • Bulk Confirm Kill: Adds Keyz' Allow Utilities's KAU_FinishOffDesignation work marker to downed hostile pawns. Keyz' Allow Utilities's work system assigns colonists automatically. Keyz' Allow Utilities is required for this command.
 • Bulk Hunt / Slaughter / Tame: Adds the corresponding vanilla designations to targets accepted by the game's hunt, slaughter, and tame rules.
@@ -71,7 +71,7 @@ Orders
 
 Zones
 • Bulk Fishing Zone: Creates fishing zones on fishable freshwater and saltwater cells separately. Requires the Odyssey expansion and Fishing research.
-• Bulk Growing Zone (Fertile): Creates growing zones on eligible cells with fertility above 1.0.
+• Bulk Growing Zone (Fertile): Creates growing zones on eligible cells with fertility above 1.0. Cells occupied by plants protected from cutting are excluded.
 • Bulk Growing Zone (Normal): Creates growing zones on eligible cells from the vanilla minimum growing fertility through 1.0. Cells occupied by plants protected from cutting are excluded.
 
 Settings
