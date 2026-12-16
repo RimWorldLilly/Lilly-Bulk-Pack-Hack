@@ -1,6 +1,6 @@
 # Lilly Bulk Actions
 
-RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.26.0입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.26.56입니다.
 
 ## Orders 명령
 
@@ -9,8 +9,8 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, 
 | 일괄 포장 | 무소유/적대 세력의 Minifiable 건물에 바닐라 Uninstall 지시. 기본 및 사용자 지정 제외 DefName 지원 |
 | 일괄 해킹 | 현재 맵의 미해킹·비잠금·비원격 CompHackable 즉시 해킹 |
 | 일괄 채굴 | mineable 객체 위치에 바닐라 Mine 셀 지시 |
-| 일괄 다자란 벌목 | 성숙한 수확 가능 나무에 HarvestPlant(목재) 지시 |
-| 일괄 다자란 수확 | 성숙하고 수확량이 있는 Standard 작물에 HarvestPlant 지시 |
+| 일괄 다자란 벌목 | 성숙한 수확 가능 나무에 HarvestPlant(목재) 지시. 벌목 방지 식물 제외 |
+| 일괄 다자란 수확 | 성숙하고 수확량이 있는 Standard 작물에 HarvestPlant 지시. 수확 방지 식물 제외 |
 | 일괄 열기 | 소유 세력이 없는 IOpenable 객체에 Open 지시. 관/매장 시설 제외 |
 | 일괄 확인 사살 | Keyz' Allow Utilities이 설치된 경우에만 버튼 표시. 다운된 적대 Pawn에 KAU_FinishOffDesignation 표식을 추가해 Keyz' Allow Utilities 작업 시스템에 위임 |
 | 일괄 사냥/도축/길들이기 | 바닐라 Hunt/Slaughter/Tame 조건으로 각각 지시 추가 |
