@@ -44,10 +44,13 @@
 - Mine은 셀 대상이므로 HashSet<IntVec3>로 중복 제거.
 - 기존 Mine/MineVein 셀은 제외하고, Mine 지시 추가 후 SmoothWall 지시 제거.
 
-### 벌목/수확/제초
-- 벌목: Plant, IsTree, 비그루터기, Mature, HarvestableNow, PreventCutting false; HarvestPlant 추가.
-- 수확: harvestTag Standard, Mature, HarvestableNow, CanYieldNow, PreventCutting false; HarvestPlant 추가.
-- 제초: 야생 비수목(!IsTree && !sown) 식물에 CutPlant 추가. Mature Standard 수확 작물은 보존.
+### 벌목/수확/제초 및 재배 구역 보호
+- 벌목: Plant, IsTree, 비그루터기, Mature, HarvestableNow 조건을 확인하고 `IsPreventCutting(plant)`가 false일 때만 HarvestPlant 추가.
+- 수확: harvestTag Standard, Mature, HarvestableNow, CanYieldNow 조건을 확인하고 `IsPreventCutting(plant)`가 false일 때만 HarvestPlant 추가.
+- 제초: 야생 비수목(!IsTree && !sown) 식물 중 `IsPreventCutting(plant)`가 false인 대상에만 CutPlant 추가. Mature Standard 수확 작물은 보존.
+- `CompPlantPreventCutting.PreventCutting`이 true인 식물은 벌목/수확/제초 명령에서 제외한다. 기존 보호 검사 로직을 제거하거나 우회하지 않는다.
+- 비옥한/일반 재배 구역 생성 시에도 각 셀의 `map.thingGrid.ThingsListAt(cell)`를 검사해 PreventCutting이 true인 식물이 점유한 셀을 제외한다. 여러 셀 식물은 셀별로 검사한다. 제외 셀 수를 결과 보고의 마지막 인자로 표시하며 한국어/영어 번역 placeholder와 일치시킨다.
+- 낚시 구역은 물 셀이므로 식물 보호 필터를 적용하지 않는다.
 - 실제 작업은 바닐라 식물 WorkGiver가 수행.
 
 ### 열기
@@ -81,6 +84,7 @@
 - Zone, 완료 건물, 일반 Thing 삭제 금지.
 
 ## 구역
+- 비옥한/일반 재배 구역은 `CompPlantPreventCutting.PreventCutting`이 true인 식물이 점유한 셀을 제외한다. 보호 식물 셀은 `map.thingGrid.ThingsListAt(cell)`로 확인한다.
 - Fishing: ModLister.CheckOdyssey("Fishing"), Freshwater/Saltwater, Water, passability != Impassable, AnyFishPopulationAt, ZoneAt null, Designator_ZoneAdd.IsZoneableCell. 담수/해수 분리해 Zone_Fishing 생성.
 - Growing minimum fertility: Biotech 0.5, otherwise Plant_Potato.fertilityMin. Ideology에서 Fungal Gravel designator 허용 시 Nutrifungus minimum도 반영.
 - Fertile: fertility > 1.0. Normal: minimum <= fertility <= 1.0.
