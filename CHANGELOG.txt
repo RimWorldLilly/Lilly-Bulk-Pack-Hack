@@ -1,3 +1,6 @@
+v1.26.67
+- [문서] About.xml의 modVersion을 누적 커밋 수 규칙에 맞춰 1.26.67로 갱신
+
 v1.26.56
 - Exclude cells occupied by plants with CompPlantPreventCutting.PreventCutting enabled from both fertile and normal bulk growing zones.
 - Keep the existing protection checks for bulk tree harvest, crop harvest, and weed clearing; report protected-cell skips for growing zones.
