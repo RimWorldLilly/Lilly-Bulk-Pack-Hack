@@ -1,3 +1,9 @@
+v1.27.1
+- Exclude all player-owned buildings from Bulk Deconstruct, even when vanilla deconstruction rules would otherwise allow them.
+- Add a separate player-owned exclusion count to the Korean/English result report and clarify the behavior in About, README, and AI work guide.
+
+----------------------------------------
+
 v1.27.0
 - Added Bulk Deconstruct to Architect > Orders using vanilla Deconstruct designations.
 - Mirror vanilla Designator_Deconstruct eligibility, including minified buildings and faction permissions; skip existing Deconstruct/Uninstall orders.

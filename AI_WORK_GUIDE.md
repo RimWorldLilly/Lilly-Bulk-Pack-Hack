@@ -42,7 +42,8 @@
 ### 해체
 - `BulkActionKind.Deconstruct`는 Architect > Orders에 등록한다.
 - 현재 맵의 스폰된 Thing에서 `thing.GetInnerIfMinified() as Building`을 확인하고 `building.def.category == ThingCategory.Building`인 경우만 검사한다.
-- 바닐라 `Designator_Deconstruct.CanDesignateThing` 규칙을 따른다: `building.DeconstructibleBy(Faction.OfPlayer).Accepted`가 true여야 하고, 원본 Thing에 기존 Deconstruct 또는 Uninstall 지시가 없어야 한다.
+- 플레이어 소유 건물(`building.Faction == Faction.OfPlayer`)은 바닐라 해체 허용 여부와 관계없이 먼저 제외하고 별도 건수로 보고한다.
+- 나머지 대상은 바닐라 `Designator_Deconstruct.CanDesignateThing` 규칙을 따른다: `building.DeconstructibleBy(Faction.OfPlayer).Accepted`가 true여야 하고, 원본 Thing에 기존 Deconstruct 또는 Uninstall 지시가 없어야 한다.
 - 원본 Thing에 `DesignationDefOf.Deconstruct`를 추가한다. 세력을 변경하거나 `Destroy`를 직접 호출하지 않는다.
 - 바닐라 `Designator_Deconstruct.DesignateThing`은 Frame 및 `WorkToBuild == 0` 대상을 즉시 파괴하므로, 일괄 해체에서는 `thing.def.IsFrame` 또는 작업량 0인 대상을 안전하게 건너뛰고 보고한다.
 

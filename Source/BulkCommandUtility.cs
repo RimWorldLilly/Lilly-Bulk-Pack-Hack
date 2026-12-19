@@ -834,6 +834,7 @@ namespace Lilly.BulkPackHack
         private static void DeconstructBuildings(Map map)
         {
             int buildingCount = 0;
+            int playerOwnedSkipped = 0;
             int added = 0;
             int already = 0;
             int uninstallConflict = 0;
@@ -862,7 +863,14 @@ namespace Lilly.BulkPackHack
 
                 buildingCount++;
 
-                // Keep the vanilla faction/permission rules instead of assuming ownership.
+                // Never bulk-deconstruct buildings owned by the player faction.
+                if (building.Faction == Faction.OfPlayer)
+                {
+                    playerOwnedSkipped++;
+                    continue;
+                }
+
+                // Keep the vanilla faction/permission rules for all remaining owners.
                 if (!building.DeconstructibleBy(Faction.OfPlayer).Accepted)
                 {
                     notDeconstructible++;
@@ -897,7 +905,7 @@ namespace Lilly.BulkPackHack
 
             Report(
                 "Lilly_BPH_DeconstructReport",
-                new object[] { buildingCount, added, already, uninstallConflict, notDeconstructible, skippedImmediateDestroy },
+                new object[] { buildingCount, playerOwnedSkipped, added, already, uninstallConflict, notDeconstructible, skippedImmediateDestroy },
                 added);
         }
 

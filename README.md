@@ -9,7 +9,7 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, 
 | 일괄 포장 | 무소유/적대 세력의 Minifiable 건물에 바닐라 Uninstall 지시. 기본 및 사용자 지정 제외 DefName 지원 |
 | 일괄 해킹 | 현재 맵의 미해킹·비잠금·비원격 CompHackable 즉시 해킹 |
 | 일괄 채굴 | mineable 객체 위치에 바닐라 Mine 셀 지시 |
-| 일괄 해체 | 바닐라 해체 가능 건물에 Deconstruct 지시. 프레임/작업량 0 대상은 즉시 파괴 방지를 위해 제외 |
+| 일괄 해체 | 플레이어 소유가 아닌 바닐라 해체 가능 건물에 Deconstruct 지시. 프레임/작업량 0 대상은 즉시 파괴 방지를 위해 제외 |
 | 일괄 다자란 벌목 | 성숙한 수확 가능 나무에 HarvestPlant(목재) 지시. 벌목 방지 식물 제외 |
 | 일괄 다자란 수확 | 성숙하고 수확량이 있는 Standard 작물에 HarvestPlant 지시. 수확 방지 식물 제외 |
 | 일괄 열기 | 소유 세력이 없는 IOpenable 객체에 Open 지시. 관/매장 시설 제외 |
@@ -37,7 +37,7 @@ BulkPack:
 
 ### 중요한 동작
 - 포장은 현재 맵의 ThingDef.Minifiable 건물만 검색합니다. 모드 설정이 켜져 있으면 시장 가치가 0 이하인 건물은 예외 없이 제외합니다. 개봉된 보상 상자도 이 시장 가치 조건을 우회하지 않습니다. 미개봉 상태에서 확인되지 않은 내용물이 남은 상자는 점유 불가로 제외합니다. 미소유 건물은 바닐라와 같이 `ClaimableBy(Faction.OfPlayer)`가 허용하거나 `alwaysUninstallable`인 경우에만 대상으로 삼습니다. 열기 전 점유가 불가능한 상자 등은 제외합니다. 적대 소유 건물은 기존 동작대로 대상에 포함합니다. 실제 작업은 WorkGiver_Uninstall이 수행합니다.
-- 일괄 해체는 바닐라 `Designator_Deconstruct`와 동일하게 내부 건물 포함 여부, Building 카테고리, `DeconstructibleBy(Faction.OfPlayer)` 조건을 확인합니다. 기존 Deconstruct/Uninstall 지정 대상은 건너뜁니다. 프레임과 작업량 0 건물은 바닐라 지정자가 즉시 파괴하므로 일괄 명령에서는 안전상 제외하며, 실제 해체는 바닐라 작업 시스템이 수행합니다.
+- 일괄 해체는 플레이어 소유 건물을 항상 제외하고, 그 외 대상은 바닐라 `Designator_Deconstruct`와 동일하게 내부 건물 포함 여부, Building 카테고리, `DeconstructibleBy(Faction.OfPlayer)` 조건을 확인합니다. 기존 Deconstruct/Uninstall 지정 대상은 건너뜁니다. 프레임과 작업량 0 건물은 바닐라 지정자가 즉시 파괴하므로 일괄 명령에서는 안전상 제외하며, 실제 해체는 바닐라 작업 시스템이 수행합니다.
 - 열기는 `IOpenable.CanOpen`인 객체를 대상으로 합니다. 일반 상자는 무소유만 열며, 실제 관·매장 시설(`Building_CorpseCasket`, `Building_CryptosleepCasket`)은 플레이어 소유인 경우에만 제외합니다. 보상 상자인 `Building_Crate`는 `Building_Casket`의 하위 클래스이지만 관으로 분류하지 않습니다.
 - 확인 사살 버튼은 Keyz' Allow Utilities의 `KAU_FinishOffDesignation` Def가 존재할 때만 표시됩니다. 버튼 실행 시 다운된 적대 Pawn에 표식만 추가하며, Keyz' Allow Utilities의 `WorkGiver_FinishOff`가 작업 우선순위에 따라 정착민을 선택하고 작업을 배정합니다. 이 명령 자체는 Pawn에 직접 Job을 지정하지 않습니다. Keyz' Allow Utilities이 비활성화되었거나 설치되지 않았다면 버튼도 표시되지 않습니다.
 - 취급 허용은 현재 맵의 자유 정착민 중 Handling 작업이 꺼진 Pawn의 우선순위를 3으로 변경합니다.
