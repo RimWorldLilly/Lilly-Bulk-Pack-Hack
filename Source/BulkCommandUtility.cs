@@ -27,6 +27,9 @@ namespace Lilly.BulkPackHack
                 case BulkActionKind.Mine:
                     MineAllOnCurrentMap(map);
                     break;
+                case BulkActionKind.Deconstruct:
+                    DeconstructBuildings(map);
+                    break;
                 case BulkActionKind.WoodHarvest:
                     HarvestMatureTrees(map);
                     break;
@@ -822,6 +825,80 @@ namespace Lilly.BulkPackHack
             }
 
             Report("Lilly_BPH_WeedReport", new object[] { wildPlants, added, already, protectedCount }, added);
+        }
+
+        /// <summary>
+        /// 바닐라 Designator_Deconstruct의 대상 조건을 따라 현재 맵의 건물에 해체 지시만 추가한다.
+        /// 프레임이나 작업량 0인 대상은 바닐라 지정자가 즉시 파괴하므로 일괄 명령에서는 건너뛴다.
+        /// </summary>
+        private static void DeconstructBuildings(Map map)
+        {
+            int buildingCount = 0;
+            int added = 0;
+            int already = 0;
+            int uninstallConflict = 0;
+            int notDeconstructible = 0;
+            int skippedImmediateDestroy = 0;
+
+            foreach (Thing thing in map.listerThings.AllThings.ToList())
+            {
+                if (thing == null ||
+                    thing.Destroyed ||
+                    !thing.Spawned ||
+                    thing.Map != map ||
+                    thing.def == null)
+                {
+                    continue;
+                }
+
+                // Vanilla Designator_Deconstruct also accepts minified buildings by checking their inner Thing.
+                Building building = thing.GetInnerIfMinified() as Building;
+                if (building == null ||
+                    building.def == null ||
+                    building.def.category != ThingCategory.Building)
+                {
+                    continue;
+                }
+
+                buildingCount++;
+
+                // Keep the vanilla faction/permission rules instead of assuming ownership.
+                if (!building.DeconstructibleBy(Faction.OfPlayer).Accepted)
+                {
+                    notDeconstructible++;
+                    continue;
+                }
+
+                // Vanilla Designator_Deconstruct destroys these immediately instead of queuing work.
+                // The bulk command intentionally never destroys objects directly.
+                if (thing.def.IsFrame ||
+                    building.GetStatValue(StatDefOf.WorkToBuild, true, -1) == 0f)
+                {
+                    skippedImmediateDestroy++;
+                    continue;
+                }
+
+                if (map.designationManager.DesignationOn(thing, DesignationDefOf.Deconstruct) != null)
+                {
+                    already++;
+                    continue;
+                }
+
+                if (map.designationManager.DesignationOn(thing, DesignationDefOf.Uninstall) != null)
+                {
+                    uninstallConflict++;
+                    continue;
+                }
+
+                map.designationManager.AddDesignation(
+                    new Designation(thing, DesignationDefOf.Deconstruct, null));
+                added++;
+            }
+
+            Report(
+                "Lilly_BPH_DeconstructReport",
+                new object[] { buildingCount, added, already, uninstallConflict, notDeconstructible, skippedImmediateDestroy },
+                added);
         }
 
         /// <summary>

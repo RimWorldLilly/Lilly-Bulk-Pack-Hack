@@ -39,6 +39,13 @@
 - 작업량 0, Frame, 기존 Uninstall, Deconstruct 충돌은 제외. 점유 불가 제외 수는 포장 결과의 마지막 인자 `{12}`로 표시.
 - MapPortal, TransferableOneWay, HaulableEver 사용 금지. 실제 작업은 WorkGiver_Uninstall.
 
+### 해체
+- `BulkActionKind.Deconstruct`는 Architect > Orders에 등록한다.
+- 현재 맵의 스폰된 Thing에서 `thing.GetInnerIfMinified() as Building`을 확인하고 `building.def.category == ThingCategory.Building`인 경우만 검사한다.
+- 바닐라 `Designator_Deconstruct.CanDesignateThing` 규칙을 따른다: `building.DeconstructibleBy(Faction.OfPlayer).Accepted`가 true여야 하고, 원본 Thing에 기존 Deconstruct 또는 Uninstall 지시가 없어야 한다.
+- 원본 Thing에 `DesignationDefOf.Deconstruct`를 추가한다. 세력을 변경하거나 `Destroy`를 직접 호출하지 않는다.
+- 바닐라 `Designator_Deconstruct.DesignateThing`은 Frame 및 `WorkToBuild == 0` 대상을 즉시 파괴하므로, 일괄 해체에서는 `thing.def.IsFrame` 또는 작업량 0인 대상을 안전하게 건너뛰고 보고한다.
+
 ### 채굴
 - thing.def.mineable인 스폰 객체를 찾는다.
 - Mine은 셀 대상이므로 HashSet<IntVec3>로 중복 제거.
@@ -111,6 +118,7 @@
 - 빌드 또는 인게임 테스트가 실제 수행되지 않았다면 완료로 보고하지 않는다.
 
 ## 원본 API
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_Deconstruct.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_Uninstall.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_Mine.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_PlantsHarvestWood.cs
@@ -126,6 +134,7 @@
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_ZoneAdd_Fishing.cs
 
 ## 버튼 아이콘
+- `BulkActionKind.Deconstruct`는 바닐라 `UI/Designators/Deconstruct` 아이콘을 재사용한다. 별도 텍스처 파일을 추가하지 않는다.
 - `BulkActionKind.EnableHandling` -> `UI/Designators/BulkHandling` (`Textures/UI/Designators/BulkHandling.png`). 프로젝트 소유자가 올린 게임 화면에서 손 모양과 상단 원형 표시를 추출한 64×64 투명 PNG.
 - `BulkActionKind.ExecuteDowned` -> `UI/Designators/BulkConfirmKill` (`Textures/UI/Designators/BulkConfirmKill.png`). 프로젝트 소유자가 올린 게임 화면에서 단검과 반짝임을 추출한 64×64 투명 PNG.
 - 같은 의미의 다른 아이콘으로 임의 대체하지 말고, 두 액션은 항상 전용 경로를 사용한다.

@@ -1,3 +1,11 @@
+v1.27.0
+- Added Bulk Deconstruct to Architect > Orders using vanilla Deconstruct designations.
+- Mirror vanilla Designator_Deconstruct eligibility, including minified buildings and faction permissions; skip existing Deconstruct/Uninstall orders.
+- Skip frames and zero-work buildings to prevent the vanilla designator's immediate-destruction path from being triggered by the bulk command.
+- Added Korean/English labels and reports, and updated About, README, and AI work guide.
+
+----------------------------------------
+
 v1.26.67
 - [문서] About.xml의 modVersion을 누적 커밋 수 규칙에 맞춰 1.26.67로 갱신
 

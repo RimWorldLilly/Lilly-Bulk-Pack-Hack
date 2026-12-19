@@ -28,6 +28,9 @@ namespace Lilly.BulkPackHack
                 case BulkActionKind.Mine:
                     Configure("Lilly_BPH_Mine", "UI/Designators/Mine", -98f);
                     break;
+                case BulkActionKind.Deconstruct:
+                    Configure("Lilly_BPH_Deconstruct", "UI/Designators/Deconstruct", -85f);
+                    break;
                 case BulkActionKind.WoodHarvest:
                     Configure("Lilly_BPH_WoodHarvest", "UI/Designators/HarvestWood", -97f);
                     break;
@@ -133,6 +136,7 @@ namespace Lilly.BulkPackHack
     public enum BulkActionKind
     {
         Mine,
+        Deconstruct,
         WoodHarvest,
         CropHarvest,
         OpenUnowned,
