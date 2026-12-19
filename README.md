@@ -1,6 +1,6 @@
 # Lilly Bulk Actions
 
-RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.27.0입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.27.2입니다.
 
 ## Orders 명령
 
@@ -52,6 +52,9 @@ BulkPack:
 
 ## About 설명 및 언어
 `About/About.xml`의 설명은 RimWorld가 일반 메타데이터 문자열로 읽으므로 `Languages` 폴더의 번역 키가 자동 적용되지 않습니다. 처음 보는 사용자를 위해 모드 설명에 한국어와 영어를 함께 수록했습니다. 게임 버전별 설명은 `<descriptionsByVersion>`으로 별도 지정할 수 있지만 언어별 설명 기능은 아닙니다.
+
+## Steam 창작마당 업로드
+`About/Preview.png` 파일이 필요합니다. 애니메이션 GIF를 사용하더라도 실제 GIF 데이터를 유지한 채 파일명을 정확히 `Preview.png`로 지정합니다. `About/preview.gif`처럼 다른 이름이나 확장자로 두면 RimWorld가 미리보기로 인식하지 못합니다. Steam 업로드용 미리보기는 1MB 미만이어야 합니다.
 
 ## 빌드
 모드 루트에서 Build.bat을 실행합니다. Target Framework는 net10.0, .NET SDK 10 또는 11입니다. Assembly-CSharp.dll과 UnityStubs.dll은 RimWorld 설치 루트, Harmony는 2009463077/1.7/Assemblies/0Harmony.dll을 참조합니다. 소스 프로젝트는 Source/Mod.csproj, 출력은 Assemblies/LillyBulkPackHack.dll입니다. 게임 DLL 경로는 상대 경로를 기준으로 해석하며 드라이브 문자를 하드코딩하지 않습니다.

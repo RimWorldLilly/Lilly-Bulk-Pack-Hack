@@ -110,6 +110,12 @@
 - Report에 전달하는 인자 수와 번역 placeholder 개수를 일치시킨다.
 - 객체 배열을 `Translator.Translate(string, params object[])`에 직접 전달하지 않는다. `NamedArgument[]`로 변환한 뒤 `key.Translate(namedArgs)`를 사용해 최신 `TranslatorFormattedStringExtensions` API를 호출한다. 번역 파일의 `{0}`, `{1}` 형식은 배열 순서에 대응한다.
 
+## Steam 창작마당 업로드 규칙
+- 미리보기 파일의 경로와 파일명은 반드시 `About/Preview.png`로 고정한다(대소문자 포함).
+- 원본이 PNG가 아니라 애니메이션 GIF여도 RimWorld 인식을 위해 파일명은 반드시 `Preview.png`로 한다. GIF 바이트를 PNG로 재인코딩하지 않는다.
+- 파일 크기는 1MB 미만으로 유지하고 업로드 전 실제 파일 존재/크기를 검사한다.
+- `About/preview.gif` 등 임의 파일명은 RimWorld의 미리보기 경로로 인식되지 않으므로 만들지 않는다.
+
 ## 빌드 규칙
 - 모든 코드 Source/ 아래. SDK default Compile glob으로 중복 클래스 복사 금지.
 - Assembly-CSharp.dll 및 UnityStubs.dll은 RimWorld 설치 루트. RimWorldWin64_Data/Managed 사용 금지.

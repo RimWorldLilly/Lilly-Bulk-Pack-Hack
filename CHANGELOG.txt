@@ -1,3 +1,9 @@
+v1.27.2
+- Fixed the Workshop preview asset path: rename About/preview.gif to About/Preview.png while preserving the animated GIF data.
+- Document the exact RimWorld preview filename and the under-1-MB size requirement in the README and AI work guide.
+
+----------------------------------------
+
 v1.27.1
 - Exclude all player-owned buildings from Bulk Deconstruct, even when vanilla deconstruction rules would otherwise allow them.
 - Add a separate player-owned exclusion count to the Korean/English result report and clarify the behavior in About, README, and AI work guide.
