@@ -1,3 +1,7 @@
+v1.29.77
+- [문서] About 설명을 8,000 UTF-8 바이트 제한에 맞게 재구성하고 일괄 명령·구역 생성·설정·선택 의존성을 한국어/영어로 정리
+- [문서] 잘못된 조직 루트 주소를 실제 저장소 README·소스 통합 링크로 교체
+
 v1.29.0
 - Added Bulk Fill In for vanilla Crater objects, including Anomaly PitBurrows, using vanilla FillIn designations and work givers.
 - Created a separate Architect > Bulk Orders category; moved Bulk Pack, Bulk Hack, and all non-zone bulk buttons out of vanilla Orders.
