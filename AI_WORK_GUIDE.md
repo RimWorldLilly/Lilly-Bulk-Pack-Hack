@@ -25,14 +25,16 @@
 ## 모드 설정
 - SettingsCategory는 `Lilly_BPH_SettingsCategory` 번역 키를 사용한다. `BulkPackHackSettings : ModSettings`에 사용자 추가 DefName 목록 문자열을 저장한다.
 - 기본 제외 목록은 모드 루트의 `Config/BulkActionExclusions.yml`에서 로드한다. 코드에 목록을 중복 하드코딩하지 않는다.
-- 추가 목록은 줄바꿈, 쉼표, 세미콜론으로 파싱하며 대소문자를 구분하지 않는다. 저장 키 `additionalExcludedPackDefNames`를 바꾸지 않는다.
+- 설정 UI는 `Dialog_BulkPackDefPicker`에서 `ThingDef.category == Building && ThingDef.Minifiable`인 항목을 표시 이름과 DefName으로 검색·선택하게 한다. 사용자에게 DefName 직접 입력을 요구하지 않는다. 기본 YAML 제외 항목은 변경 불가로 표시하고, 사용자가 추가한 항목은 선택/해제할 수 있게 한다.
+- 기존 세이브 호환성을 위해 `additionalExcludedPackDefNames` 저장 키와 문자열 데이터 형식을 유지한다. 이전에 저장된 DefName 문자열도 그대로 읽고, 목록 선택 시 줄바꿈으로 정규화한다. 미설치 모드의 기존 항목은 목록에서 별도 표시해 제거할 수 있게 한다.
 - `SkipZeroMarketValueBuildings` 설정은 기본 true이며 `skipZeroMarketValueBuildings` 저장 키로 유지한다. 활성화 시 `building.MarketValue <= 0f`를 포장 후보에서 제외하고 `excludedZeroMarketValueCount`를 보고한다.
-- 포장 보고서는 DefName 제외, 점유 불가, 시장 가치 제외 건수를 각각 별도 인자로 표시한다.
+- 포장 보고서는 DefName 제외, 점유 불가, 시장 가치 제외, 해킹 미완료 제외 건수를 각각 별도 인자로 표시한다. 해킹 미완료 제외 수는 마지막 `{14}` 인자이며 Korean/English 번역 placeholder와 일치시킨다.
 
 ## 구현 규칙
 
 ### 포장
 - ThingDef.Minifiable인 Building만 검사한다.
+- `CompHackable`이 존재하고 `IsHacked == false`인 건물은 포장 후보에서 가장 먼저 제외한다. `alwaysUninstallable` 또는 적대 소유 조건으로 우회하지 않으며, `excludedNotHackedCount`로 보고한다.
 - Faction이 null 또는 플레이어에게 Hostile인 건물만 대상. 미소유 건물은 vanilla `Designator_Uninstall.CanDesignateThing` 조건을 따라 `building.def.building.alwaysUninstallable`이 아니면 `ClaimableBy(Faction.OfPlayer).Accepted`가 true여야 한다. 점유 불가 상자/컨테이너는 제외하고 `excludedNotClaimableCount`에 반영한다. 적대 소유 건물은 기존 모드 기능 요구에 따라 계속 허용한다. 대상으로 선택되면 `SetFaction(Faction.OfPlayer, null)` 후 `DesignationDefOf.Uninstall` 추가.
 - `Building_Crate`에 내용물이 남아 있고 `ClaimableBy(Faction.OfPlayer)`가 거부하면 소유 세력과 관계없이 미개봉 상자로 판단해 제외한다(`excludedNotClaimableCount` 및 `excludedUnopenedCrateCount`).
 - `SkipZeroMarketValueBuildings`가 true이면 예외 없이 `building.MarketValue <= 0f`인 건물을 제외한다. 개봉된 빈 `Building_Crate`도 예외가 아니다. 기본값은 true.

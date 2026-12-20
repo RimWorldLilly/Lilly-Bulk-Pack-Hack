@@ -109,6 +109,7 @@ namespace Lilly.BulkPackHack
 
             int minifiableBuildingCount = 0;
             int excludedByDefNameCount = 0;
+            int excludedNotHackedCount = 0;
             int playerOwnedCount = 0;
             int hostileOwnedCount = 0;
             int neutralOwnedCount = 0;
@@ -135,6 +136,16 @@ namespace Lilly.BulkPackHack
                 }
 
                 minifiableBuildingCount++;
+
+                // Hackable buildings must be fully hacked before they can be packed.
+                // This check comes before ownership/claimability so always-uninstallable
+                // and hostile-owned buildings cannot bypass the hack requirement.
+                CompHackable hackable = building.TryGetComp<CompHackable>();
+                if (hackable != null && !hackable.IsHacked)
+                {
+                    excludedNotHackedCount++;
+                    continue;
+                }
 
                 // Loot crates must not be packed while they still contain unknown/unopened contents.
                 // Building_Casket.ClaimableBy returns false until those contents have been revealed.
@@ -253,7 +264,8 @@ namespace Lilly.BulkPackHack
                 deconstructConflictCount,
                 excludedByDefNameCount,
                 excludedNotClaimableCount,
-                excludedZeroMarketValueCount);
+                excludedZeroMarketValueCount,
+                excludedNotHackedCount);
 
             Messages.Message(
                 report,

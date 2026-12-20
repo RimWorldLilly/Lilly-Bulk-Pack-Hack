@@ -10,11 +10,14 @@ namespace Lilly.BulkPackHack
 {
     public sealed class BulkPackHackMod : Mod
     {
+        private static BulkPackHackMod instance;
+
         public static BulkPackHackSettings Settings { get; private set; }
         internal static BulkActionExclusionConfig ExclusionConfig { get; private set; }
 
         public BulkPackHackMod(ModContentPack content) : base(content)
         {
+            instance = this;
             ExclusionConfig = BulkActionExclusionConfig.Load(content);
             Settings = GetSettings<BulkPackHackSettings>();
 
@@ -25,6 +28,11 @@ namespace Lilly.BulkPackHack
         public override string SettingsCategory()
         {
             return "Lilly_BPH_SettingsCategory".Translate();
+        }
+
+        internal static void SaveSettingsNow()
+        {
+            instance?.WriteSettings();
         }
 
         public override void DoSettingsWindowContents(Rect inRect)
@@ -38,15 +46,17 @@ namespace Lilly.BulkPackHack
             listing.Label("Lilly_BPH_SettingsCurrentDefaults".Translate());
             if (ExclusionConfig != null)
             {
-                listing.Label(string.Join(", ", ExclusionConfig.GetExcludedDefNames("BulkPack")));
+                listing.Label(FormatDefNames(ExclusionConfig.GetExcludedDefNames("BulkPack")));
             }
 
             listing.Gap(8f);
             listing.Label("Lilly_BPH_SettingsAdditionalExclusions".Translate());
-            Settings.AdditionalExcludedPackDefNames = listing.TextEntry(
-                Settings.AdditionalExcludedPackDefNames ?? string.Empty,
-                8);
-            listing.Label("Lilly_BPH_SettingsInputHint".Translate());
+            listing.Label("Lilly_BPH_SettingsAdditionalCount".Translate(
+                Settings.GetAdditionalExcludedPackDefNames().Count));
+            if (Widgets.ButtonText(listing.GetRect(32f), "Lilly_BPH_SettingsOpenPicker".Translate()))
+            {
+                Find.WindowStack.Add(new Dialog_BulkPackDefPicker(Settings, ExclusionConfig));
+            }
 
             listing.Gap(12f);
             listing.Label("Lilly_BPH_SettingsPackOptionsHeader".Translate());
@@ -56,6 +66,17 @@ namespace Lilly.BulkPackHack
                 "Lilly_BPH_SkipZeroMarketValueTip".Translate());
 
             listing.End();
+        }
+
+        private static string FormatDefNames(IEnumerable<string> defNames)
+        {
+            return string.Join(", ", defNames
+                .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
+                .Select(name =>
+                {
+                    ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+                    return def != null ? def.LabelCap.ToString() + " (" + name + ")" : name;
+                }));
         }
     }
 
@@ -69,28 +90,38 @@ namespace Lilly.BulkPackHack
         // Enabled by default: do not bulk-pack buildings with no market value.
         public bool SkipZeroMarketValueBuildings = true;
 
+        internal HashSet<string> GetAdditionalExcludedPackDefNames()
+        {
+            HashSet<string> result = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (string.IsNullOrWhiteSpace(AdditionalExcludedPackDefNames)) return result;
+
+            string[] entries = AdditionalExcludedPackDefNames.Split(
+                new[] { '\r', '\n', ',', ';' },
+                StringSplitOptions.RemoveEmptyEntries);
+            foreach (string entry in entries)
+            {
+                string defName = entry.Trim();
+                if (!string.IsNullOrWhiteSpace(defName)) result.Add(defName);
+            }
+            return result;
+        }
+
+        internal void SetAdditionalExcludedPackDefName(string defName, bool excluded)
+        {
+            if (string.IsNullOrWhiteSpace(defName)) return;
+            HashSet<string> names = GetAdditionalExcludedPackDefNames();
+            if (excluded) names.Add(defName.Trim());
+            else names.Remove(defName.Trim());
+            AdditionalExcludedPackDefNames = string.Join(
+                "\n", names.OrderBy(name => name, StringComparer.OrdinalIgnoreCase));
+        }
+
         public HashSet<string> GetExcludedPackDefNames()
         {
             HashSet<string> result = BulkPackHackMod.ExclusionConfig != null
                 ? BulkPackHackMod.ExclusionConfig.GetExcludedDefNames("BulkPack")
                 : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-            if (!string.IsNullOrWhiteSpace(AdditionalExcludedPackDefNames))
-            {
-                string[] entries = AdditionalExcludedPackDefNames.Split(
-                    new[] { '\r', '\n', ',', ';' },
-                    StringSplitOptions.RemoveEmptyEntries);
-
-                foreach (string entry in entries)
-                {
-                    string defName = entry.Trim();
-                    if (!string.IsNullOrWhiteSpace(defName))
-                    {
-                        result.Add(defName);
-                    }
-                }
-            }
-
+            foreach (string defName in GetAdditionalExcludedPackDefNames()) result.Add(defName);
             return result;
         }
 
