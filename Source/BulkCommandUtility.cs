@@ -656,7 +656,6 @@ namespace Lilly.BulkPackHack
                         break;
                     }
 
-                    queueRejected++;
                 }
 
                 if (assigned)
@@ -671,6 +670,10 @@ namespace Lilly.BulkPackHack
                 else if (!foundBed)
                 {
                     noSuitableBed++;
+                }
+                else
+                {
+                    queueRejected++;
                 }
             }
 
@@ -749,7 +752,6 @@ namespace Lilly.BulkPackHack
                         break;
                     }
 
-                    queueRejected++;
                 }
 
                 if (assigned)
@@ -764,6 +766,10 @@ namespace Lilly.BulkPackHack
                 else if (!foundPrisonerBed)
                 {
                     noPrisonerBed++;
+                }
+                else
+                {
+                    queueRejected++;
                 }
             }
 

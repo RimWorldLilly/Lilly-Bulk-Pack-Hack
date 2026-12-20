@@ -141,6 +141,11 @@
 - 빌드 또는 인게임 테스트가 실제 수행되지 않았다면 완료로 보고하지 않는다.
 
 ## 원본 API
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/WorkGiver_RescueDowned.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/HealthAIUtility.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/FloatMenuOptionProvider_RescuePawn.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/FloatMenuOptionProvider_Arrest.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/CaptureUtility.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_Deconstruct.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_Uninstall.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_Mine.cs
@@ -157,6 +162,8 @@
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_ZoneAdd_Fishing.cs
 
 ## 버튼 아이콘
+- `BulkActionKind.Rescue` -> 바닐라 `UI/Icons/Trainables/Rescue` 아이콘을 재사용한다.
+- `BulkActionKind.Arrest` -> 바닐라 `UI/Designators/Claim` 아이콘을 재사용한다. 별도 텍스처 파일을 추가하지 않는다.
 - `BulkActionKind.Deconstruct`는 바닐라 `UI/Designators/Deconstruct` 아이콘을 재사용한다. 별도 텍스처 파일을 추가하지 않는다.
 - `BulkActionKind.EnableHandling` -> `UI/Designators/BulkHandling` (`Textures/UI/Designators/BulkHandling.png`). 프로젝트 소유자가 올린 게임 화면에서 손 모양과 상단 원형 표시를 추출한 64×64 투명 PNG.
 - `BulkActionKind.ExecuteDowned` -> `UI/Designators/BulkConfirmKill` (`Textures/UI/Designators/BulkConfirmKill.png`). 프로젝트 소유자가 올린 게임 화면에서 단검과 반짝임을 추출한 64×64 투명 PNG.
