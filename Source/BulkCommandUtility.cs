@@ -583,12 +583,13 @@ namespace Lilly.BulkPackHack
         /// </summary>
         private static void QueueRescueJobs(Map map)
         {
-            List<Pawn> targets = map.mapPawns.SpawnedDownedPawns
-                .Where(target => target != null &&
-                                 target.Spawned &&
-                                 !target.Dead &&
-                                 target.Faction == Faction.OfPlayer &&
-                                 HealthAIUtility.WantsToBeRescued(target))
+            // Keep the full downed list for diagnostics. Candidate eligibility follows
+            // FloatMenuOptionProvider_RescuePawn, not a player-faction-only restriction.
+            List<Pawn> downedPawns = map.mapPawns.SpawnedDownedPawns
+                .Where(target => target != null && target.Spawned && !target.Dead)
+                .ToList();
+            List<Pawn> targets = downedPawns
+                .Where(IsVanillaRescueTarget)
                 .ToList();
 
             List<Pawn> rescuers = GetBulkActionWorkers(map);
@@ -614,19 +615,25 @@ namespace Lilly.BulkPackHack
 
                 foreach (Pawn rescuer in rescuers.OrderBy(pawn => assignedJobs[pawn]))
                 {
-                    if (!HealthAIUtility.CanRescueNow(rescuer, target, false))
+                    // A player-issued rescue uses forced=true, which permits rescuing
+                    // non-hostile pawns belonging to another faction. Recheck reachability
+                    // and reservation explicitly before queueing the job.
+                    if (!HealthAIUtility.CanRescueNow(rescuer, target, true) ||
+                        !rescuer.CanReach(target, PathEndMode.OnCell, Danger.Deadly, false, false, TraverseMode.ByPawn) ||
+                        !rescuer.CanReserve(target, 1, -1, null, false))
                     {
                         continue;
                     }
 
                     foundRescuer = true;
 
+                    // Match the vanilla rescue float-menu bed lookup.
                     Building_Bed bed = RestUtility.FindBedFor(
                         target,
                         rescuer,
                         false,
                         false,
-                        target.GuestStatus);
+                        null);
 
                     if (bed == null)
                     {
@@ -635,7 +642,7 @@ namespace Lilly.BulkPackHack
                             rescuer,
                             false,
                             true,
-                            target.GuestStatus);
+                            null);
                     }
 
                     if (bed == null)
@@ -679,8 +686,44 @@ namespace Lilly.BulkPackHack
 
             Report(
                 "Lilly_BPH_RescueReport",
-                new object[] { targets.Count, queued, alreadyRescuing, noAvailableRescuer, noSuitableBed, queueRejected },
+                new object[] { downedPawns.Count, targets.Count, queued, alreadyRescuing, noAvailableRescuer, noSuitableBed, queueRejected },
                 queued);
+        }
+
+        /// <summary>
+        /// Mirrors the vanilla manual Rescue float-menu eligibility for the target pawn.
+        /// Friendly and allied factions are accepted; hostile factions and pawns handled by
+        /// other systems (prisoners, slaves, colony mechs, suckling babies) are excluded.
+        /// </summary>
+        private static bool IsVanillaRescueTarget(Pawn target)
+        {
+            if (target == null ||
+                !target.Spawned ||
+                target.Dead ||
+                !HealthAIUtility.WantsToBeRescued(target) ||
+                target.mindState.WillJoinColonyIfRescued ||
+                target.IsPrisonerOfColony ||
+                target.IsSlaveOfColony ||
+                target.IsColonyMech ||
+                (target.Faction != null && target.Faction.HostileTo(Faction.OfPlayer)))
+            {
+                return false;
+            }
+
+            ChildcareUtility.BreastfeedFailReason? breastfeedFailReason;
+            if (ChildcareUtility.CanSuckle(target, out breastfeedFailReason))
+            {
+                return false;
+            }
+
+            if (!HealthAIUtility.ShouldSeekMedicalRest(target) &&
+                target.ageTracker.CurLifeStage.alwaysDowned)
+            {
+                return false;
+            }
+
+            return target.playerSettings == null ||
+                   target.playerSettings.medCare != MedicalCareCategory.NoCare;
         }
 
         /// <summary>

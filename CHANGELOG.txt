@@ -1,3 +1,12 @@
+v1.28.1
+- Fixed Bulk Rescue excluding all downed pawns outside the player faction.
+- Match the vanilla manual Rescue command: include eligible non-hostile allied pawns, and exclude hostile pawns, prisoners, slaves, colony mechs, suckling babies, and pawns disallowed by medical-care settings.
+- Use HealthAIUtility.CanRescueNow(..., true) for manual-order faction rules, then recheck reachability and reservation.
+- Report total downed pawns separately from eligible rescue targets.
+- Updated Korean/English descriptions, About, README, and AI work guide.
+
+----------------------------------------
+
 v1.28.0
 - Added Bulk Rescue: queue vanilla Rescue jobs for eligible downed player-faction pawns, using vanilla rescue eligibility and bed checks.
 - Added Bulk Arrest: queue vanilla Arrest jobs for hostile-faction pawns only, using vanilla arrest eligibility and prisoner-bed checks.

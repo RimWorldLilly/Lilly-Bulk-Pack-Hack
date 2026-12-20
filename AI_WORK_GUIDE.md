@@ -41,9 +41,11 @@
 
 ### 구조
 - `BulkActionKind.Rescue`는 Architect > Orders에 등록한다.
-- `map.mapPawns.SpawnedDownedPawns`에서 다운 상태이며 살아 있고 플레이어 세력에 속하며 `HealthAIUtility.WantsToBeRescued` 조건을 만족하는 Pawn만 대상으로 한다. 바닐라 `HealthAIUtility.CanRescueNow(rescuer, target, false)`로 작업자별 구조 가능 여부를 확인한다.
+- 대상 후보는 `map.mapPawns.SpawnedDownedPawns`에서 수집하고, 보고서에 전체 다운 Pawn 수와 바닐라 수동 구조 가능 대상 수를 별도로 표시한다. 플레이어 세력으로 한정하지 않는다.
+- 대상 조건은 `FloatMenuOptionProvider_RescuePawn.GetSingleOptionFor`와 동일하게 맞춘다: `HealthAIUtility.WantsToBeRescued`, 플레이어에게 적대적이지 않은 세력, `WillJoinColonyIfRescued`가 아님, 죄수/노예/콜로니 메크가 아님, 수유 가능 아기가 아님, 항상 다운 상태인 생명 단계가 아닌 경우 의료 휴식 필요, `MedicalCareCategory.NoCare`가 아님.
+- 작업자별 판정은 수동 명령과 같이 `HealthAIUtility.CanRescueNow(rescuer, target, true)`를 사용한다. `forced=true`는 서로 다른 우호 세력 Pawn을 허용한다. 강제 판정이 우회하는 경로/예약 조건은 별도로 `CanReach`와 `CanReserve`로 재확인한다.
 - 작업자는 현재 맵의 `FreeColonistsSpawned` 중 생존·비다운 상태이고 Manipulation 능력이 있는 정착민이다.
-- `RestUtility.FindBedFor(target, rescuer, false, false, target.GuestStatus)`로 침상을 찾고, 바닐라 구조 메뉴와 동일하게 기존 예약 무시 검색을 한 번 더 시도한다.
+- `RestUtility.FindBedFor(target, rescuer, false, false, null)`로 침상을 찾고, 바닐라 수동 구조 메뉴와 동일하게 기존 예약 무시 검색을 한 번 더 시도한다.
 - `JobMaker.MakeJob(JobDefOf.Rescue, target, bed)`를 만든 뒤 `TryTakeOrderedJob(job, JobTag.Misc, true)`로 작업 대기열 끝에 추가한다. `requestQueueing=true`를 유지해 현재 작업을 강제로 중단하지 않는다.
 - 현재 실행 중인 Rescue 작업이 같은 대상을 처리 중이면 중복 등록하지 않는다. 결과 보고 인자 수와 한국어/영어 placeholder 수를 일치시킨다.
 
