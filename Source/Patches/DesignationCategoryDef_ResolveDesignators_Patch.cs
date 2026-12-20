@@ -25,7 +25,7 @@ namespace Lilly.BulkPackHack.Patches
                 return;
             }
 
-            if (__instance.defName == "Orders")
+            if (__instance.defName == "LillyBulkOrders")
             {
                 AddIfMissing<Designator_BulkPack>(resolved, () => new Designator_BulkPack());
                 AddIfMissing<Designator_BulkHack>(resolved, () => new Designator_BulkHack());
@@ -45,7 +45,7 @@ namespace Lilly.BulkPackHack.Patches
                     }
                 }
 
-                Log.Message("[Lilly Bulk Pack & Hack] Registered bulk commands in Architect > Orders.");
+                Log.Message("[Lilly Bulk Pack & Hack] Registered bulk commands in Architect > Bulk Orders.");
             }
             else if (__instance.defName == "Zone")
             {

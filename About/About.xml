@@ -19,12 +19,13 @@
 현재 열려 있는 지도 전체를 한 번에 검사해 여러 작업을 실행하거나 바닐라 작업 지시를 일괄 추가하는 모드입니다.
 
 사용 방법
-게임에서 Architect(건축) 메뉴의 Orders(명령) 또는 Zones(구역) 탭을 열고 원하는 일괄 버튼을 클릭하세요. 별도로 영역을 드래그할 필요 없이 현재 지도의 모든 대상과 셀을 검사합니다. 조건에 맞지 않는 대상, 이미 처리된 대상, 기존 구역이 있는 셀 등은 자동으로 건너뜁니다.
+게임에서 Architect(건축) 메뉴의 Bulk Orders(일괄 명령) 또는 Zones(구역) 탭을 열고 원하는 일괄 버튼을 클릭하세요. 기존 기본 Orders(명령) 탭은 바닐라 명령용으로 유지됩니다. 별도로 영역을 드래그할 필요 없이 현재 지도의 모든 대상과 셀을 검사합니다. 조건에 맞지 않는 대상, 이미 처리된 대상, 기존 구역이 있는 셀 등은 자동으로 건너뜁니다.
 
-명령 메뉴 (Orders)
+일괄 명령 메뉴 (Bulk Orders)
 • 일괄 포장: 점유 가능한 미소유 건물 또는 적대 세력 소유의 포장 가능 건물에 바닐라 설치 해제(Uninstall) 지시를 추가합니다. 내용물이 남아 점유할 수 없는 미개봉 상자는 제외합니다. 개봉된 상자도 시장 가치가 0 이하이면 설정에 따라 포장 대상에서 제외됩니다. 정착민이 실제 포장 작업을 수행합니다.
 • 일괄 해킹: 해킹 가능하고 잠기지 않았으며 원격 전용이 아닌 대상을 즉시 해킹합니다.
 • 일괄 채굴: 채굴 가능한 광물과 벽에 바닐라 채굴 지시를 추가합니다.
+• 일괄 메우기: 현재 맵의 분화구와 Anomaly 핏 버로우에 바닐라 FillIn 지시를 추가합니다. 건설 작업자가 실제 메우기 작업을 수행합니다.
 • 일괄 해체: 플레이어 소유 건물은 제외하고, 그 외 바닐라 해체 조건을 만족하는 건물에 해체 지시를 추가합니다. 기존 해체/설치 해제 지시는 중복 처리하지 않으며, 프레임과 작업량 0 건물은 즉시 파괴 방지를 위해 제외합니다.
 • 일괄 다자란 벌목 / 일괄 다자란 수확: 수확 가능한 성숙한 나무 또는 수확량이 있는 성숙한 일반 작물에 바닐라 수확 지시를 추가합니다.
 • 일괄 열기: 일반 상자는 무소유일 때 열기 지시를 추가하고, 실제 관·매장 시설은 플레이어 소유인 경우에만 제외합니다. 보상 상자는 관으로 오인하지 않습니다.
@@ -56,12 +57,13 @@
 Scan the entire currently open map to perform bulk actions or add vanilla work designations to every eligible target at once.
 
 How to use
-Open Architect, then choose Orders or Zones and click the bulk-action button you need. You do not need to drag-select an area: each command scans the current map. Targets that do not meet the vanilla requirements, have already been processed, or are inside an existing zone are skipped.
+Open Architect, then choose Bulk Orders or Zones and click the bulk-action button you need. You do not need to drag-select an area: each command scans the current map. Targets that do not meet the vanilla requirements, have already been processed, or are inside an existing zone are skipped.
 
-Orders
+Bulk Orders
 • Bulk Pack: Adds vanilla Uninstall designations to claimable unowned buildings or hostile-faction buildings. Unopened crates with unknown contents are skipped. Opened crates with market value at or below zero are still skipped when the zero-market-value option is enabled. Colonists perform the actual uninstall work.
 • Bulk Hack: Immediately hacks eligible objects that are not hacked, locked out, or remote-only.
 • Bulk Mine: Adds vanilla mining designations to mineable walls and objects.
+• Bulk Fill In: Adds vanilla FillIn designations to craters and Anomaly pit burrows. Colonists perform the actual filling work.
 • Bulk Deconstruct: Excludes player-owned buildings and adds vanilla Deconstruct designations to other buildings accepted by vanilla rules. Existing Deconstruct/Uninstall orders are skipped; frames and zero-work buildings are skipped to prevent immediate destruction.
 • Bulk Mature Tree Harvest / Bulk Mature Crop Harvest: Adds vanilla harvest designations to mature harvestable trees or mature standard crops that can yield. Plants protected from cutting are skipped.
 • Bulk Open: Adds Open designations to factionless ordinary containers. Actual corpse/cryptosleep caskets and burial structures are skipped only when player-owned. Reward crates are not classified as caskets.
@@ -89,5 +91,5 @@ Every bulk button targets the entire current map. Some actions happen immediatel
 Required mod: Harmony
 Supported game: RimWorld 1.7
   ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.28.1</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.29.0</modVersion>
 </ModMetaData>

@@ -4,7 +4,7 @@ using Verse;
 namespace Lilly.BulkPackHack
 {
     /// <summary>
-    /// Architect의 Orders 또는 Zones 탭에 배치되는 즉시 실행 일괄 명령.
+    /// Architect의 Bulk Orders 또는 Zones 탭에 배치되는 즉시 실행 일괄 명령.
     /// </summary>
     public sealed class Designator_BulkAction : Designator
     {
@@ -36,6 +36,9 @@ namespace Lilly.BulkPackHack
                     break;
                 case BulkActionKind.Arrest:
                     Configure("Lilly_BPH_Arrest", "UI/Designators/Claim", -83f);
+                    break;
+                case BulkActionKind.FillIn:
+                    Configure("Lilly_BPH_FillIn", "UI/Designators/FillCrater", -82f);
                     break;
                 case BulkActionKind.WoodHarvest:
                     Configure("Lilly_BPH_WoodHarvest", "UI/Designators/HarvestWood", -97f);
@@ -145,6 +148,7 @@ namespace Lilly.BulkPackHack
         Deconstruct,
         Rescue,
         Arrest,
+        FillIn,
         WoodHarvest,
         CropHarvest,
         OpenUnowned,

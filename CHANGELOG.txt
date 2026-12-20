@@ -1,3 +1,11 @@
+v1.29.0
+- Added Bulk Fill In for vanilla Crater objects, including Anomaly PitBurrows, using vanilla FillIn designations and work givers.
+- Created a separate Architect > Bulk Orders category; moved Bulk Pack, Bulk Hack, and all non-zone bulk buttons out of vanilla Orders.
+- Kept fishing and growing zone buttons in the vanilla Zones category.
+- Added Korean/English category and command translations; updated About, README, and AI work guide.
+
+----------------------------------------
+
 v1.28.1
 - Fixed Bulk Rescue excluding all downed pawns outside the player faction.
 - Match the vanilla manual Rescue command: include eligible non-hostile allied pawns, and exclude hostile pawns, prisoners, slaves, colony mechs, suckling babies, and pawns disallowed by medical-care settings.

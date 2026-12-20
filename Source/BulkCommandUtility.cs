@@ -48,6 +48,9 @@ namespace Lilly.BulkPackHack
                 case BulkActionKind.Arrest:
                     QueueArrestJobs(map);
                     break;
+                case BulkActionKind.FillIn:
+                    FillAllCraters(map);
+                    break;
                 case BulkActionKind.Hunt:
                     DesignateHunt(map);
                     break;
@@ -1186,6 +1189,46 @@ namespace Lilly.BulkPackHack
             Report(
                 "Lilly_BPH_DeconstructReport",
                 new object[] { buildingCount, playerOwnedSkipped, added, already, uninstallConflict, notDeconstructible, skippedImmediateDestroy },
+                added);
+        }
+
+        /// <summary>
+        /// 현재 맵의 Crater와 PitBurrow에 바닐라 FillIn 지시를 추가한다.
+        /// 실제 메우기와 제거는 바닐라 WorkGiver_FillIn/JobDriver_FillIn이 수행한다.
+        /// </summary>
+        private static void FillAllCraters(Map map)
+        {
+            int craterCount = 0;
+            int alreadyDesignated = 0;
+            int added = 0;
+
+            foreach (Crater crater in map.listerThings.AllThings.OfType<Crater>().ToList())
+            {
+                if (crater == null ||
+                    crater.Destroyed ||
+                    !crater.Spawned ||
+                    crater.Map != map)
+                {
+                    continue;
+                }
+
+                craterCount++;
+
+                // Match vanilla Designator_FillIn.CanDesignateThing.
+                if (map.designationManager.DesignationOn(crater, DesignationDefOf.FillIn) != null)
+                {
+                    alreadyDesignated++;
+                    continue;
+                }
+
+                map.designationManager.AddDesignation(
+                    new Designation(crater, DesignationDefOf.FillIn, null));
+                added++;
+            }
+
+            Report(
+                "Lilly_BPH_FillInReport",
+                new object[] { craterCount, added, alreadyDesignated },
                 added);
         }
 

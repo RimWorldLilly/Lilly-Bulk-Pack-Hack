@@ -4,7 +4,7 @@ using Verse;
 namespace Lilly.BulkPackHack
 {
     /// <summary>
-    /// Architect > Orders의 즉시 실행 일괄 해킹 명령.
+    /// Architect > Bulk Orders의 즉시 실행 일괄 해킹 명령.
     /// </summary>
     public sealed class Designator_BulkHack : Designator
     {
