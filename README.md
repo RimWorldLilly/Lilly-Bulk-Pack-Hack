@@ -1,14 +1,15 @@
 # Lilly Bulk Actions
 
-RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.28.1입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Bulk Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.29.0입니다.
 
-## Orders 명령
+## 일괄 명령 (Bulk Orders)
 
 | 명령 | 처리 내용 |
 |---|---|
 | 일괄 포장 | 무소유/적대 세력의 Minifiable 건물에 바닐라 Uninstall 지시. 기본 및 사용자 지정 제외 DefName 지원 |
 | 일괄 해킹 | 현재 맵의 미해킹·비잠금·비원격 CompHackable 즉시 해킹 |
 | 일괄 채굴 | mineable 객체 위치에 바닐라 Mine 셀 지시 |
+| 일괄 메우기 | 분화구와 Anomaly PitBurrow에 바닐라 FillIn 지시 |
 | 일괄 해체 | 플레이어 소유가 아닌 바닐라 해체 가능 건물에 Deconstruct 지시. 프레임/작업량 0 대상은 즉시 파괴 방지를 위해 제외 |
 | 일괄 구조 | 바닐라 수동 Rescue 조건을 만족하는 비적대 다운 Pawn(우호·동맹 포함)에 구조 작업을 대기열로 추가 |
 | 일괄 구속 | 적대 세력 Pawn만 바닐라 Arrest 작업을 정착민 작업 대기열에 추가 |
@@ -64,7 +65,7 @@ BulkPack:
 모드 루트에서 Build.bat을 실행합니다. Target Framework는 net10.0, .NET SDK 10 또는 11입니다. Assembly-CSharp.dll과 UnityStubs.dll은 RimWorld 설치 루트, Harmony는 2009463077/1.7/Assemblies/0Harmony.dll을 참조합니다. 소스 프로젝트는 Source/Mod.csproj, 출력은 Assemblies/LillyBulkPackHack.dll입니다. 게임 DLL 경로는 상대 경로를 기준으로 해석하며 드라이브 문자를 하드코딩하지 않습니다.
 
 ## Architect 명령 등록
-Harmony Postfix가 바닐라 DesignationCategoryDef.ResolveDesignators 실행 직후 AllResolvedDesignators에 인스턴스를 추가합니다. Orders는 DefName `Orders`, 구역 탭은 바닐라 DefName `Zone`(DesignationCategoryDefOf.Zone)으로 등록하며, 화면 표시 이름의 복수형 `Zones`를 DefName으로 사용하지 않습니다. 동일 명령의 중복 등록을 막습니다.
+Harmony Postfix가 바닐라 DesignationCategoryDef.ResolveDesignators 실행 직후 AllResolvedDesignators에 인스턴스를 추가합니다. 일괄 명령은 모드 자체 DesignationCategoryDef `LillyBulkOrders`에 등록하고, 구역 버튼만 바닐라 DefName `Zone`(DesignationCategoryDefOf.Zone)에 등록합니다. 새 카테고리의 order는 899로 바닐라 Orders(900) 바로 뒤에 표시됩니다. 기본 Orders 카테고리에는 일괄 버튼을 추가하지 않습니다. 동일 명령의 중복 등록을 막습니다.
 
 ## 버튼 아이콘
 - 일괄 취급 허용: 사용자가 제공한 게임 화면에서 손 모양 아이콘만 추출한 투명 PNG.

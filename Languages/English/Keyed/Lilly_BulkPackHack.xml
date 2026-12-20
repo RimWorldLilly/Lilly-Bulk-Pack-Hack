@@ -35,4 +35,5 @@
 <Lilly_BPH_SkipZeroMarketValue>Skip buildings with zero or negative market value</Lilly_BPH_SkipZeroMarketValue>
 <Lilly_BPH_SkipZeroMarketValueTip>When enabled, Bulk Pack skips buildings whose market value is zero or lower. Enabled by default.</Lilly_BPH_SkipZeroMarketValueTip>
 <Lilly_BPH_FinishOffRequiresAllowTool>Cannot add the FinishOff work marker. Make sure the Keyz' Allow Utilities mod is active.</Lilly_BPH_FinishOffRequiresAllowTool>
+<Lilly_BPH_FillIn>Bulk Fill In</Lilly_BPH_FillIn><Lilly_BPH_FillInDesc>Adds vanilla FillIn designations to all Crater objects on the current map, including Anomaly pit burrows. Colonists perform the actual work.</Lilly_BPH_FillInDesc><Lilly_BPH_FillInReport>Fillable craters: {0}&#10;New FillIn designations: {1}&#10;Already designated: {2}</Lilly_BPH_FillInReport>
 </LanguageData>

@@ -7,8 +7,10 @@
 
 ## 명령 등록
 - DesignationCategoryDef.ResolveDesignators Postfix에서 최종 AllResolvedDesignators에 추가한다.
-- Orders: 기존 Designator_BulkPack/Designator_BulkHack 및 Designator_BulkAction의 비구역 Action.
-- Zone: Designator_BulkAction의 낚시/재배 구역 Action. 바닐라 DefName은 정확히 `Zone`이며 DefOf 필드는 `DesignationCategoryDefOf.Zone`이다. Architect 화면의 한글 탭 이름이 '구역'이더라도 DefName에 복수형 `Zones`를 쓰지 않는다.
+- 일반 일괄 명령은 모드 자체 Def `LillyBulkOrders`에 등록한다. Def 파일은 `Defs/DesignationCategories/LillyBulkOrders.xml`, 화면 이름 번역은 `Languages/*/DefInjected/DesignationCategoryDef/LillyBulkOrders.xml`에 둔다.
+- 새 카테고리의 `order=899`로 바닐라 `Orders`(`order=900`) 바로 뒤에 배치한다. 기본 `Orders` 카테고리에는 어떤 일괄 버튼도 추가하지 않는다.
+- `LillyBulkOrders`: Designator_BulkPack, Designator_BulkHack 및 Designator_BulkAction의 비구역 Action.
+- `Zone`: Designator_BulkAction의 낚시/재배 구역 Action만 등록한다. 바닐라 DefName은 정확히 `Zone`이며 DefOf 필드는 `DesignationCategoryDefOf.Zone`이다. 화면 표시 이름의 복수형 `Zones`를 DefName으로 사용하지 않는다.
 - Designator_BulkAction은 BulkActionKind로 종류를 구분한다. 중복 Action은 추가하지 않는다.
 - 모든 버튼은 isOrder=true, CanDesignateCell=false, ProcessInput에서 Find.CurrentMap을 전달한다.
 - 낚시 구역은 Odyssey 활성화가 필요하다. 신 모드에서는 연구 조건을 우회하며, 일반 모드에서는 `DefDatabase<ResearchProjectDef>.GetNamedSilentFail("Fishing")`로 연구 Def를 조회해 존재하고 완료된 경우에만 표시한다. `ResearchProjectDefOf.Fishing` 필드는 현재 게임 API에 없으므로 사용하지 않는다.
@@ -39,8 +41,14 @@
 - 작업량 0, Frame, 기존 Uninstall, Deconstruct 충돌은 제외. 점유 불가 제외 수는 포장 결과의 마지막 인자 `{12}`로 표시.
 - MapPortal, TransferableOneWay, HaulableEver 사용 금지. 실제 작업은 WorkGiver_Uninstall.
 
+### 메우기
+- `BulkActionKind.FillIn`은 Architect > Bulk Orders에 등록한다.
+- 바닐라 `Designator_FillIn.CanDesignateThing`과 동일하게 현재 맵의 스폰된 `Crater` 객체에 `DesignationDefOf.FillIn`을 추가한다. `PitBurrow`는 `Crater`를 상속하므로 자동 포함된다.
+- 기존 FillIn 지시가 있는 대상은 중복 등록하지 않는다.
+- 직접 `FillIn()`, `Destroy()` 또는 Job 생성을 호출하지 않는다. 실제 작업과 제거는 바닐라 `WorkGiver_FillIn` / `JobDriver_FillIn`이 수행한다.
+
 ### 구조
-- `BulkActionKind.Rescue`는 Architect > Orders에 등록한다.
+- `BulkActionKind.Rescue`는 Architect > Bulk Orders에 등록한다.
 - 대상 후보는 `map.mapPawns.SpawnedDownedPawns`에서 수집하고, 보고서에 전체 다운 Pawn 수와 바닐라 수동 구조 가능 대상 수를 별도로 표시한다. 플레이어 세력으로 한정하지 않는다.
 - 대상 조건은 `FloatMenuOptionProvider_RescuePawn.GetSingleOptionFor`와 동일하게 맞춘다: `HealthAIUtility.WantsToBeRescued`, 플레이어에게 적대적이지 않은 세력, `WillJoinColonyIfRescued`가 아님, 죄수/노예/콜로니 메크가 아님, 수유 가능 아기가 아님, 항상 다운 상태인 생명 단계가 아닌 경우 의료 휴식 필요, `MedicalCareCategory.NoCare`가 아님.
 - 작업자별 판정은 수동 명령과 같이 `HealthAIUtility.CanRescueNow(rescuer, target, true)`를 사용한다. `forced=true`는 서로 다른 우호 세력 Pawn을 허용한다. 강제 판정이 우회하는 경로/예약 조건은 별도로 `CanReach`와 `CanReserve`로 재확인한다.
@@ -50,7 +58,7 @@
 - 현재 실행 중인 Rescue 작업이 같은 대상을 처리 중이면 중복 등록하지 않는다. 결과 보고 인자 수와 한국어/영어 placeholder 수를 일치시킨다.
 
 ### 구속
-- `BulkActionKind.Arrest`는 Architect > Orders에 등록한다.
+- `BulkActionKind.Arrest`는 Architect > Bulk Orders에 등록한다.
 - 대상은 `target.Faction != null && target.Faction.HostileTo(Faction.OfPlayer)`인 Pawn만 허용한다. 플레이어 소유·중립·우호 Pawn을 포함하지 않는다.
 - 바닐라 `FloatMenuOptionProvider_Arrest` 조건을 따라 다운 상태이면서 유죄인 Pawn은 제외하고, `target.CanBeArrestedBy(arrestor)` 및 경로/예약 가능 여부를 확인한다.
 - `CaptureUtility.TryGetBed(arrestor, target, out prisonerBed)`로 죄수 침상을 확인한 뒤 `JobMaker.MakeJob(JobDefOf.Arrest, target, prisonerBed)`를 만든다.
@@ -58,7 +66,7 @@
 - 적대 여부 검사는 버튼 실행 시 매번 수행한다. 보고에 대상 수, 새 작업, 기존 작업, 제외 사유, 등록 실패를 표시한다.
 
 ### 해체
-- `BulkActionKind.Deconstruct`는 Architect > Orders에 등록한다.
+- `BulkActionKind.Deconstruct`는 Architect > Bulk Orders에 등록한다.
 - 현재 맵의 스폰된 Thing에서 `thing.GetInnerIfMinified() as Building`을 확인하고 `building.def.category == ThingCategory.Building`인 경우만 검사한다.
 - 플레이어 소유 건물(`building.Faction == Faction.OfPlayer`)은 바닐라 해체 허용 여부와 관계없이 먼저 제외하고 별도 건수로 보고한다.
 - 나머지 대상은 바닐라 `Designator_Deconstruct.CanDesignateThing` 규칙을 따른다: `building.DeconstructibleBy(Faction.OfPlayer).Accepted`가 true여야 하고, 원본 Thing에 기존 Deconstruct 또는 Uninstall 지시가 없어야 한다.
@@ -143,6 +151,10 @@
 - 빌드 또는 인게임 테스트가 실제 수행되지 않았다면 완료로 보고하지 않는다.
 
 ## 원본 API
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_FillIn.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Crater.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/WorkGiver_FillIn.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/JobDriver_FillIn.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/WorkGiver_RescueDowned.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/HealthAIUtility.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/FloatMenuOptionProvider_RescuePawn.cs
