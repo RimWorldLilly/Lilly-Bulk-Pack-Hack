@@ -31,6 +31,12 @@ namespace Lilly.BulkPackHack
                 case BulkActionKind.Deconstruct:
                     Configure("Lilly_BPH_Deconstruct", "UI/Designators/Deconstruct", -85f);
                     break;
+                case BulkActionKind.Rescue:
+                    Configure("Lilly_BPH_Rescue", "UI/Icons/Trainables/Rescue", -84f);
+                    break;
+                case BulkActionKind.Arrest:
+                    Configure("Lilly_BPH_Arrest", "UI/Designators/Claim", -83f);
+                    break;
                 case BulkActionKind.WoodHarvest:
                     Configure("Lilly_BPH_WoodHarvest", "UI/Designators/HarvestWood", -97f);
                     break;
@@ -137,6 +143,8 @@ namespace Lilly.BulkPackHack
     {
         Mine,
         Deconstruct,
+        Rescue,
+        Arrest,
         WoodHarvest,
         CropHarvest,
         OpenUnowned,

@@ -28,6 +28,8 @@
 • 일괄 해체: 플레이어 소유 건물은 제외하고, 그 외 바닐라 해체 조건을 만족하는 건물에 해체 지시를 추가합니다. 기존 해체/설치 해제 지시는 중복 처리하지 않으며, 프레임과 작업량 0 건물은 즉시 파괴 방지를 위해 제외합니다.
 • 일괄 다자란 벌목 / 일괄 다자란 수확: 수확 가능한 성숙한 나무 또는 수확량이 있는 성숙한 일반 작물에 바닐라 수확 지시를 추가합니다.
 • 일괄 열기: 일반 상자는 무소유일 때 열기 지시를 추가하고, 실제 관·매장 시설은 플레이어 소유인 경우에만 제외합니다. 보상 상자는 관으로 오인하지 않습니다.
+• 일괄 구조: 플레이어 세력에 속한 구조 가능한 다운 Pawn을 바닐라 Rescue 작업으로 정착민 작업 대기열에 추가합니다. 기존 작업을 강제로 중단하지 않습니다.
+• 일괄 구속: 적대 세력 Pawn만 바닐라 Arrest 작업으로 정착민 작업 대기열에 추가합니다. 플레이어 소유·중립·우호 Pawn은 제외하며 기존 작업을 강제로 중단하지 않습니다.
 • 일괄 확인 사살: 쓰러진 적대 Pawn에 Keyz' Allow Utilities의 KAU_FinishOffDesignation 작업 표식을 추가합니다. 정착민 배정은 Keyz' Allow Utilities의 작업 시스템이 처리합니다. 이 기능에는 Keyz' Allow Utilities이 필요합니다.
 • 일괄 사냥 / 도축 / 길들이기: 바닐라 조건에 맞는 동물과 대상을 찾아 각각 사냥·도축·길들이기 지시를 추가합니다.
 • 일괄 운반: 운반 가능한 물건 중 유효한 저장고에 이미 들어 있지 않은 물건에 운반 지시를 추가합니다.
@@ -63,6 +65,8 @@ Orders
 • Bulk Deconstruct: Excludes player-owned buildings and adds vanilla Deconstruct designations to other buildings accepted by vanilla rules. Existing Deconstruct/Uninstall orders are skipped; frames and zero-work buildings are skipped to prevent immediate destruction.
 • Bulk Mature Tree Harvest / Bulk Mature Crop Harvest: Adds vanilla harvest designations to mature harvestable trees or mature standard crops that can yield. Plants protected from cutting are skipped.
 • Bulk Open: Adds Open designations to factionless ordinary containers. Actual corpse/cryptosleep caskets and burial structures are skipped only when player-owned. Reward crates are not classified as caskets.
+• Bulk Rescue: Queues vanilla Rescue jobs for downed pawns belonging to the player faction. Existing colonist jobs are not forcibly interrupted.
+• Bulk Arrest: Queues vanilla Arrest jobs only for hostile-faction pawns. Player-owned, neutral, and allied pawns are excluded; existing colonist jobs are not forcibly interrupted.
 • Bulk Confirm Kill: Adds Keyz' Allow Utilities's KAU_FinishOffDesignation work marker to downed hostile pawns. Keyz' Allow Utilities's work system assigns colonists automatically. Keyz' Allow Utilities is required for this command.
 • Bulk Hunt / Slaughter / Tame: Adds the corresponding vanilla designations to targets accepted by the game's hunt, slaughter, and tame rules.
 • Bulk Haul: Adds Haul designations to haulable things that are not already in valid storage.
@@ -85,5 +89,5 @@ Every bulk button targets the entire current map. Some actions happen immediatel
 Required mod: Harmony
 Supported game: RimWorld 1.7
   ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.27.2</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.28.0</modVersion>
 </ModMetaData>

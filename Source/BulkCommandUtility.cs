@@ -42,6 +42,12 @@ namespace Lilly.BulkPackHack
                 case BulkActionKind.ExecuteDowned:
                     ExecuteDownedHostiles(map);
                     break;
+                case BulkActionKind.Rescue:
+                    QueueRescueJobs(map);
+                    break;
+                case BulkActionKind.Arrest:
+                    QueueArrestJobs(map);
+                    break;
                 case BulkActionKind.Hunt:
                     DesignateHunt(map);
                     break;
@@ -569,6 +575,231 @@ namespace Lilly.BulkPackHack
                 "Lilly_BPH_ExecuteReport",
                 new object[] { targets.Count, added, alreadyDesignated },
                 added);
+        }
+
+        /// <summary>
+        /// 현재 맵의 플레이어 세력 다운 Pawn을 바닐라 Rescue 작업으로 구조하도록 정착민 대기열에 추가한다.
+        /// TryTakeOrderedJob의 requestQueueing을 사용해 기존 작업을 강제로 중단하지 않는다.
+        /// </summary>
+        private static void QueueRescueJobs(Map map)
+        {
+            List<Pawn> targets = map.mapPawns.SpawnedDownedPawns
+                .Where(target => target != null &&
+                                 target.Spawned &&
+                                 !target.Dead &&
+                                 target.Faction == Faction.OfPlayer &&
+                                 HealthAIUtility.WantsToBeRescued(target))
+                .ToList();
+
+            List<Pawn> rescuers = GetBulkActionWorkers(map);
+            Dictionary<Pawn, int> assignedJobs = rescuers.ToDictionary(pawn => pawn, pawn => 0);
+
+            int queued = 0;
+            int alreadyRescuing = 0;
+            int noAvailableRescuer = 0;
+            int noSuitableBed = 0;
+            int queueRejected = 0;
+
+            foreach (Pawn target in targets)
+            {
+                if (HasActiveJobTargetingPawn(map, JobDefOf.Rescue, target))
+                {
+                    alreadyRescuing++;
+                    continue;
+                }
+
+                bool foundRescuer = false;
+                bool foundBed = false;
+                bool assigned = false;
+
+                foreach (Pawn rescuer in rescuers.OrderBy(pawn => assignedJobs[pawn]))
+                {
+                    if (!HealthAIUtility.CanRescueNow(rescuer, target, false))
+                    {
+                        continue;
+                    }
+
+                    foundRescuer = true;
+
+                    Building_Bed bed = RestUtility.FindBedFor(
+                        target,
+                        rescuer,
+                        false,
+                        false,
+                        target.GuestStatus);
+
+                    if (bed == null)
+                    {
+                        bed = RestUtility.FindBedFor(
+                            target,
+                            rescuer,
+                            false,
+                            true,
+                            target.GuestStatus);
+                    }
+
+                    if (bed == null)
+                    {
+                        continue;
+                    }
+
+                    foundBed = true;
+                    Job job = JobMaker.MakeJob(JobDefOf.Rescue, target, bed);
+                    job.count = 1;
+
+                    // Queue after the rescuer's current work; never forcibly interrupt it.
+                    if (rescuer.jobs.TryTakeOrderedJob(job, new JobTag?(JobTag.Misc), true))
+                    {
+                        assignedJobs[rescuer]++;
+                        queued++;
+                        assigned = true;
+                        break;
+                    }
+
+                    queueRejected++;
+                }
+
+                if (assigned)
+                {
+                    continue;
+                }
+
+                if (!foundRescuer)
+                {
+                    noAvailableRescuer++;
+                }
+                else if (!foundBed)
+                {
+                    noSuitableBed++;
+                }
+            }
+
+            Report(
+                "Lilly_BPH_RescueReport",
+                new object[] { targets.Count, queued, alreadyRescuing, noAvailableRescuer, noSuitableBed, queueRejected },
+                queued);
+        }
+
+        /// <summary>
+        /// 적대 세력 Pawn만 바닐라 Arrest 작업으로 체포하도록 정착민 대기열에 추가한다.
+        /// </summary>
+        private static void QueueArrestJobs(Map map)
+        {
+            List<Pawn> hostileTargets = GetSpawnedPawns(map)
+                .Where(target => target.Faction != null &&
+                                 target.Faction.HostileTo(Faction.OfPlayer))
+                .ToList();
+
+            List<Pawn> arrestors = GetBulkActionWorkers(map);
+            Dictionary<Pawn, int> assignedJobs = arrestors.ToDictionary(pawn => pawn, pawn => 0);
+
+            int queued = 0;
+            int alreadyArresting = 0;
+            int downedGuiltySkipped = 0;
+            int noAvailableArrestor = 0;
+            int noPrisonerBed = 0;
+            int queueRejected = 0;
+
+            foreach (Pawn target in hostileTargets)
+            {
+                if (HasActiveJobTargetingPawn(map, JobDefOf.Arrest, target))
+                {
+                    alreadyArresting++;
+                    continue;
+                }
+
+                // Match the vanilla Arrest float-menu restriction for guilty downed pawns.
+                if (target.Downed && target.guilt.IsGuilty)
+                {
+                    downedGuiltySkipped++;
+                    continue;
+                }
+
+                bool foundArrestor = false;
+                bool foundPrisonerBed = false;
+                bool assigned = false;
+
+                foreach (Pawn arrestor in arrestors.OrderBy(pawn => assignedJobs[pawn]))
+                {
+                    if (!target.CanBeArrestedBy(arrestor) ||
+                        !arrestor.CanReach(target, PathEndMode.OnCell, Danger.Deadly, false, false, TraverseMode.ByPawn) ||
+                        !arrestor.CanReserve(target, 1, -1, null, false))
+                    {
+                        continue;
+                    }
+
+                    foundArrestor = true;
+
+                    Thing prisonerBed;
+                    if (!CaptureUtility.TryGetBed(arrestor, target, out prisonerBed))
+                    {
+                        continue;
+                    }
+
+                    foundPrisonerBed = true;
+                    Job job = JobMaker.MakeJob(JobDefOf.Arrest, target, prisonerBed);
+                    job.count = 1;
+
+                    // Queue after the arrestor's current work; do not interrupt it.
+                    if (arrestor.jobs.TryTakeOrderedJob(job, new JobTag?(JobTag.Misc), true))
+                    {
+                        assignedJobs[arrestor]++;
+                        queued++;
+                        assigned = true;
+                        break;
+                    }
+
+                    queueRejected++;
+                }
+
+                if (assigned)
+                {
+                    continue;
+                }
+
+                if (!foundArrestor)
+                {
+                    noAvailableArrestor++;
+                }
+                else if (!foundPrisonerBed)
+                {
+                    noPrisonerBed++;
+                }
+            }
+
+            Report(
+                "Lilly_BPH_ArrestReport",
+                new object[] { hostileTargets.Count, queued, alreadyArresting, downedGuiltySkipped, noAvailableArrestor, noPrisonerBed, queueRejected },
+                queued);
+        }
+
+        /// <summary>
+        /// 구조/구속 작업을 수행할 수 있는 플레이어 소유 자유 정착민을 반환한다.
+        /// </summary>
+        private static List<Pawn> GetBulkActionWorkers(Map map)
+        {
+            return map.mapPawns.FreeColonistsSpawned
+                .Where(pawn => pawn != null &&
+                               pawn.Spawned &&
+                               !pawn.Dead &&
+                               !pawn.Downed &&
+                               pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
+                .ToList();
+        }
+
+        private static bool HasActiveJobTargetingPawn(Map map, JobDef jobDef, Pawn target)
+        {
+            foreach (Pawn pawn in GetSpawnedPawns(map))
+            {
+                if (pawn.CurJobDef == jobDef &&
+                    pawn.CurJob != null &&
+                    pawn.CurJob.AnyTargetIs(target))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static void DesignateHunt(Map map)

@@ -1,6 +1,6 @@
 # Lilly Bulk Actions
 
-RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.27.2입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.28.0입니다.
 
 ## Orders 명령
 
@@ -10,6 +10,8 @@ RimWorld 1.7용 독립 모드입니다. Architect > Orders에 일괄 명령을, 
 | 일괄 해킹 | 현재 맵의 미해킹·비잠금·비원격 CompHackable 즉시 해킹 |
 | 일괄 채굴 | mineable 객체 위치에 바닐라 Mine 셀 지시 |
 | 일괄 해체 | 플레이어 소유가 아닌 바닐라 해체 가능 건물에 Deconstruct 지시. 프레임/작업량 0 대상은 즉시 파괴 방지를 위해 제외 |
+| 일괄 구조 | 플레이어 세력의 구조 가능한 다운 Pawn에 바닐라 Rescue 작업을 정착민 작업 대기열에 추가 |
+| 일괄 구속 | 적대 세력 Pawn만 바닐라 Arrest 작업을 정착민 작업 대기열에 추가 |
 | 일괄 다자란 벌목 | 성숙한 수확 가능 나무에 HarvestPlant(목재) 지시. 벌목 방지 식물 제외 |
 | 일괄 다자란 수확 | 성숙하고 수확량이 있는 Standard 작물에 HarvestPlant 지시. 수확 방지 식물 제외 |
 | 일괄 열기 | 소유 세력이 없는 IOpenable 객체에 Open 지시. 관/매장 시설 제외 |
@@ -36,6 +38,8 @@ BulkPack:
 게임 내 옵션 > 모드 설정 > **일괄 포장 설정**에서 추가로 제외할 DefName을 입력하는 기능도 유지됩니다. 같은 설정 화면에서 **시장 가치가 0 이하인 건물 포장 제외**를 켜거나 끌 수 있으며, 기본값은 켜짐입니다. 사용자 설정은 YAML 기본 목록에 합쳐 적용되며, 줄바꿈·쉼표·세미콜론을 지원합니다. DefName 비교는 대소문자를 구분하지 않습니다.
 
 ### 중요한 동작
+- 일괄 구조는 현재 맵에서 플레이어 세력에 속한 다운 Pawn 중 바닐라 `HealthAIUtility.WantsToBeRescued` 및 구조 가능 조건을 만족하는 대상을 처리합니다. Manipulation이 가능한 정착민의 작업 대기열에 바닐라 Rescue 작업을 추가하며, 기존 작업을 강제로 중단하지 않습니다. 사용 가능한 침상이 없는 대상은 건너뜁니다.
+- 일괄 구속은 `Faction.HostileTo(Faction.OfPlayer)`가 true인 적대 Pawn만 대상으로 합니다. 플레이어 소유·중립·우호 Pawn은 대상이 아닙니다. 바닐라 체포 가능 조건과 죄수 침상을 확인한 뒤 Arrest 작업을 정착민 대기열에 추가하며, 기존 작업을 강제로 중단하지 않습니다.
 - 포장은 현재 맵의 ThingDef.Minifiable 건물만 검색합니다. 모드 설정이 켜져 있으면 시장 가치가 0 이하인 건물은 예외 없이 제외합니다. 개봉된 보상 상자도 이 시장 가치 조건을 우회하지 않습니다. 미개봉 상태에서 확인되지 않은 내용물이 남은 상자는 점유 불가로 제외합니다. 미소유 건물은 바닐라와 같이 `ClaimableBy(Faction.OfPlayer)`가 허용하거나 `alwaysUninstallable`인 경우에만 대상으로 삼습니다. 열기 전 점유가 불가능한 상자 등은 제외합니다. 적대 소유 건물은 기존 동작대로 대상에 포함합니다. 실제 작업은 WorkGiver_Uninstall이 수행합니다.
 - 일괄 해체는 플레이어 소유 건물을 항상 제외하고, 그 외 대상은 바닐라 `Designator_Deconstruct`와 동일하게 내부 건물 포함 여부, Building 카테고리, `DeconstructibleBy(Faction.OfPlayer)` 조건을 확인합니다. 기존 Deconstruct/Uninstall 지정 대상은 건너뜁니다. 프레임과 작업량 0 건물은 바닐라 지정자가 즉시 파괴하므로 일괄 명령에서는 안전상 제외하며, 실제 해체는 바닐라 작업 시스템이 수행합니다.
 - 열기는 `IOpenable.CanOpen`인 객체를 대상으로 합니다. 일반 상자는 무소유만 열며, 실제 관·매장 시설(`Building_CorpseCasket`, `Building_CryptosleepCasket`)은 플레이어 소유인 경우에만 제외합니다. 보상 상자인 `Building_Crate`는 `Building_Casket`의 하위 클래스이지만 관으로 분류하지 않습니다.

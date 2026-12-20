@@ -1,3 +1,11 @@
+v1.28.0
+- Added Bulk Rescue: queue vanilla Rescue jobs for eligible downed player-faction pawns, using vanilla rescue eligibility and bed checks.
+- Added Bulk Arrest: queue vanilla Arrest jobs for hostile-faction pawns only, using vanilla arrest eligibility and prisoner-bed checks.
+- Queue both job types after current colonist work instead of forcibly interrupting existing jobs.
+- Added Korean/English reports and updated About, README, and AI work guide.
+
+----------------------------------------
+
 v1.27.2
 - Fixed the Workshop preview asset path: rename About/preview.gif to About/Preview.png while preserving the animated GIF data.
 - Document the exact RimWorld preview filename and the under-1-MB size requirement in the README and AI work guide.

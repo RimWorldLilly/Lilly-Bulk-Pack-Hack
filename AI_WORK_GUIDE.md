@@ -39,6 +39,22 @@
 - 작업량 0, Frame, 기존 Uninstall, Deconstruct 충돌은 제외. 점유 불가 제외 수는 포장 결과의 마지막 인자 `{12}`로 표시.
 - MapPortal, TransferableOneWay, HaulableEver 사용 금지. 실제 작업은 WorkGiver_Uninstall.
 
+### 구조
+- `BulkActionKind.Rescue`는 Architect > Orders에 등록한다.
+- `map.mapPawns.SpawnedDownedPawns`에서 다운 상태이며 살아 있고 플레이어 세력에 속하며 `HealthAIUtility.WantsToBeRescued` 조건을 만족하는 Pawn만 대상으로 한다. 바닐라 `HealthAIUtility.CanRescueNow(rescuer, target, false)`로 작업자별 구조 가능 여부를 확인한다.
+- 작업자는 현재 맵의 `FreeColonistsSpawned` 중 생존·비다운 상태이고 Manipulation 능력이 있는 정착민이다.
+- `RestUtility.FindBedFor(target, rescuer, false, false, target.GuestStatus)`로 침상을 찾고, 바닐라 구조 메뉴와 동일하게 기존 예약 무시 검색을 한 번 더 시도한다.
+- `JobMaker.MakeJob(JobDefOf.Rescue, target, bed)`를 만든 뒤 `TryTakeOrderedJob(job, JobTag.Misc, true)`로 작업 대기열 끝에 추가한다. `requestQueueing=true`를 유지해 현재 작업을 강제로 중단하지 않는다.
+- 현재 실행 중인 Rescue 작업이 같은 대상을 처리 중이면 중복 등록하지 않는다. 결과 보고 인자 수와 한국어/영어 placeholder 수를 일치시킨다.
+
+### 구속
+- `BulkActionKind.Arrest`는 Architect > Orders에 등록한다.
+- 대상은 `target.Faction != null && target.Faction.HostileTo(Faction.OfPlayer)`인 Pawn만 허용한다. 플레이어 소유·중립·우호 Pawn을 포함하지 않는다.
+- 바닐라 `FloatMenuOptionProvider_Arrest` 조건을 따라 다운 상태이면서 유죄인 Pawn은 제외하고, `target.CanBeArrestedBy(arrestor)` 및 경로/예약 가능 여부를 확인한다.
+- `CaptureUtility.TryGetBed(arrestor, target, out prisonerBed)`로 죄수 침상을 확인한 뒤 `JobMaker.MakeJob(JobDefOf.Arrest, target, prisonerBed)`를 만든다.
+- `TryTakeOrderedJob(job, JobTag.Misc, true)`로 작업 대기열 끝에 추가해 정착민의 기존 작업을 강제로 중단하지 않는다. 실행 중인 Arrest 작업과 중복하지 않는다.
+- 적대 여부 검사는 버튼 실행 시 매번 수행한다. 보고에 대상 수, 새 작업, 기존 작업, 제외 사유, 등록 실패를 표시한다.
+
 ### 해체
 - `BulkActionKind.Deconstruct`는 Architect > Orders에 등록한다.
 - 현재 맵의 스폰된 Thing에서 `thing.GetInnerIfMinified() as Building`을 확인하고 `building.def.category == ThingCategory.Building`인 경우만 검사한다.
