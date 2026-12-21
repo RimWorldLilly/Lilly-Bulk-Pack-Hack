@@ -27,6 +27,7 @@ namespace Lilly.BulkPackHack.Patches
 
             if (__instance.defName == "LillyBulkOrders")
             {
+                AddIfMissing<Designator_BulkIntegrated>(resolved, () => new Designator_BulkIntegrated());
                 AddIfMissing<Designator_BulkPack>(resolved, () => new Designator_BulkPack());
                 AddIfMissing<Designator_BulkHack>(resolved, () => new Designator_BulkHack());
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
@@ -128,6 +129,23 @@ namespace Lilly.BulkPackHack
                 }
 
                 return true;
+            }
+        }
+
+        public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions
+        {
+            get
+            {
+                foreach (FloatMenuOption option in base.RightClickFloatMenuOptions)
+                {
+                    yield return option;
+                }
+
+                foreach (FloatMenuOption option in BulkCommandSelectionUtility.IndividualCommandOptions(
+                    (BulkCommandId)System.Enum.Parse(typeof(BulkCommandId), Action.ToString())))
+                {
+                    yield return option;
+                }
             }
         }
 

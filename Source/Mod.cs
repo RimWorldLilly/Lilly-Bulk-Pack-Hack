@@ -11,6 +11,7 @@ namespace Lilly.BulkPackHack
     public sealed class BulkPackHackMod : Mod
     {
         private static BulkPackHackMod instance;
+        private static Vector2 settingsScrollPosition;
 
         public static BulkPackHackSettings Settings { get; private set; }
         internal static BulkActionExclusionConfig ExclusionConfig { get; private set; }
@@ -37,11 +38,37 @@ namespace Lilly.BulkPackHack
 
         public override void DoSettingsWindowContents(Rect inRect)
         {
+            Rect viewRect = new Rect(
+                0f,
+                0f,
+                Mathf.Max(0f, inRect.width - 16f),
+                Mathf.Max(inRect.height + 650f, 1250f));
+
+            Widgets.BeginScrollView(inRect, ref settingsScrollPosition, viewRect, true);
             Listing_Standard listing = new Listing_Standard();
-            listing.Begin(inRect);
+            listing.Begin(viewRect);
 
             listing.Label("Lilly_BPH_SettingsHeader".Translate());
             listing.Label("Lilly_BPH_SettingsDescription".Translate());
+
+            listing.Gap(12f);
+            listing.Label("Lilly_BPH_IntegratedSettingsHeader".Translate());
+            listing.Label("Lilly_BPH_IntegratedSettingsDescription".Translate());
+            foreach (BulkCommandId command in BulkCommandSelectionUtility.AllCommands)
+            {
+                bool currentValue = BulkCommandSelectionUtility.IsSelected(command);
+                bool newValue = currentValue;
+                listing.CheckboxLabeled(
+                    BulkCommandSelectionUtility.GetLabelKey(command).Translate(),
+                    ref newValue);
+                if (newValue != currentValue)
+                {
+                    BulkCommandSelectionUtility.SetSelected(command, newValue, false);
+                }
+            }
+
+            listing.Gap(16f);
+            listing.Label("Lilly_BPH_SettingsPackSectionHeader".Translate());
             listing.Label("Lilly_BPH_SettingsYamlFile".Translate());
             listing.Label("Lilly_BPH_SettingsCurrentDefaults".Translate());
             if (ExclusionConfig != null)
@@ -66,6 +93,7 @@ namespace Lilly.BulkPackHack
                 "Lilly_BPH_SkipZeroMarketValueTip".Translate());
 
             listing.End();
+            Widgets.EndScrollView();
         }
 
         private static string FormatDefNames(IEnumerable<string> defNames)
@@ -89,6 +117,9 @@ namespace Lilly.BulkPackHack
 
         // Enabled by default: do not bulk-pack buildings with no market value.
         public bool SkipZeroMarketValueBuildings = true;
+
+        // Comma-separated BulkCommandId values selected for the integrated command.
+        public string IntegratedCommandSelection = string.Empty;
 
         internal HashSet<string> GetAdditionalExcludedPackDefNames()
         {
@@ -135,6 +166,10 @@ namespace Lilly.BulkPackHack
                 ref SkipZeroMarketValueBuildings,
                 "skipZeroMarketValueBuildings",
                 true);
+            Scribe_Values.Look(
+                ref IntegratedCommandSelection,
+                "integratedCommandSelection",
+                string.Empty);
 
             base.ExposeData();
         }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
@@ -15,6 +16,23 @@ namespace Lilly.BulkPackHack
             icon = ContentFinder<Texture2D>.Get("UI/Commands/Hack", true);
             Order = -99f;
             isOrder = true;
+        }
+
+        public override IEnumerable<FloatMenuOption> RightClickFloatMenuOptions
+        {
+            get
+            {
+                foreach (FloatMenuOption option in base.RightClickFloatMenuOptions)
+                {
+                    yield return option;
+                }
+
+                foreach (FloatMenuOption option in BulkCommandSelectionUtility.IndividualCommandOptions(
+                    BulkCommandId.Hack))
+                {
+                    yield return option;
+                }
+            }
         }
 
         public override AcceptanceReport CanDesignateCell(IntVec3 loc)
