@@ -23,6 +23,7 @@
 • 다자란 나무 벌목 / 다자란 작물 수확: 수확 가능한 성숙한 나무와 수확량이 있는 성숙한 일반 작물을 지정합니다.
 • 열기: 무소유 일반 상자를 열도록 지정합니다. 플레이어 소유 실제 관·수면관은 제외하며 보상 상자를 관으로 오인하지 않습니다.
 • 구조 / 구속: 구조는 바닐라 수동 구조 조건을 만족하는 비적대 다운 Pawn(우호·동맹 포함)을 대기열에 추가합니다. 구속은 적대 세력 Pawn만 대상으로 합니다. 기존 작업을 강제로 중단하지 않습니다.
+• 화재 진압: 현재 맵의 화재를 검색해 소방 가능한 정착민에게 바닐라 BeatFire 작업을 대기열로 추가합니다. 이미 작업 중이거나 대기 중인 화재는 중복 등록하지 않습니다.
 • 확인 사살: 다운된 적대 Pawn에 Keyz' Allow Utilities의 KAU_FinishOffDesignation 표식을 추가합니다. 해당 모드가 실제 작업자를 배정합니다.
 • 사냥 / 도축 / 길들이기: 바닐라 조건을 만족하는 대상에 해당 지시를 추가합니다.
 • 운반 / 취급 허용 / 점거: 운반 가능 물건에 Haul 지시, 자유 정착민에 Handling 우선순위 3, 점유 가능한 객체에 플레이어 소유권을 적용합니다.
@@ -48,6 +49,7 @@ Left-click runs the selected actions. Right-click the integrated button to choos
 • Mature Tree Harvest / Mature Crop Harvest: designates eligible mature trees and mature standard crops with yield.
 • Open: designates eligible factionless ordinary containers. Player-owned corpse/cryptosleep caskets are excluded; reward crates are not misclassified as caskets.
 • Rescue / Arrest: queues vanilla Rescue jobs for eligible non-hostile downed pawns (including allies), and Arrest jobs for hostile pawns only. Existing jobs are not forcibly interrupted.
+• Firefighting: queues vanilla BeatFire jobs for reachable colonists capable of firefighting. Fires already being handled or queued are skipped; current work is not forcibly interrupted.
 • Confirm Kill: adds Keyz' Allow Utilities' KAU_FinishOffDesignation to downed hostiles; that mod assigns the worker.
 • Hunt / Slaughter / Tame: adds corresponding vanilla designations to eligible targets.
 • Haul / Allow Handling / Claim: designates haulable things, sets Handling priority to 3 for free colonists, and claims eligible objects.
@@ -61,5 +63,5 @@ Edit Config/BulkActionExclusions.yml for built-in Pack exclusions. Choose person
 
 More details & source code: https://github.com/RimWorldLilly/Lilly-Bulk-Pack-Hack#readme
 ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.32.85</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.33.86</modVersion>
 </ModMetaData>

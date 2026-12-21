@@ -1,11 +1,12 @@
 using System.Collections.Generic;
+using RimWorld;
 using UnityEngine;
 using Verse;
 
 namespace Lilly.BulkPackHack
 {
     /// <summary>
-    /// Architect의 Bulk Orders 또는 Zones 탭에 배치되는 즉시 실행 일괄 명령.
+    /// Architect의 Bulk Actions 탭에 배치되는 즉시 실행 일괄 명령 및 구역 생성 도구.
     /// </summary>
     public sealed class Designator_BulkAction : Designator
     {
@@ -86,6 +87,9 @@ namespace Lilly.BulkPackHack
                 case BulkActionKind.NormalGrowingZone:
                     Configure("Lilly_BPH_NormalGrowingZone", "UI/Designators/ZoneCreate_Growing", -98f);
                     break;
+                case BulkActionKind.ExtinguishFires:
+                    Configure("Lilly_BPH_ExtinguishFires", ThingDefOf.Fire.uiIcon, -81f);
+                    break;
             }
 
             isOrder = true;
@@ -96,6 +100,14 @@ namespace Lilly.BulkPackHack
             defaultLabel = translationKey.Translate();
             defaultDesc = (translationKey + "Desc").Translate();
             icon = ContentFinder<Texture2D>.Get(iconPath, true);
+            Order = order;
+        }
+
+        private void Configure(string translationKey, Texture2D iconTexture, float order)
+        {
+            defaultLabel = translationKey.Translate();
+            defaultDesc = (translationKey + "Desc").Translate();
+            icon = iconTexture;
             Order = order;
         }
 
@@ -181,6 +193,7 @@ namespace Lilly.BulkPackHack
         Cancel,
         FishingZone,
         FertileGrowingZone,
-        NormalGrowingZone
+        NormalGrowingZone,
+        ExtinguishFires
     }
 }

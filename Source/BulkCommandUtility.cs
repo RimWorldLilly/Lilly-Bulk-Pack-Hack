@@ -48,6 +48,9 @@ namespace Lilly.BulkPackHack
                 case BulkActionKind.Arrest:
                     QueueArrestJobs(map);
                     break;
+                case BulkActionKind.ExtinguishFires:
+                    QueueFireExtinguishingJobs(map);
+                    break;
                 case BulkActionKind.FillIn:
                     FillAllCraters(map);
                     break;
@@ -744,6 +747,153 @@ namespace Lilly.BulkPackHack
         /// <summary>
         /// 적대 세력 Pawn만 바닐라 Arrest 작업으로 체포하도록 정착민 대기열에 추가한다.
         /// </summary>
+        /// <summary>
+        /// 현재 맵의 모든 화재를 확인해 소방이 가능한 정착민에게 바닐라 BeatFire 작업을 대기열로 추가한다.
+        /// 기존 작업은 강제로 중단하지 않으며, 현재 작업/대기열에 이미 포함된 화재는 중복 등록하지 않는다.
+        /// </summary>
+        private static void QueueFireExtinguishingJobs(Map map)
+        {
+            List<Fire> fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire)
+                .OfType<Fire>()
+                .Where(fire => fire != null &&
+                               fire.Spawned &&
+                               !fire.Destroyed &&
+                               fire.Map == map)
+                .ToList();
+
+            List<Pawn> firefighters = GetBulkActionWorkers(map)
+                .Where(pawn => !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Firefighter))
+                .ToList();
+            Dictionary<Pawn, int> assignedJobs = firefighters.ToDictionary(pawn => pawn, pawn => 0);
+
+            int queued = 0;
+            int alreadyHandled = 0;
+            int noAvailableFirefighter = 0;
+
+            foreach (Fire fire in fires)
+            {
+                if (HasActiveOrQueuedFireJob(map, fire))
+                {
+                    alreadyHandled++;
+                    continue;
+                }
+
+                bool assigned = false;
+                foreach (Pawn firefighter in firefighters.OrderBy(pawn => assignedJobs[pawn]))
+                {
+                    if (!CanPrioritizeFire(firefighter, fire))
+                    {
+                        continue;
+                    }
+
+                    Job job = JobMaker.MakeJob(JobDefOf.BeatFire, fire);
+                    // 요청 대기열을 사용해 현재 작업을 강제로 끊지 않는다.
+                    if (firefighter.jobs.TryTakeOrderedJob(job, new JobTag?(JobTag.Misc), true))
+                    {
+                        assignedJobs[firefighter]++;
+                        queued++;
+                        assigned = true;
+                        break;
+                    }
+                }
+
+                if (!assigned)
+                {
+                    noAvailableFirefighter++;
+                }
+            }
+
+            Report(
+                "Lilly_BPH_ExtinguishFiresReport",
+                new object[] { fires.Count, queued, alreadyHandled, noAvailableFirefighter },
+                queued);
+        }
+
+        /// <summary>
+        /// Mirrors the manual vanilla firefighting order: respects Firefighter work incapability,
+        /// the pawn's allowed area, reachability, and faction restrictions for fires attached to pawns.
+        /// </summary>
+        private static bool CanPrioritizeFire(Pawn firefighter, Fire fire)
+        {
+            if (firefighter == null ||
+                fire == null ||
+                !firefighter.Spawned ||
+                firefighter.Dead ||
+                firefighter.Downed ||
+                firefighter.WorkTypeIsDisabled(WorkTypeDefOf.Firefighter) ||
+                !fire.Position.InAllowedArea(firefighter))
+            {
+                return false;
+            }
+
+            Pawn burningPawn = fire.parent as Pawn;
+            if (burningPawn != null)
+            {
+                if (burningPawn == firefighter)
+                {
+                    return false;
+                }
+
+                if ((burningPawn.Faction == null || burningPawn.Faction != firefighter.Faction) &&
+                    (burningPawn.HostFaction == null ||
+                     (burningPawn.HostFaction != firefighter.Faction &&
+                      burningPawn.HostFaction != firefighter.HostFaction)))
+                {
+                    return false;
+                }
+
+                if (!fire.Map.areaManager.Home[fire.Position] &&
+                    IntVec3Utility.ManhattanDistanceFlat(firefighter.Position, burningPawn.Position) > 15)
+                {
+                    return false;
+                }
+
+                return firefighter.CanReach(
+                    burningPawn,
+                    PathEndMode.Touch,
+                    Danger.Deadly,
+                    false,
+                    false,
+                    TraverseMode.ByPawn);
+            }
+
+            return firefighter.CanReach(
+                fire,
+                PathEndMode.Touch,
+                Danger.Deadly,
+                false,
+                false,
+                TraverseMode.ByPawn);
+        }
+
+        private static bool HasActiveOrQueuedFireJob(Map map, Fire fire)
+        {
+            foreach (Pawn pawn in GetSpawnedPawns(map))
+            {
+                if (IsFireJobTargeting(pawn.CurJob, fire))
+                {
+                    return true;
+                }
+
+                foreach (QueuedJob queuedJob in pawn.jobs.jobQueue)
+                {
+                    if (queuedJob != null && IsFireJobTargeting(queuedJob.job, fire))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private static bool IsFireJobTargeting(Job job, Fire fire)
+        {
+            return job != null &&
+                   (job.def == JobDefOf.BeatFire || job.def == JobDefOf.ExtinguishFiresNearby) &&
+                   job.AnyTargetIs(fire);
+        }
+
         private static void QueueArrestJobs(Map map)
         {
             List<Pawn> hostileTargets = GetSpawnedPawns(map)

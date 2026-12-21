@@ -15,10 +15,19 @@
 - `BulkCommandSelectionUtility`는 선택 목록을 `BulkPackHackSettings.IntegratedCommandSelection` 문자열에 저장한다. 기본값은 빈 문자열(아무 작업도 자동 선택하지 않음)이며, 변경은 즉시 저장한다. Pack/Hack은 별도 명령이고 나머지 ID는 이름이 같은 `BulkActionKind`로 변환한다.
 - 통합 실행 순서는 Cancel(기존 지시 취소) → Hack → Pack → 나머지 선택 명령이다. Hackable 건물이 같은 통합 실행에서 해킹된 뒤 포장될 수 있게 Hack을 Pack보다 앞에 둔다. Cancel은 새로 추가하는 지시를 지우지 않도록 항상 맨 먼저 실행한다.
 - Confirm Kill Def가 없거나 Fishing이 Odyssey/연구 조건을 만족하지 않으면 통합 실행에서 해당 기능을 건너뛴다.
+- `BulkActionKind.ExtinguishFires`는 `ThingDefOf.Fire`를 검색해 `JobDefOf.BeatFire`를 정착민 대기열에 추가한다. `WorkTypeDefOf.Firefighter` 작업 불가, 조작 능력, 허용 구역, 경로 접근성을 확인하고 `TryTakeOrderedJob(..., requestQueueing: true)`로 현재 작업을 강제 중단하지 않는다. 현재 Job 및 JobQueue의 `BeatFire`/`ExtinguishFiresNearby` 대상은 중복 추가하지 않는다.
+- 화재 진압 버튼 아이콘은 `ThingDefOf.Fire.uiIcon`을 사용한다. 별도 아이콘 파일을 만들지 않는다.
 - `Zone`: 바닐라 구역 카테고리 자체에는 일괄 Designator를 추가하지 않는다. 구역 생성도 `LillyBulkOrders`에 등록해야 하며 별도 카테고리로 분리하지 않는다.
 - Designator_BulkAction은 BulkActionKind로 종류를 구분한다. 중복 Action은 추가하지 않는다.
 - 모든 버튼은 isOrder=true, CanDesignateCell=false, ProcessInput에서 Find.CurrentMap을 전달한다.
 - 낚시 구역은 Odyssey 활성화가 필요하다. 신 모드에서는 연구 조건을 우회하며, 일반 모드에서는 `DefDatabase<ResearchProjectDef>.GetNamedSilentFail("Fishing")`로 연구 Def를 조회해 존재하고 완료된 경우에만 표시한다. `ResearchProjectDefOf.Fishing` 필드는 현재 게임 API에 없으므로 사용하지 않는다.
+
+## 화재 진압
+- 현재 맵의 스폰된 `ThingDefOf.Fire`를 검색한다. 정적 화재와 Pawn에 부착된 화재 모두 검사한다.
+- 플레이어 소유 자유 정착민 중 Manipulation이 가능하고 `WorkTypeDefOf.Firefighter`가 비활성화되지 않은 Pawn만 작업자로 사용한다.
+- `fire.Position.InAllowedArea(firefighter)`와 `CanReach`를 확인한다. Pawn에 붙은 화재는 자기 자신을 대상으로 하지 않고, 바닐라 `WorkGiver_FightFires`와 같이 같은 Faction/HostFaction 관계 및 화재 위치/거리 조건을 적용한다.
+- 기존 활성 Job과 JobQueue에 `JobDefOf.BeatFire` 또는 `JobDefOf.ExtinguishFiresNearby`로 같은 화재가 포함되어 있으면 건너뛴다.
+- `JobMaker.MakeJob(JobDefOf.BeatFire, fire)`를 만들고 `TryTakeOrderedJob`에 queueing=true를 전달해 진행 중인 작업 뒤에 넣는다. Fire를 직접 제거하거나 Extinguish Damage를 주지 않는다.
 
 ## YAML 기본 제외 설정
 - 파일: `Config/BulkActionExclusions.yml`.
@@ -171,6 +180,10 @@
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/HealthAIUtility.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/FloatMenuOptionProvider_RescuePawn.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/FloatMenuOptionProvider_Arrest.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/WorkGiver_FightFires.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/FloatMenuOptionProvider_ExtinguishFires.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/JobDriver_BeatFire.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Fire.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/CaptureUtility.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_Deconstruct.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_Uninstall.cs
@@ -193,4 +206,5 @@
 - `BulkActionKind.Deconstruct`는 바닐라 `UI/Designators/Deconstruct` 아이콘을 재사용한다. 별도 텍스처 파일을 추가하지 않는다.
 - `BulkActionKind.EnableHandling` -> `UI/Designators/BulkHandling` (`Textures/UI/Designators/BulkHandling.png`). 프로젝트 소유자가 올린 게임 화면에서 손 모양과 상단 원형 표시를 추출한 64×64 투명 PNG.
 - `BulkActionKind.ExecuteDowned` -> `UI/Designators/BulkConfirmKill` (`Textures/UI/Designators/BulkConfirmKill.png`). 프로젝트 소유자가 올린 게임 화면에서 단검과 반짝임을 추출한 64×64 투명 PNG.
+- `BulkActionKind.ExtinguishFires` -> 바닐라 `ThingDefOf.Fire.uiIcon`을 그대로 사용한다. 별도 텍스처 파일을 추가하지 않는다.
 - 같은 의미의 다른 아이콘으로 임의 대체하지 말고, 두 액션은 항상 전용 경로를 사용한다.

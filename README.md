@@ -1,6 +1,6 @@
 # Lilly Bulk Actions
 
-RimWorld 1.7용 독립 모드입니다. Architect > **Bulk Actions(일괄 작업)** 카테고리에 일괄 명령과 일괄 구역 생성 버튼을 함께 추가합니다. 선택한 여러 작업을 한 번에 실행하는 통합 명령도 제공합니다. 현재 버전은 1.32.85입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > **Bulk Actions(일괄 작업)** 카테고리에 일괄 명령과 일괄 구역 생성 버튼을 함께 추가합니다. 선택한 여러 작업을 한 번에 실행하는 통합 명령도 제공합니다. 현재 버전은 1.33.86입니다.
 
 ## 일괄 작업 (Bulk Actions)
 
@@ -15,6 +15,7 @@ RimWorld 1.7용 독립 모드입니다. Architect > **Bulk Actions(일괄 작업
 | 일괄 해체 | 플레이어 소유가 아닌 바닐라 해체 가능 건물에 Deconstruct 지시. 프레임/작업량 0 대상은 즉시 파괴 방지를 위해 제외 |
 | 일괄 구조 | 바닐라 수동 Rescue 조건을 만족하는 비적대 다운 Pawn(우호·동맹 포함)에 구조 작업을 대기열로 추가 |
 | 일괄 구속 | 적대 세력 Pawn만 바닐라 Arrest 작업을 정착민 작업 대기열에 추가 |
+| 일괄 화재 진압 | 현재 맵의 화재에 바닐라 BeatFire 작업을 배정 가능한 정착민의 작업 대기열에 추가 |
 | 일괄 다자란 벌목 | 성숙한 수확 가능 나무에 HarvestPlant(목재) 지시. 벌목 방지 식물 제외 |
 | 일괄 다자란 수확 | 성숙하고 수확량이 있는 Standard 작물에 HarvestPlant 지시. 수확 방지 식물 제외 |
 | 일괄 열기 | 소유 세력이 없는 IOpenable 객체에 Open 지시. 관/매장 시설 제외 |
@@ -43,6 +44,7 @@ BulkPack:
 ### 중요한 동작
 - 일괄 구조는 현재 맵의 다운 Pawn 중 바닐라 수동 Rescue 메뉴와 동일한 대상 조건을 만족하는 Pawn을 처리합니다. 플레이어 세력뿐 아니라 우호·동맹 세력도 포함하고, 적대 세력·죄수·노예·콜로니 메크·수유 중인 아기 등 바닐라 수동 구조 메뉴에서 제외되는 대상은 건너뜁니다. Manipulation이 가능한 정착민의 작업 대기열에 Rescue 작업을 추가하며 기존 작업을 강제로 중단하지 않습니다. 보고서에는 전체 다운 Pawn 수와 구조 가능 대상 수를 따로 표시합니다.
 - 일괄 구속은 `Faction.HostileTo(Faction.OfPlayer)`가 true인 적대 Pawn만 대상으로 합니다. 플레이어 소유·중립·우호 Pawn은 대상이 아닙니다. 바닐라 체포 가능 조건과 죄수 침상을 확인한 뒤 Arrest 작업을 정착민 대기열에 추가하며, 기존 작업을 강제로 중단하지 않습니다.
+- 일괄 화재 진압은 현재 맵의 스폰된 Fire를 검색해 소방 작업이 가능한 자유 정착민에게 `JobDefOf.BeatFire`를 추가 대기열로 등록합니다. 조작 능력, Firefighter 작업 불가 여부, 허용 구역과 접근 가능성을 확인합니다. Pawn에 붙은 화재는 자기 자신을 대상으로 하지 않으며 같은 세력/HostFaction 관계의 정착민만 처리합니다. 현재 작업 또는 대기열에 이미 `BeatFire`/`ExtinguishFiresNearby`가 있는 화재는 중복 등록하지 않습니다.
 - 포장은 현재 맵의 ThingDef.Minifiable 건물만 검색합니다. `CompHackable`이 있는 건물은 `CompHackable.IsHacked`가 true인 경우에만 후보가 되며, 해킹되지 않은 대상은 소유권/점유 가능 여부와 관계없이 제외합니다. 모드 설정이 켜져 있으면 시장 가치가 0 이하인 건물은 예외 없이 제외합니다. 개봉된 보상 상자도 이 시장 가치 조건을 우회하지 않습니다. 미개봉 상태에서 확인되지 않은 내용물이 남은 상자는 점유 불가로 제외합니다. 미소유 건물은 바닐라와 같이 `ClaimableBy(Faction.OfPlayer)`가 허용하거나 `alwaysUninstallable`인 경우에만 대상으로 삼습니다. 열기 전 점유가 불가능한 상자 등은 제외합니다. 적대 소유 건물은 기존 동작대로 대상에 포함합니다. 실제 작업은 WorkGiver_Uninstall이 수행합니다.
 - 일괄 해체는 플레이어 소유 건물을 항상 제외하고, 그 외 대상은 바닐라 `Designator_Deconstruct`와 동일하게 내부 건물 포함 여부, Building 카테고리, `DeconstructibleBy(Faction.OfPlayer)` 조건을 확인합니다. 기존 Deconstruct/Uninstall 지정 대상은 건너뜁니다. 프레임과 작업량 0 건물은 바닐라 지정자가 즉시 파괴하므로 일괄 명령에서는 안전상 제외하며, 실제 해체는 바닐라 작업 시스템이 수행합니다.
 - 열기는 `IOpenable.CanOpen`인 객체를 대상으로 합니다. 일반 상자는 무소유만 열며, 실제 관·매장 시설(`Building_CorpseCasket`, `Building_CryptosleepCasket`)은 플레이어 소유인 경우에만 제외합니다. 보상 상자인 `Building_Crate`는 `Building_Casket`의 하위 클래스이지만 관으로 분류하지 않습니다.
@@ -68,9 +70,10 @@ BulkPack:
 모드 루트에서 Build.bat을 실행합니다. Target Framework는 net10.0, .NET SDK 10 또는 11입니다. Assembly-CSharp.dll과 UnityStubs.dll은 RimWorld 설치 루트, Harmony는 2009463077/1.7/Assemblies/0Harmony.dll을 참조합니다. 소스 프로젝트는 Source/Mod.csproj, 출력은 Assemblies/LillyBulkPackHack.dll입니다. 게임 DLL 경로는 상대 경로를 기준으로 해석하며 드라이브 문자를 하드코딩하지 않습니다.
 
 ## Architect 명령 등록
-Harmony Postfix가 바닐라 DesignationCategoryDef.ResolveDesignators 실행 직후 AllResolvedDesignators에 인스턴스를 추가합니다. 통합 명령과 개별 일괄 명령은 모드 자체 DesignationCategoryDef `LillyBulkOrders`에 등록하고, 구역 버튼만 바닐라 DefName `Zone`(DesignationCategoryDefOf.Zone)에 등록합니다. 새 카테고리의 order는 899로 바닐라 Orders(900) 바로 뒤에 표시됩니다. 기본 Orders 카테고리에는 일괄 버튼을 추가하지 않습니다. 동일 명령의 중복 등록을 막습니다.
+Harmony Postfix가 바닐라 DesignationCategoryDef.ResolveDesignators 실행 직후 AllResolvedDesignators에 인스턴스를 추가합니다. 통합 명령, 모든 개별 일괄 명령, 일괄 구역 생성 버튼은 모드 자체 DesignationCategoryDef `LillyBulkOrders`에 등록합니다. 바닐라 `Orders`와 `Zone` 카테고리에는 모드 일괄 버튼을 추가하지 않습니다. 새 카테고리의 order는 899로 바닐라 Orders(900) 바로 뒤에 표시됩니다. 동일 명령의 중복 등록을 막습니다.
 
 ## 버튼 아이콘
 - 일괄 취급 허용: 사용자가 제공한 게임 화면에서 손 모양 아이콘만 추출한 투명 PNG.
 - 일괄 확인 사살: 사용자가 제공한 게임 화면에서 단검과 반짝임만 추출한 투명 PNG.
+- 일괄 화재 진압: 바닐라 `ThingDefOf.Fire.uiIcon`을 재사용하며 별도 텍스처 파일을 추가하지 않습니다.
 - 두 아이콘은 `Textures/UI/Designators/`에 포함되어 별도 모드에 의존하지 않는다.
