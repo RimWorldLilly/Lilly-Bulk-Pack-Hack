@@ -1,8 +1,10 @@
 # Lilly Bulk Actions
 
-RimWorld 1.7용 독립 모드입니다. Architect > Bulk Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 현재 버전은 1.30.78입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Bulk Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 선택한 여러 작업을 한 번에 실행하는 통합 명령도 제공합니다. 현재 버전은 1.31.0입니다.
 
 ## 일괄 명령 (Bulk Orders)
+
+**통합 명령** 버튼은 선택해 둔 여러 일괄 작업을 한 번에 순서대로 실행합니다. 통합 명령 버튼을 우클릭하면 포함할 작업을 선택할 수 있고, 개별 일괄 버튼을 우클릭하면 해당 작업을 통합 명령 목록에 추가하거나 제거할 수 있습니다. 같은 선택 목록은 옵션 > 모드 설정 > **Lilly Bulk Actions 설정**에서도 편집할 수 있습니다. 새 설치에서는 안전을 위해 기본 선택이 비어 있으며, 실행할 작업을 직접 선택해야 합니다.
 
 | 명령 | 처리 내용 |
 |---|---|
@@ -36,7 +38,7 @@ BulkPack:
 
 새로운 제외 항목은 `- ThingDefName` 형태로 추가하면 됩니다. 각 최상위 섹션은 일괄 명령별 목록이며, 향후 다른 명령도 같은 구조로 제외 목록을 연결할 수 있습니다. 현재 버전에서 실제 적용되는 YAML 목록은 `BulkPack`입니다. 다른 명령 섹션은 향후 기능 확장을 위한 준비 항목입니다.
 
-게임 내 옵션 > 모드 설정 > **일괄 포장 설정**에서 검색 가능한 건물 목록을 열어 표시 이름으로 개인 예외를 추가하거나 제거할 수 있습니다. DefName을 직접 입력할 필요가 없으며, 저장된 기존 DefName 목록도 자동으로 이어서 사용합니다. 같은 설정 화면에서 **시장 가치가 0 이하인 건물 포장 제외**를 켜거나 끌 수 있으며, 기본값은 켜짐입니다.
+게임 내 옵션 > 모드 설정 > **Lilly Bulk Actions 설정**에서 통합 명령 실행 목록과 일괄 포장 동작을 함께 관리합니다. 포장 설정 영역의 검색 가능한 건물 목록을 열어 표시 이름으로 개인 예외를 추가하거나 제거할 수 있습니다. DefName을 직접 입력할 필요가 없으며, 저장된 기존 DefName 목록도 자동으로 이어서 사용합니다. 같은 설정 화면에서 **시장 가치가 0 이하인 건물 포장 제외**를 켜거나 끌 수 있으며, 기본값은 켜짐입니다.
 
 ### 중요한 동작
 - 일괄 구조는 현재 맵의 다운 Pawn 중 바닐라 수동 Rescue 메뉴와 동일한 대상 조건을 만족하는 Pawn을 처리합니다. 플레이어 세력뿐 아니라 우호·동맹 세력도 포함하고, 적대 세력·죄수·노예·콜로니 메크·수유 중인 아기 등 바닐라 수동 구조 메뉴에서 제외되는 대상은 건너뜁니다. Manipulation이 가능한 정착민의 작업 대기열에 Rescue 작업을 추가하며 기존 작업을 강제로 중단하지 않습니다. 보고서에는 전체 다운 Pawn 수와 구조 가능 대상 수를 따로 표시합니다.
@@ -65,7 +67,7 @@ BulkPack:
 모드 루트에서 Build.bat을 실행합니다. Target Framework는 net10.0, .NET SDK 10 또는 11입니다. Assembly-CSharp.dll과 UnityStubs.dll은 RimWorld 설치 루트, Harmony는 2009463077/1.7/Assemblies/0Harmony.dll을 참조합니다. 소스 프로젝트는 Source/Mod.csproj, 출력은 Assemblies/LillyBulkPackHack.dll입니다. 게임 DLL 경로는 상대 경로를 기준으로 해석하며 드라이브 문자를 하드코딩하지 않습니다.
 
 ## Architect 명령 등록
-Harmony Postfix가 바닐라 DesignationCategoryDef.ResolveDesignators 실행 직후 AllResolvedDesignators에 인스턴스를 추가합니다. 일괄 명령은 모드 자체 DesignationCategoryDef `LillyBulkOrders`에 등록하고, 구역 버튼만 바닐라 DefName `Zone`(DesignationCategoryDefOf.Zone)에 등록합니다. 새 카테고리의 order는 899로 바닐라 Orders(900) 바로 뒤에 표시됩니다. 기본 Orders 카테고리에는 일괄 버튼을 추가하지 않습니다. 동일 명령의 중복 등록을 막습니다.
+Harmony Postfix가 바닐라 DesignationCategoryDef.ResolveDesignators 실행 직후 AllResolvedDesignators에 인스턴스를 추가합니다. 통합 명령과 개별 일괄 명령은 모드 자체 DesignationCategoryDef `LillyBulkOrders`에 등록하고, 구역 버튼만 바닐라 DefName `Zone`(DesignationCategoryDefOf.Zone)에 등록합니다. 새 카테고리의 order는 899로 바닐라 Orders(900) 바로 뒤에 표시됩니다. 기본 Orders 카테고리에는 일괄 버튼을 추가하지 않습니다. 동일 명령의 중복 등록을 막습니다.
 
 ## 버튼 아이콘
 - 일괄 취급 허용: 사용자가 제공한 게임 화면에서 손 모양 아이콘만 추출한 투명 PNG.

@@ -9,7 +9,11 @@
 - DesignationCategoryDef.ResolveDesignators Postfix에서 최종 AllResolvedDesignators에 추가한다.
 - 일반 일괄 명령은 모드 자체 Def `LillyBulkOrders`에 등록한다. Def 파일은 `Defs/DesignationCategories/LillyBulkOrders.xml`, 화면 이름 번역은 `Languages/*/DefInjected/DesignationCategoryDef/LillyBulkOrders.xml`에 둔다.
 - 새 카테고리의 `order=899`로 바닐라 `Orders`(`order=900`) 바로 뒤에 배치한다. 기본 `Orders` 카테고리에는 어떤 일괄 버튼도 추가하지 않는다.
-- `LillyBulkOrders`: Designator_BulkPack, Designator_BulkHack 및 Designator_BulkAction의 비구역 Action.
+- `LillyBulkOrders`: Designator_BulkIntegrated, Designator_BulkPack, Designator_BulkHack 및 Designator_BulkAction의 비구역 Action.
+- `Designator_BulkIntegrated`는 선택된 `BulkCommandId`를 저장 순서대로 실행한다. 좌클릭은 실행, 우클릭은 전체 선택/해제와 개별 명령 포함 여부를 편집한다.
+- 개별 Pack/Hack/Action Designator의 `RightClickFloatMenuOptions`에도 해당 `BulkCommandId`의 체크 항목을 제공한다. 반드시 `base.RightClickFloatMenuOptions`를 보존한다.
+- `BulkCommandSelectionUtility`는 선택 목록을 `BulkPackHackSettings.IntegratedCommandSelection` 문자열에 저장한다. 기본값은 빈 문자열(아무 작업도 자동 선택하지 않음)이며, 변경은 즉시 저장한다. Pack/Hack은 별도 명령이고 나머지 ID는 이름이 같은 `BulkActionKind`로 변환한다.
+- Confirm Kill Def가 없거나 Fishing이 Odyssey/연구 조건을 만족하지 않으면 통합 실행에서 해당 기능을 건너뛴다.
 - `Zone`: Designator_BulkAction의 낚시/재배 구역 Action만 등록한다. 바닐라 DefName은 정확히 `Zone`이며 DefOf 필드는 `DesignationCategoryDefOf.Zone`이다. 화면 표시 이름의 복수형 `Zones`를 DefName으로 사용하지 않는다.
 - Designator_BulkAction은 BulkActionKind로 종류를 구분한다. 중복 Action은 추가하지 않는다.
 - 모든 버튼은 isOrder=true, CanDesignateCell=false, ProcessInput에서 Find.CurrentMap을 전달한다.
@@ -23,7 +27,9 @@
 - 파일이 없거나 BulkPack 섹션을 읽을 수 없으면 AncientHatch/AncientHatchExit 안전 대체값을 사용하고 로그를 남긴다.
 
 ## 모드 설정
-- SettingsCategory는 `Lilly_BPH_SettingsCategory` 번역 키를 사용한다. `BulkPackHackSettings : ModSettings`에 사용자 추가 DefName 목록 문자열을 저장한다.
+- SettingsCategory는 `Lilly_BPH_SettingsCategory` 번역 키를 사용하며 이름은 모드 전체 이름(Lilly Bulk Actions Settings)으로 표시한다. 포장 전용 모드처럼 보이지 않게 한다.
+- 상단에 통합 명령 선택 체크박스를 두고, 아래에 "Bulk Pack Settings" 하위 영역을 구분한다. 옵션 창은 스크롤 가능한 Listing_Standard로 구성한다.
+- `IntegratedCommandSelection`은 `integratedCommandSelection` Scribe 키로 저장한다. 선택은 `BulkCommandId` 이름을 콤마로 연결한 문자열이며 기존 다른 설정 키와 호환되도록 유지한다. `BulkPackHackSettings : ModSettings`에 사용자 추가 DefName 목록 문자열을 저장한다.
 - 기본 제외 목록은 모드 루트의 `Config/BulkActionExclusions.yml`에서 로드한다. 코드에 목록을 중복 하드코딩하지 않는다.
 - 설정 UI는 `Dialog_BulkPackDefPicker`에서 `ThingDef.category == Building && ThingDef.Minifiable`인 항목을 표시 이름과 DefName으로 검색·선택하게 한다. 사용자에게 DefName 직접 입력을 요구하지 않는다. 기본 YAML 제외 항목은 변경 불가로 표시하고, 사용자가 추가한 항목은 선택/해제할 수 있게 한다.
 - 기존 세이브 호환성을 위해 `additionalExcludedPackDefNames` 저장 키와 문자열 데이터 형식을 유지한다. 이전에 저장된 DefName 문자열도 그대로 읽고, 목록 선택 시 줄바꿈으로 정규화한다. 미설치 모드의 기존 항목은 목록에서 별도 표시해 제거할 수 있게 한다.
@@ -153,6 +159,9 @@
 - 빌드 또는 인게임 테스트가 실제 수행되지 않았다면 완료로 보고하지 않는다.
 
 ## 원본 API
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/Verse/Gizmo.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/Verse/Command.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/Verse/GizmoGridDrawer.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Designator_FillIn.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Crater.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/WorkGiver_FillIn.cs

@@ -23,17 +23,19 @@
 <Lilly_BPH_NormalGrowingZone>일괄 재배구역(일반)</Lilly_BPH_NormalGrowingZone><Lilly_BPH_NormalGrowingZoneDesc>바닐라 재배 최소 비옥도 이상, 1.0 이하인 셀에 재배 구역을 생성합니다.</Lilly_BPH_NormalGrowingZoneDesc><Lilly_BPH_NormalGrowingZoneReport>일반 재배 셀: {0}&#10;생성한 구역: {1}&#10;기존 구역이라 제외: {2}&#10;최소 재배 비옥도: {3}&#10;벌목/제초 보호 식물 셀 제외: {4}</Lilly_BPH_NormalGrowingZoneReport>
 <Lilly_BPH_NoCurrentMap>현재 지도를 찾을 수 없습니다.</Lilly_BPH_NoCurrentMap>
 
-<Lilly_BPH_SettingsCategory>일괄 포장 설정</Lilly_BPH_SettingsCategory>
-<Lilly_BPH_SettingsHeader>일괄 포장 제외 항목</Lilly_BPH_SettingsHeader>
-<Lilly_BPH_SettingsDescription>포장 제외 항목을 아래 건물 목록에서 이름으로 선택합니다. DefName을 직접 입력할 필요가 없습니다.</Lilly_BPH_SettingsDescription>
+<Lilly_BPH_SettingsCategory>Lilly Bulk Actions 설정</Lilly_BPH_SettingsCategory>
+<Lilly_BPH_SettingsHeader>Lilly Bulk Actions 설정</Lilly_BPH_SettingsHeader>
+<Lilly_BPH_SettingsDescription>통합 명령에 포함할 작업을 선택하고, 일괄 포장 제외 항목과 포장 동작을 설정합니다.</Lilly_BPH_SettingsDescription>
 <Lilly_BPH_SettingsBuiltInExclusions>YAML 기본 목록은 Config/BulkActionExclusions.yml에서 불러옵니다.</Lilly_BPH_SettingsBuiltInExclusions>
 <Lilly_BPH_SettingsAdditionalExclusions>사용자 포장 제외 항목</Lilly_BPH_SettingsAdditionalExclusions>
 <Lilly_BPH_SettingsInputHint>목록 창에서 건물 이름을 검색한 뒤 항목을 눌러 제외하거나 제외 해제할 수 있습니다.</Lilly_BPH_SettingsInputHint>
-<Lilly_BPH_SettingsYamlFile>기본 목록 파일: Config/BulkActionExclusions.yml</Lilly_BPH_SettingsYamlFile>
-<Lilly_BPH_SettingsCurrentDefaults>현재 YAML 기본 제외 목록:</Lilly_BPH_SettingsCurrentDefaults>
-<Lilly_BPH_SettingsAdditionalCount>사용자 제외 항목: {0}개</Lilly_BPH_SettingsAdditionalCount><Lilly_BPH_SettingsOpenPicker>건물 목록에서 예외 추가/삭제</Lilly_BPH_SettingsOpenPicker><Lilly_BPH_DefPickerSearch>검색</Lilly_BPH_DefPickerSearch><Lilly_BPH_DefPickerAdd>예외 추가</Lilly_BPH_DefPickerAdd><Lilly_BPH_DefPickerRemove>예외 해제</Lilly_BPH_DefPickerRemove><Lilly_BPH_DefPickerDefault>기본 제외</Lilly_BPH_DefPickerDefault><Lilly_BPH_DefPickerNoResults>검색 조건에 맞는 포장 가능한 건물이 없습니다.</Lilly_BPH_DefPickerNoResults><Lilly_BPH_DefPickerUninstalled>설치된 모드에서 찾을 수 없음 — 눌러서 사용자 예외 삭제</Lilly_BPH_DefPickerUninstalled><Lilly_BPH_DefPickerStatus>표시 항목: {0}개 / 사용자 예외: {1}개</Lilly_BPH_DefPickerStatus><Lilly_BPH_SettingsPackOptionsHeader>포장 추가 옵션</Lilly_BPH_SettingsPackOptionsHeader>
+<Lilly_BPH_SettingsYamlFile>포장 기본 제외 목록 파일: Config/BulkActionExclusions.yml</Lilly_BPH_SettingsYamlFile>
+<Lilly_BPH_SettingsCurrentDefaults>현재 포장 YAML 기본 제외 목록:</Lilly_BPH_SettingsCurrentDefaults>
+<Lilly_BPH_SettingsAdditionalCount>사용자 제외 항목: {0}개</Lilly_BPH_SettingsAdditionalCount><Lilly_BPH_SettingsOpenPicker>건물 목록에서 예외 추가/삭제</Lilly_BPH_SettingsOpenPicker><Lilly_BPH_DefPickerSearch>검색</Lilly_BPH_DefPickerSearch><Lilly_BPH_DefPickerAdd>예외 추가</Lilly_BPH_DefPickerAdd><Lilly_BPH_DefPickerRemove>예외 해제</Lilly_BPH_DefPickerRemove><Lilly_BPH_DefPickerDefault>기본 제외</Lilly_BPH_DefPickerDefault><Lilly_BPH_DefPickerNoResults>검색 조건에 맞는 포장 가능한 건물이 없습니다.</Lilly_BPH_DefPickerNoResults><Lilly_BPH_DefPickerUninstalled>설치된 모드에서 찾을 수 없음 — 눌러서 사용자 예외 삭제</Lilly_BPH_DefPickerUninstalled><Lilly_BPH_DefPickerStatus>표시 항목: {0}개 / 사용자 예외: {1}개</Lilly_BPH_DefPickerStatus><Lilly_BPH_SettingsPackOptionsHeader>일괄 포장 동작 옵션</Lilly_BPH_SettingsPackOptionsHeader>
 <Lilly_BPH_SkipZeroMarketValue>시장 가치가 0 이하인 건물 포장 제외</Lilly_BPH_SkipZeroMarketValue>
 <Lilly_BPH_SkipZeroMarketValueTip>활성화하면 시장 가치가 0 이하인 건물은 일괄 포장 대상에서 제외합니다. 기본값은 켜짐입니다.</Lilly_BPH_SkipZeroMarketValueTip>
 <Lilly_BPH_FinishOffRequiresAllowTool>확인 사살 작업 표식을 만들 수 없습니다. Keyz' Allow Utilities 모드가 활성화되어 있는지 확인하세요.</Lilly_BPH_FinishOffRequiresAllowTool>
+<Lilly_BPH_Integrated>통합 명령</Lilly_BPH_Integrated><Lilly_BPH_IntegratedDesc>우클릭으로 선택한 일괄 명령을 한 번에 실행합니다. 각 일괄 명령 버튼을 우클릭하거나 모드 설정에서도 실행 목록을 편집할 수 있습니다.</Lilly_BPH_IntegratedDesc><Lilly_BPH_IntegratedSelectAll>모든 명령 선택</Lilly_BPH_IntegratedSelectAll><Lilly_BPH_IntegratedClearAll>선택 모두 해제</Lilly_BPH_IntegratedClearAll><Lilly_BPH_IntegratedNoCommands>통합 명령에 포함된 사용 가능한 작업이 없습니다. 통합 명령 버튼을 우클릭하거나 모드 설정에서 실행할 작업을 선택하세요.</Lilly_BPH_IntegratedNoCommands>
+<Lilly_BPH_IntegratedSettingsHeader>통합 명령 설정</Lilly_BPH_IntegratedSettingsHeader><Lilly_BPH_IntegratedSettingsDescription>통합 명령 버튼의 좌클릭은 아래에서 선택한 작업을 순서대로 실행합니다. 개별 일괄 명령 버튼을 우클릭해 포함 여부를 바꿀 수도 있습니다.</Lilly_BPH_IntegratedSettingsDescription><Lilly_BPH_SettingsPackSectionHeader>일괄 포장 설정</Lilly_BPH_SettingsPackSectionHeader>
 <Lilly_BPH_FillIn>일괄 메우기</Lilly_BPH_FillIn><Lilly_BPH_FillInDesc>현재 맵의 분화구와 Anomaly 핏 버로우에 바닐라 메우기 지시를 추가합니다. 실제 작업은 건설 작업자가 수행합니다.</Lilly_BPH_FillInDesc><Lilly_BPH_FillInReport>메우기 대상: {0}&#10;새 메우기 지시: {1}&#10;이미 지정됨: {2}</Lilly_BPH_FillInReport>
 </LanguageData>
