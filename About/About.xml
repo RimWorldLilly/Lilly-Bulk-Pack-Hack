@@ -1,9 +1,10 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
   <name>Lilly Bulk Actions</name>
   <packageId>lilly.bulkpackhack</packageId>
   <author>Lilly</author>
   <url>https://github.com/RimWorldLilly/Lilly-Bulk-Pack-Hack</url>
+  <modIconPath>Lilly_64</modIconPath>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl><downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl></li>
@@ -63,5 +64,5 @@ Edit Config/BulkActionExclusions.yml for built-in Pack exclusions. Choose person
 
 More details & source code: https://github.com/RimWorldLilly/Lilly-Bulk-Pack-Hack#readme
 ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.33.86</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.33.88</modVersion>
 </ModMetaData>
