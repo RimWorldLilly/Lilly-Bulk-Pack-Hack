@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LillyBulkOrders.label>일괄 명령</LillyBulkOrders.label>
-  <LillyBulkOrders.description>Lilly Bulk Actions의 일괄 처리 명령입니다.</LillyBulkOrders.description>
+  <LillyBulkOrders.label>일괄 작업</LillyBulkOrders.label>
+  <LillyBulkOrders.description>Lilly Bulk Actions의 일괄 명령 및 구역 생성 도구입니다.</LillyBulkOrders.description>
 </LanguageData>

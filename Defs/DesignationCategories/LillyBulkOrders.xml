@@ -2,8 +2,8 @@
 <Defs>
   <DesignationCategoryDef>
     <defName>LillyBulkOrders</defName>
-    <label>Bulk orders</label>
-    <description>Bulk commands provided by Lilly Bulk Actions.</description>
+    <label>Bulk Actions</label>
+    <description>Bulk order and zone creation commands provided by Lilly Bulk Actions.</description>
     <order>899</order>
   </DesignationCategoryDef>
 </Defs>

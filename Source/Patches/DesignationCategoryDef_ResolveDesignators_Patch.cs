@@ -33,37 +33,13 @@ namespace Lilly.BulkPackHack.Patches
 
                 foreach (BulkActionKind action in Enum.GetValues(typeof(BulkActionKind)))
                 {
-                    if (action == BulkActionKind.FishingZone ||
-                        action == BulkActionKind.FertileGrowingZone ||
-                        action == BulkActionKind.NormalGrowingZone)
-                    {
-                        continue;
-                    }
-
                     if (!resolved.Any(d => d is Designator_BulkAction bulk && bulk.Action == action))
                     {
                         resolved.Add(new Designator_BulkAction(action));
                     }
                 }
 
-                Log.Message("[Lilly Bulk Pack & Hack] Registered bulk commands in Architect > Bulk Orders.");
-            }
-            else if (__instance.defName == "Zone")
-            {
-                foreach (BulkActionKind action in new[]
-                {
-                    BulkActionKind.FishingZone,
-                    BulkActionKind.FertileGrowingZone,
-                    BulkActionKind.NormalGrowingZone
-                })
-                {
-                    if (!resolved.Any(d => d is Designator_BulkAction bulk && bulk.Action == action))
-                    {
-                        resolved.Add(new Designator_BulkAction(action));
-                    }
-                }
-
-                Log.Message("[Lilly Bulk Pack & Hack] Registered bulk zone commands in Architect > Zones.");
+                Log.Message("[Lilly Bulk Pack & Hack] Registered all bulk action and zone commands in Architect > Bulk Actions.");
             }
         }
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <LillyBulkOrders.label>Bulk Orders</LillyBulkOrders.label>
-  <LillyBulkOrders.description>Bulk commands provided by Lilly Bulk Actions.</LillyBulkOrders.description>
+  <LillyBulkOrders.label>Bulk Actions</LillyBulkOrders.label>
+  <LillyBulkOrders.description>Bulk order and zone creation commands provided by Lilly Bulk Actions.</LillyBulkOrders.description>
 </LanguageData>

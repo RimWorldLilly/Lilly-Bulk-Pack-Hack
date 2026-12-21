@@ -7,15 +7,15 @@
 
 ## 명령 등록
 - DesignationCategoryDef.ResolveDesignators Postfix에서 최종 AllResolvedDesignators에 추가한다.
-- 일반 일괄 명령은 모드 자체 Def `LillyBulkOrders`에 등록한다. Def 파일은 `Defs/DesignationCategories/LillyBulkOrders.xml`, 화면 이름 번역은 `Languages/*/DefInjected/DesignationCategoryDef/LillyBulkOrders.xml`에 둔다.
-- 새 카테고리의 `order=899`로 바닐라 `Orders`(`order=900`) 바로 뒤에 배치한다. 기본 `Orders` 카테고리에는 어떤 일괄 버튼도 추가하지 않는다.
-- `LillyBulkOrders`: Designator_BulkIntegrated, Designator_BulkPack, Designator_BulkHack 및 Designator_BulkAction의 비구역 Action.
+- 모든 일괄 명령과 일괄 구역 생성 버튼은 모드 자체 Def `LillyBulkOrders`에 등록한다. Def 파일은 `Defs/DesignationCategories/LillyBulkOrders.xml`, 화면 이름 번역은 `Languages/*/DefInjected/DesignationCategoryDef/LillyBulkOrders.xml`에 둔다. 표시 이름은 한국어 `일괄 작업`, 영어 `Bulk Actions`다.
+- 새 카테고리의 `order=899`로 바닐라 `Orders`(`order=900`) 바로 뒤에 배치한다. 바닐라 `Orders`와 `Zone` 카테고리에는 모드 일괄 버튼을 등록하지 않는다.
+- `LillyBulkOrders`: Designator_BulkIntegrated, Designator_BulkPack, Designator_BulkHack 및 Designator_BulkAction의 모든 `BulkActionKind`(낚시/비옥한 재배/일반 재배 구역 포함).
 - `Designator_BulkIntegrated`는 선택된 `BulkCommandId`를 저장 순서대로 실행한다. 좌클릭은 실행, 우클릭은 전체 선택/해제와 개별 명령 포함 여부를 편집한다.
 - 개별 Pack/Hack/Action Designator의 `RightClickFloatMenuOptions`에도 해당 `BulkCommandId`의 체크 항목을 제공한다. 반드시 `base.RightClickFloatMenuOptions`를 보존한다.
 - `BulkCommandSelectionUtility`는 선택 목록을 `BulkPackHackSettings.IntegratedCommandSelection` 문자열에 저장한다. 기본값은 빈 문자열(아무 작업도 자동 선택하지 않음)이며, 변경은 즉시 저장한다. Pack/Hack은 별도 명령이고 나머지 ID는 이름이 같은 `BulkActionKind`로 변환한다.
 - 통합 실행 순서는 Cancel(기존 지시 취소) → Hack → Pack → 나머지 선택 명령이다. Hackable 건물이 같은 통합 실행에서 해킹된 뒤 포장될 수 있게 Hack을 Pack보다 앞에 둔다. Cancel은 새로 추가하는 지시를 지우지 않도록 항상 맨 먼저 실행한다.
 - Confirm Kill Def가 없거나 Fishing이 Odyssey/연구 조건을 만족하지 않으면 통합 실행에서 해당 기능을 건너뛴다.
-- `Zone`: Designator_BulkAction의 낚시/재배 구역 Action만 등록한다. 바닐라 DefName은 정확히 `Zone`이며 DefOf 필드는 `DesignationCategoryDefOf.Zone`이다. 화면 표시 이름의 복수형 `Zones`를 DefName으로 사용하지 않는다.
+- `Zone`: 바닐라 구역 카테고리 자체에는 일괄 Designator를 추가하지 않는다. 구역 생성도 `LillyBulkOrders`에 등록해야 하며 별도 카테고리로 분리하지 않는다.
 - Designator_BulkAction은 BulkActionKind로 종류를 구분한다. 중복 Action은 추가하지 않는다.
 - 모든 버튼은 isOrder=true, CanDesignateCell=false, ProcessInput에서 Find.CurrentMap을 전달한다.
 - 낚시 구역은 Odyssey 활성화가 필요하다. 신 모드에서는 연구 조건을 우회하며, 일반 모드에서는 `DefDatabase<ResearchProjectDef>.GetNamedSilentFail("Fishing")`로 연구 Def를 조회해 존재하고 완료된 경우에만 표시한다. `ResearchProjectDefOf.Fishing` 필드는 현재 게임 API에 없으므로 사용하지 않는다.

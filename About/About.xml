@@ -11,7 +11,7 @@
   <loadAfter><li>brrainz.harmony</li><li>keyz182.KeyzAllowUtilities</li></loadAfter>
   <description><![CDATA[
 [한국어]
-현재 맵 전체를 검색해 일괄 작업을 실행하거나 바닐라 작업 지시를 추가합니다. Architect > Bulk Orders와 Zones에서 사용하며, 영역을 따로 드래그할 필요가 없습니다.
+현재 맵 전체를 검색해 일괄 작업을 실행하거나 바닐라 작업 지시를 추가합니다. Architect > Bulk Actions(일괄 작업) 카테고리에서 명령과 구역 생성을 모두 사용할 수 있으며, 영역을 따로 드래그할 필요가 없습니다.
 
 [통합 명령]
 통합 명령 버튼을 좌클릭하면 선택한 일괄 작업을 한 번에 실행합니다. 버튼 우클릭으로 포함할 작업을 선택하고, 개별 일괄 버튼 우클릭으로 해당 작업을 추가/제거할 수도 있습니다. 같은 목록은 옵션 > 모드 설정 > Lilly Bulk Actions 설정에서도 편집합니다. 실행 순서는 기존 지시 취소 → 해킹 → 포장 → 나머지 선택 작업입니다. 기본 선택은 비어 있습니다.
@@ -28,7 +28,7 @@
 • 운반 / 취급 허용 / 점거: 운반 가능 물건에 Haul 지시, 자유 정착민에 Handling 우선순위 3, 점유 가능한 객체에 플레이어 소유권을 적용합니다.
 • 제초 / 취소: 야생 비수목 식물에 제초 지시를 추가하고, 취소 가능한 지시 및 플레이어 소유 청사진·프레임을 취소합니다. 파종·성숙 수확 작물과 절단 보호 식물은 제초하지 않습니다.
 
-[구역]
+[일괄 구역 생성]
 • 낚시 구역은 낚시 가능한 담수/해수 셀을 분리합니다. Odyssey와 낚시 연구가 필요합니다.
 • 비옥한 재배 구역은 비옥도 1.0 초과, 일반 재배 구역은 바닐라 최소 재배 비옥도 이상 1.0 이하의 셀에 생성합니다. 절단 보호 식물이 있는 셀은 제외합니다.
 
@@ -36,7 +36,7 @@
 Config/BulkActionExclusions.yml에서 기본 포장 제외 ThingDef를 관리합니다. 개인 예외는 모드 설정의 검색 가능한 건물 목록에서 선택하며 DefName 입력은 필요하지 않습니다. 같은 화면에서 시장 가치 0 이하 건물의 포장 제외도 설정합니다. 일부 명령은 즉시 처리되고, 나머지는 바닐라 작업 시스템이 실제 작업을 수행합니다. Harmony는 필수이며, Odyssey는 낚시 구역에만, Keyz' Allow Utilities는 확인 사살에만 필요합니다.
 
 [English]
-Scans the current map to run bulk actions or add vanilla work designations. Open Architect > Bulk Orders or Zones; no area drag-selection is needed.
+Scans the current map to run bulk actions or add vanilla work designations. Open Architect > Bulk Actions for both bulk orders and zone creation; no area drag-selection is needed.
 
 [Integrated Command]
 Left-click runs the selected actions. Right-click the integrated button to choose actions, or right-click an individual bulk button to toggle its inclusion. The same selection is available in Options > Mod Settings > Lilly Bulk Actions Settings. Execution order is Cancel existing orders, Hack, Pack, then the remaining selected actions. Nothing is selected by default.
@@ -53,7 +53,7 @@ Left-click runs the selected actions. Right-click the integrated button to choos
 • Haul / Allow Handling / Claim: designates haulable things, sets Handling priority to 3 for free colonists, and claims eligible objects.
 • Weed Clearing / Cancel: designates wild non-tree plants and cancels cancelable designations plus player-owned blueprints/frames. Sown/mature crops and plants protected from cutting are preserved.
 
-[Zones]
+[Bulk Zone Creation]
 Fishing zones separate fishable fresh and salt water and require Odyssey plus Fishing research. Fertile growing zones use cells above 1.0 fertility; normal growing zones use cells from vanilla minimum fertility through 1.0. Both exclude cells occupied by plants protected from cutting.
 
 [Settings and Requirements]
@@ -61,5 +61,5 @@ Edit Config/BulkActionExclusions.yml for built-in Pack exclusions. Choose person
 
 More details & source code: https://github.com/RimWorldLilly/Lilly-Bulk-Pack-Hack#readme
 ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.31.84</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.32.85</modVersion>
 </ModMetaData>
