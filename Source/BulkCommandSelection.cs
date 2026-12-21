@@ -157,6 +157,8 @@ namespace Lilly.BulkPackHack
 
             List<BulkCommandId> selected = allCommands
                 .Where(command => IsSelected(command) && IsAvailable(command))
+                .OrderBy(ExecutionPriority)
+                .ThenBy(command => Array.IndexOf(allCommands, command))
                 .ToList();
 
             if (selected.Count == 0)
@@ -185,6 +187,16 @@ namespace Lilly.BulkPackHack
                         break;
                 }
             }
+        }
+
+        private static int ExecutionPriority(BulkCommandId command)
+        {
+            // Clear old orders first. Hack before Pack because hackable buildings are
+            // eligible for packing only after their CompHackable is marked as hacked.
+            if (command == BulkCommandId.Cancel) return 0;
+            if (command == BulkCommandId.Hack) return 1;
+            if (command == BulkCommandId.Pack) return 2;
+            return 3;
         }
 
         private static bool IsAvailable(BulkCommandId command)

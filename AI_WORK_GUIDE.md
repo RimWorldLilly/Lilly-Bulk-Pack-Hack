@@ -13,6 +13,7 @@
 - `Designator_BulkIntegrated`는 선택된 `BulkCommandId`를 저장 순서대로 실행한다. 좌클릭은 실행, 우클릭은 전체 선택/해제와 개별 명령 포함 여부를 편집한다.
 - 개별 Pack/Hack/Action Designator의 `RightClickFloatMenuOptions`에도 해당 `BulkCommandId`의 체크 항목을 제공한다. 반드시 `base.RightClickFloatMenuOptions`를 보존한다.
 - `BulkCommandSelectionUtility`는 선택 목록을 `BulkPackHackSettings.IntegratedCommandSelection` 문자열에 저장한다. 기본값은 빈 문자열(아무 작업도 자동 선택하지 않음)이며, 변경은 즉시 저장한다. Pack/Hack은 별도 명령이고 나머지 ID는 이름이 같은 `BulkActionKind`로 변환한다.
+- 통합 실행 순서는 Cancel(기존 지시 취소) → Hack → Pack → 나머지 선택 명령이다. Hackable 건물이 같은 통합 실행에서 해킹된 뒤 포장될 수 있게 Hack을 Pack보다 앞에 둔다. Cancel은 새로 추가하는 지시를 지우지 않도록 항상 맨 먼저 실행한다.
 - Confirm Kill Def가 없거나 Fishing이 Odyssey/연구 조건을 만족하지 않으면 통합 실행에서 해당 기능을 건너뛴다.
 - `Zone`: Designator_BulkAction의 낚시/재배 구역 Action만 등록한다. 바닐라 DefName은 정확히 `Zone`이며 DefOf 필드는 `DesignationCategoryDefOf.Zone`이다. 화면 표시 이름의 복수형 `Zones`를 DefName으로 사용하지 않는다.
 - Designator_BulkAction은 BulkActionKind로 종류를 구분한다. 중복 Action은 추가하지 않는다.
