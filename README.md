@@ -1,6 +1,6 @@
 # Lilly Bulk Actions
 
-RimWorld 1.7용 독립 모드입니다. Architect > Bulk Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 선택한 여러 작업을 한 번에 실행하는 통합 명령도 제공합니다. 현재 버전은 1.31.83입니다.
+RimWorld 1.7용 독립 모드입니다. Architect > Bulk Orders에 일괄 명령을, Architect > Zones에 일괄 구역 생성을 추가합니다. 선택한 여러 작업을 한 번에 실행하는 통합 명령도 제공합니다. 현재 버전은 1.31.84입니다.
 
 ## 일괄 명령 (Bulk Orders)
 
