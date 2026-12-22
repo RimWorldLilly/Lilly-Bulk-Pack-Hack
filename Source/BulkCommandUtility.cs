@@ -51,6 +51,9 @@ namespace Lilly.BulkPackHack
                 case BulkActionKind.ExtinguishFires:
                     QueueFireExtinguishingJobs(map);
                     break;
+                case BulkActionKind.PrioritizeExtinguishFires:
+                    PrioritizeFireExtinguishingJobs(map);
+                    break;
                 case BulkActionKind.FillIn:
                     FillAllCraters(map);
                     break;
@@ -807,6 +810,151 @@ namespace Lilly.BulkPackHack
                 "Lilly_BPH_ExtinguishFiresReport",
                 new object[] { fires.Count, queued, alreadyHandled, noAvailableFirefighter },
                 queued);
+        }
+
+        /// <summary>
+        /// Immediately prioritizes one vanilla BeatFire job per available firefighter.
+        /// Existing queued jobs are temporarily saved and restored after the urgent fire job.
+        /// </summary>
+        private static void PrioritizeFireExtinguishingJobs(Map map)
+        {
+            List<Fire> fires = map.listerThings.ThingsOfDef(ThingDefOf.Fire)
+                .OfType<Fire>()
+                .Where(fire => fire != null &&
+                               fire.Spawned &&
+                               !fire.Destroyed &&
+                               fire.Map == map)
+                .ToList();
+
+            List<Pawn> firefighters = GetBulkActionWorkers(map)
+                .Where(pawn => !pawn.WorkTypeIsDisabled(WorkTypeDefOf.Firefighter))
+                .ToList();
+            HashSet<Pawn> assignedFirefighters = new HashSet<Pawn>();
+
+            int prioritized = 0;
+            int alreadyHandled = 0;
+            int noImmediatelyAvailableFirefighter = 0;
+
+            foreach (Fire fire in fires)
+            {
+                // Skip fires already being handled or included in a queued multi-fire job.
+                // A queued single-fire BeatFire is promoted to this urgent assignment below.
+                if (HasActiveFireJob(map, fire) || HasQueuedNearbyFireJob(map, fire))
+                {
+                    alreadyHandled++;
+                    continue;
+                }
+
+                bool assigned = false;
+                foreach (Pawn firefighter in firefighters)
+                {
+                    if (assignedFirefighters.Contains(firefighter) ||
+                        firefighter.CurJobDef == JobDefOf.BeatFire ||
+                        firefighter.CurJobDef == JobDefOf.ExtinguishFiresNearby ||
+                        !CanPrioritizeFire(firefighter, fire))
+                    {
+                        continue;
+                    }
+
+                    Job currentJob = firefighter.CurJob;
+                    if (currentJob != null &&
+                        !currentJob.def.isIdle &&
+                        (!firefighter.jobs.IsCurrentJobPlayerInterruptible() ||
+                         currentJob.def.forceCompleteBeforeNext))
+                    {
+                        continue;
+                    }
+
+                    // TryTakeOrderedJob(false) clears the pawn's existing job queue before
+                    // taking over an interruptible current job. Save it so non-fire work
+                    // remains queued behind this urgent firefighting job.
+                    JobQueue previousQueue = firefighter.jobs.CaptureAndClearJobQueue();
+                    Job job = JobMaker.MakeJob(JobDefOf.BeatFire, fire);
+                    bool accepted = firefighter.jobs.TryTakeOrderedJob(
+                        job,
+                        new JobTag?(JobTag.Misc),
+                        false);
+
+                    if (accepted)
+                    {
+                        // Remove only the old queued single-fire order for this fire.
+                        // Keep and restore all unrelated work after the urgent job.
+                        previousQueue.RemoveAll(
+                            firefighter,
+                            queuedJob => queuedJob != null &&
+                                         queuedJob.def == JobDefOf.BeatFire &&
+                                         queuedJob.AnyTargetIs(fire));
+                        firefighter.jobs.RestoreCapturedJobs(previousQueue);
+                        RemoveQueuedBeatFireJobs(map, fire, firefighter);
+
+                        assignedFirefighters.Add(firefighter);
+                        prioritized++;
+                        assigned = true;
+                        break;
+                    }
+
+                    firefighter.jobs.RestoreCapturedJobs(previousQueue);
+                }
+
+                if (!assigned)
+                {
+                    noImmediatelyAvailableFirefighter++;
+                }
+            }
+
+            Report(
+                "Lilly_BPH_PrioritizeExtinguishFiresReport",
+                new object[] { fires.Count, prioritized, alreadyHandled, noImmediatelyAvailableFirefighter },
+                prioritized);
+        }
+
+        private static bool HasActiveFireJob(Map map, Fire fire)
+        {
+            foreach (Pawn pawn in GetSpawnedPawns(map))
+            {
+                if (IsFireJobTargeting(pawn.CurJob, fire))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool HasQueuedNearbyFireJob(Map map, Fire fire)
+        {
+            foreach (Pawn pawn in GetSpawnedPawns(map))
+            {
+                foreach (QueuedJob queuedJob in pawn.jobs.jobQueue)
+                {
+                    if (queuedJob != null &&
+                        queuedJob.job != null &&
+                        queuedJob.job.def == JobDefOf.ExtinguishFiresNearby &&
+                        queuedJob.job.AnyTargetIs(fire))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private static void RemoveQueuedBeatFireJobs(Map map, Fire fire, Pawn assignedFirefighter)
+        {
+            foreach (Pawn pawn in GetSpawnedPawns(map))
+            {
+                if (pawn == assignedFirefighter)
+                {
+                    continue;
+                }
+
+                pawn.jobs.jobQueue.RemoveAll(
+                    pawn,
+                    job => job != null &&
+                           job.def == JobDefOf.BeatFire &&
+                           job.AnyTargetIs(fire));
+            }
         }
 
         /// <summary>

@@ -34,7 +34,8 @@ namespace Lilly.BulkPackHack
         FishingZone,
         FertileGrowingZone,
         NormalGrowingZone,
-        ExtinguishFires
+        ExtinguishFires,
+        PrioritizeExtinguishFires
     }
 
     internal static class BulkCommandSelectionUtility
@@ -63,7 +64,8 @@ namespace Lilly.BulkPackHack
             BulkCommandId.FishingZone,
             BulkCommandId.FertileGrowingZone,
             BulkCommandId.NormalGrowingZone,
-            BulkCommandId.ExtinguishFires
+            BulkCommandId.ExtinguishFires,
+            BulkCommandId.PrioritizeExtinguishFires
         };
 
         public static IReadOnlyList<BulkCommandId> AllCommands => allCommands;

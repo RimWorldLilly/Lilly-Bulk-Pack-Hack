@@ -90,6 +90,9 @@ namespace Lilly.BulkPackHack
                 case BulkActionKind.ExtinguishFires:
                     Configure("Lilly_BPH_ExtinguishFires", ThingDefOf.Fire.uiIcon, -81f);
                     break;
+                case BulkActionKind.PrioritizeExtinguishFires:
+                    Configure("Lilly_BPH_PrioritizeExtinguishFires", ThingDefOf.Fire.uiIcon, -80f);
+                    break;
             }
 
             isOrder = true;
@@ -194,6 +197,7 @@ namespace Lilly.BulkPackHack
         FishingZone,
         FertileGrowingZone,
         NormalGrowingZone,
-        ExtinguishFires
+        ExtinguishFires,
+        PrioritizeExtinguishFires
     }
 }
