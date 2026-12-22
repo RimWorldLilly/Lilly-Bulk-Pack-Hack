@@ -66,5 +66,5 @@ Configure Pack exclusions in Config/BulkActionExclusions.yml and Mod Settings. H
 
 More details & source code: https://github.com/RimWorldLilly/Lilly-Bulk-Pack-Hack#readme
 ]]></description>
-  <modVersion IgnoreIfNoMatchingField="True">1.34.89</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.34.90</modVersion>
 </ModMetaData>

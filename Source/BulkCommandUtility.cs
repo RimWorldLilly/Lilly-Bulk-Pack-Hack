@@ -860,7 +860,7 @@ namespace Lilly.BulkPackHack
                     if (currentJob != null &&
                         !currentJob.def.isIdle &&
                         (!firefighter.jobs.IsCurrentJobPlayerInterruptible() ||
-                         currentJob.def.forceCompleteBeforeNext))
+                         currentJob.def.forceCompleteBeforeNextJob))
                     {
                         continue;
                     }

@@ -16,7 +16,7 @@
 - 통합 실행 순서는 Cancel(기존 지시 취소) → Hack → Pack → 나머지 선택 명령이다. Hackable 건물이 같은 통합 실행에서 해킹된 뒤 포장될 수 있게 Hack을 Pack보다 앞에 둔다. Cancel은 새로 추가하는 지시를 지우지 않도록 항상 맨 먼저 실행한다.
 - Confirm Kill Def가 없거나 Fishing이 Odyssey/연구 조건을 만족하지 않으면 통합 실행에서 해당 기능을 건너뛴다.
 - `BulkActionKind.ExtinguishFires`는 `ThingDefOf.Fire`를 검색해 `JobDefOf.BeatFire`를 정착민 작업 대기열에 추가한다. `TryTakeOrderedJob(..., requestQueueing: true)`를 사용해 현재 작업을 중단하지 않으며 현재 Job/JobQueue 중복 대상을 건너뛴다.
-- `BulkActionKind.PrioritizeExtinguishFires`는 별도 즉시 우선 명령이다. `TryTakeOrderedJob(..., requestQueueing: false)`를 사용하고, 중단 불가능/forceCompleteBeforeNext 작업 중인 정착민은 건너뛴다. 정착민당 화재 하나만 배정한다.
+- `BulkActionKind.PrioritizeExtinguishFires`는 별도 즉시 우선 명령이다. `TryTakeOrderedJob(..., requestQueueing: false)`를 사용하고, `IsCurrentJobPlayerInterruptible()`가 false이거나 현재 작업이 `JobDef.forceCompleteBeforeNextJob`인 정착민은 건너뛴다. `forceCompleteBeforeNext`는 잘못된 필드명이다. 정착민당 화재 하나만 배정한다.
 - 새 우선 명령은 활성 BeatFire와 다중 대상 ExtinguishFiresNearby는 건너뛰지만, 기존 대기열의 단일 BeatFire는 우선 명령으로 승격한다. `JobQueue.RemoveAll`로 동일 화재의 중복 예약만 제거한다.
 - 우선 명령은 `CaptureAndClearJobQueue()`로 기존 작업 대기열을 보존하고, 우선 화재 작업 접수 후 `RestoreCapturedJobs()`로 나머지를 뒤에 복원한다. 작업 접수 실패 시에도 이전 대기열을 복원한다. 기존 일괄 화재 진압 구현을 변경하지 않는다.
 - 화재 진압 버튼 아이콘은 `ThingDefOf.Fire.uiIcon`을 사용한다. 별도 아이콘 파일을 만들지 않는다.
@@ -187,6 +187,7 @@
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/FloatMenuOptionProvider_ExtinguishFires.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/JobDriver_BeatFire.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/Fire.cs
+- https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/Verse/JobDef.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/Verse/AI/Pawn_JobTracker.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/Verse/AI/JobQueue.cs
 - https://github.com/RimWorldLilly/RimWorldLib/blob/main/Assembly-CSharp/RimWorld/CaptureUtility.cs
