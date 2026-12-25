@@ -1,3 +1,7 @@
+v1.34.91
+- [라이선스] 자체 제작 저작물에 GNU GPL v3.0 only (GPL-3.0-only) 적용 및 정식 LICENSE 전문 추가
+- [문서/About] 한국어·영어 저작권 및 라이선스 고지와 LICENSE 전문 링크 추가
+
 v1.34.90
 - [수정] 우선 화재 진압의 중단 불가 작업 확인에서 RimWorld 1.7 JobDef의 실제 필드명인 `forceCompleteBeforeNextJob`를 사용하도록 수정. 잘못된 `forceCompleteBeforeNext` 참조로 발생한 CS1061 컴파일 오류 해결.
 - [유지] 기존 일괄 화재 진압의 대기열 등록 방식과 우선 화재 진압의 기존 작업 대기열 보존 동작은 변경하지 않음.
